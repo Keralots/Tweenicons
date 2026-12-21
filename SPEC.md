@@ -18,12 +18,15 @@ One folder per icon: `icons/<id>/` with
 ## 2. icon.svg
 
 - `viewBox="0 0 24 24"`, no `width`/`height`, no `transform` on the root.
-- Filled shapes only. No strokes, gradients, filters, masks, text or images.
-  Holes use `fill-rule="evenodd"` or a part filled with the `ink` colour.
-- Each part is a top-level `<g id="part-<name>">`. Document order is draw
-  order (first = bottom). Nothing outside a part.
-- Parts are drawn in their geometry at rest in the first state, with no
-  `transform` attributes inside a part (flatten them before saving).
+- Filled shapes only: `path`, `rect`, `circle`, `ellipse`, `polygon` and
+  `g`. No strokes, fills, styles, gradients, filters, masks, text or images;
+  colour comes from `motion.json`. Holes use `fill-rule="evenodd"` or a part
+  filled with the `ink` colour.
+- Each part is a top-level `<g id="part-<name>">` with no other attribute.
+  Document order is draw order (first = bottom). Nothing outside a part.
+- Parts are drawn in their geometry at rest in the first state. A `transform`
+  on a shape or inner group inside a part is allowed (a ray drawn once and
+  rotated); the build flattens it.
 - `<name>`: lower case, digits and `-`. Repeated pieces are numbered from 1:
   `slat-1`, `slat-2`.
 - At most 16 parts. Keep the art inside the 24 x 24 box when every part is at

@@ -1,0 +1,15 @@
+{
+  "name": "statecons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open animated icons for smart home states",
+  "license": "MIT",
+  "scripts": {
+    "check": "node tools/check.js",
+    "build": "node tools/build-gallery.js",
+    "test": "node tools/check.js && node tools/build-gallery.js --verify"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-blades"><g transform="rotate(0 12 12)"><path fill-rule="evenodd" d="M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z"/></g><g transform="rotate(120 12 12)"><path fill-rule="evenodd" d="M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z"/></g><g transform="rotate(240 12 12)"><path fill-rule="evenodd" d="M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z"/></g></g>
+  <g id="part-hub"><circle cx="12" cy="12" r="3.55"/></g>
+  <g id="part-motor"><circle cx="12" cy="12" r="2.25"/></g>
+</svg>

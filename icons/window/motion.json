@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "window",
+  "title": "Window",
+  "ha": {"domain": "binary_sensor", "device_class": "window"},
+  "states": ["off", "on"],
+  "labels": ["Closed", "Open"],
+  "accent": {"dark": "#72beff", "light": "#1a70bd"},
+  "parts": {
+    "sill": {"pivot": [12, 20], "pose": {"on": {"c": 0.84}}},
+    "left": {"pivot": [3, 18.75], "pose": {"on": {"sx": 0.53, "k": 17, "c": 1}}},
+    "left-glass": {
+      "pivot": [3, 18.75],
+      "pose": {"off": {"a": 0.16}, "on": {"a": 0.38, "c": 1}},
+      "parent": "left"
+    },
+    "right": {"pivot": [21, 18.75], "pose": {"on": {"sx": 0.53, "k": -17, "c": 1}}},
+    "right-glass": {
+      "pivot": [21, 18.75],
+      "pose": {"off": {"a": 0.16}, "on": {"a": 0.38, "c": 1}},
+      "parent": "right"
+    },
+    "air-1": {
+      "pose": {"off": {"x": 3, "sx": 0.55, "a": 0}, "on": {"x": -3, "sx": 0.55, "a": 0}},
+      "fill": {"from": "accent"}
+    },
+    "air-2": {
+      "pose": {"off": {"x": 3, "sx": 0.55, "a": 0}, "on": {"x": -3, "sx": 0.55, "a": 0}},
+      "fill": {"from": "accent"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["left", "right"], "preset": "unfold", "at": 0, "ms": 760, "stagger": 85},
+      {
+        "parts": ["left-glass", "right-glass"],
+        "preset": "tint",
+        "at": 75,
+        "ms": 640,
+        "stagger": 85
+      },
+      {"parts": ["sill"], "preset": "tint", "at": 180, "ms": 570},
+      {"parts": ["air-1", "air-2"], "preset": "breeze", "at": 410, "ms": 590, "stagger": 115}
+    ],
+    "off": [
+      {"parts": ["air-2", "air-1"], "preset": "draft", "at": 0, "ms": 335, "stagger": 54},
+      {"parts": ["right", "left"], "preset": "seal", "at": 90, "ms": 610, "stagger": 75},
+      {
+        "parts": ["right-glass", "left-glass"],
+        "preset": "tint",
+        "at": 120,
+        "ms": 515,
+        "stagger": 75
+      },
+      {"parts": ["sill"], "preset": "tint", "at": 320, "ms": 435}
+    ]
+  }
+}

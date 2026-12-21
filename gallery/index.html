@@ -155,69 +155,15 @@ footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:
 <section class="panel"><h3>Template icon</h3><p>Start from a blank SVG and a motion file with both state names in place.</p></section>
 <section class="panel"><h3>Pull requests</h3><p>Attach frame strips and validation results. Confirm that every drawing is original and suitable for the MIT license.</p></section>
 </div>
-<footer><span>Statecons - MIT license</span><span>Astra gallery mockup</span></footer>
+<footer><span>Statecons - MIT license</span><span>Gallery built from icons/</span></footer>
 </main>
+<script src="icons.js"></script>
 <script>
 'use strict';
 // Coordinates and translations are in grid units. Angles are in degrees.
 // Each intermediate key is [time, progress between poses, optional overrides].
 // Values outside 0..1 give a part anticipation or follow-through.
-const PRESETS = {
-  ignite:[[.17,0,{sx:1.04,sy:.9}],[.54,.64,{sx:.99,sy:1.07}],[.8,1,{sx:1.035,sy:.975}]],
-  dim:[[.28,.25,{sx:.98,sy:1.025}],[.72,1,{sx:1.04,sy:.92}]],
-  'heat-up':[[.3,.28,{sy:.7}],[.68,1,{sy:1.15}]],
-  cool:[[.42,.12],[.78,.83,{sy:.84}]],
-  shoot:[[.26,.33,{a:.94}],[.66,1.14],[.87,.96]],
-  retract:[[.2,-.08],[.76,.81,{a:.57}]],
-  // The colored track edge stays under the thumb throughout its main travel.
-  glide:[[.18,-.034,{sx:.88,sy:1.07}],[.37,.22,{sx:1.33,sy:.87}],
-         [.66,.92,{sx:1.08,sy:.94}],[.76,1.045,{sx:.87,sy:1.09}],[.89,.974,{sx:1.04,sy:.97}]],
-  return:[[.16,-.026,{sx:.92,sy:1.04}],[.46,.4,{sx:1.39,sy:.83}],
-          [.7,1.035,{sx:.89,sy:1.09}],[.86,.97,{sx:1.05,sy:.96}]],
-  pour:[[.18,.19],[.37,.37],[.66,.69],[.82,1]],
-  drain:[[.16,.19],[.46,.455],[.7,.76]],
-  turn:[[.18,-.09],[.7,1.12]],
-  reset:[[.25,-.06],[.78,1.08]],
-  jiggle:[[.25,.04,{r:-4}],[.45,.16,{r:3}],[.7,.73,{r:-1.3}]],
-  'lift-swing':[[.12,0,{y:.45}],[.37,.4,{y:-2.2,r:0}],[.74,1.14],[.9,.95]],
-  latch:[[.16,-.06],[.59,.78,{y:-2.2,r:0}],[.84,1,{y:.42}]],
-  snap:[[.25,.51,{sy:.91,sx:1.04}],[.6,.9,{sy:1.035,sx:.98}]],
-  tug:[[.2,0,{sy:1.12}],[.7,1.1]],
-  release:[[.38,.26],[.76,1.09]],
-  'roll-up':[[.13,0,{y:.32}],[.8,1,{yOffset:-.42}]],
-  drop:[[.19,.08],[.77,1,{yOffset:.48}],[.9,1,{yOffset:-.16}]],
-  reveal:[[.34,.14],[.85,1.03]],
-  shade:[[.45,.69]],
-  blink:[[.12,1,{a:1}],[.34,1,{a:.18}],[.55,1,{a:1}],[.78,1,{a:.25}]],
-  hoist:[[.13,0,{y:.33}],[.86,.96]],
-  lower:[[.78,1,{y:.33}],[.91,1,{y:-.26}]],
-  tint:[],
-  press:[[.36,0,{r:-29}],[.73,1,{r:5}]],
-  click:[[.5,.4,{r:-17}],[.79,1,{r:6}]],
-  swing:[[.12,.025],[.65,1.13],[.85,.953]],
-  slam:[[.16,-.06],[.73,1],[.85,.927]],
-  thud:[[.21,.52,{x:.54}],[.49,.8,{x:-.32}],[.74,1,{x:.13}]],
-  unfold:[[.14,.015],[.69,1.12],[.87,.96]],
-  seal:[[.16,-.05],[.79,1],[.91,.956]],
-  breeze:[[.33,0,{x:1.5,a:.95,sx:1}],[.65,0,{x:-.9,a:.85,sx:1}]],
-  draft:[[.4,0,{x:-1.3,a:.72,sx:.92}]],
-  'spin-up':[[.12,0,{r:-7}]],
-  spin:[],
-  'spin-down':[[.89,1,{rOffset:4}]],
-  kindle:[[.17,-.22,{sx:.9}],[.54,1.19,{h:-3}],[.77,.91,{h:2}]],
-  ember:[[.21,-.045,{h:2}],[.72,1.23,{sx:.9,h:-2}]],
-  flare:[[.56,1.16],[.8,.93]],
-  bank:[[.39,.19,{sx:1.04}],[.86,.96]],
-  flicker:[[.24,0,{h:2.7,sy:1.04,sx:.97}],[.52,0,{h:-1,sy:.96,sx:1.025}],[.81,0,{h:-2.6,sy:1.025}]],
-  undock:[[.16,0,{y:-.32}],[.54,.83,{r:0}],[.81,1.09,{r:24}]],
-  dock:[[.4,.25,{r:-6}],[.8,1,{y:-.24}],[.93,1,{y:.14}]],
-  roam:[[.22,0,{x:1.6,y:2,r:-18}],[.52,0,{x:-.6,y:2.65,r:-34}],[.79,0,{x:-1.55,y:1.65,r:6}]],
-  collect:[[.21,0,{a:1}],[.74,0,{x:2,y:-1,a:1}],[.95,0,{x:4,y:-3,a:0}]],
-  fold:[[.21,-.055],[.76,1]],
-  split:[[.22,.05],[.72,1.08],[.88,.97]],
-  join:[[.22,-.065],[.87,1]],
-  expand:[[.24,.05],[.74,1.07],[.89,.97]]
-};
+const PRESETS = window.STATECONS.presets;
 // A monotone cubic passes through a moving key without braking at every
 // waypoint. Only a change in direction brings that channel to rest.
 function flow(keys,j,u){
@@ -242,149 +188,23 @@ const ease = {
   in:t=>t*t,
   out:t=>1-(1-t)**2
 };
-const step=(part,preset,at,ms,stagger=0,curve='flow')=>({part,preset,at,ms,stagger,ease:curve});
 const rect=(x,y,w,h,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
-const path=d=>`<path fill-rule="evenodd" d="${d}"/>`;
-const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
-const part=(name,art,pivot=[12,12],off={},on={},options={})=>({name,art,pivot,off,on,...options});
-const ink={from:'var(--inset)'}, white={from:'#fff'}, accent={from:'var(--hue)'};
-const bulb=path('M12 4.1a6.35 6.35 0 0 1 4.74 10.58Q15.3 16.2 15.3 18H8.7q0-1.8-1.44-3.32A6.35 6.35 0 0 1 12 4.1Z');
-const track=rect(1,6,22,12,6);
-const slats=[1,2,3,4,5].map(i=>'slat-'+i);
-const rays=[-90,-45,0,45,90];
-const blade=path('M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z');
-const icons=[
-{
- id:'light',name:'Light',domain:'light',states:['off','on'],colors:['#ffd05d','#ac6600'],initial:true,
- parts:[
-  part('bulb',bulb,[12,18],{},{c:1}),
-  part('warmth',dot(12,10.45,6.05),[12,12],{a:0,sx:.08,sy:.08},{},{...accent,parent:'bulb'}),
-  part('filament',path('M9.3 9.5 12 12.2l2.7-2.7 1.24 1.24-3.04 3.04V18h-1.8v-4.22l-3.04-3.04Z'),[12,18],{},{c:1},{from:'var(--surface)',to:'#fff9da',parent:'bulb'}),
-  part('socket',path('M8.8 19.3h6.4v.9q0 1.35-1.5 1.5l-.8.9h-1.8l-.8-.9q-1.5-.15-1.5-1.5Z')),
-  ...rays.map((angle,i)=>part('ray-'+(i+1),`<g transform="rotate(${angle} 12 10.45)">${rect(11.1,.3,1.8,2.55,.9)}</g>`,
-    [12,10.45],{sx:.61,sy:.61,a:0},{},accent))
- ],
- on:[step('bulb','ignite',0,710),step('filament','heat-up',0,355),step('warmth','reveal',65,460),step(['ray-3','ray-2','ray-4','ray-1','ray-5'],'shoot',325,425,65)],
- off:[step(['ray-5','ray-1','ray-4','ray-2','ray-3'],'retract',0,300,42),step('bulb','dim',110,810),step('warmth','shade',250,615),step('filament','cool',175,800)]
-},
-{
- id:'switch',name:'Switch',domain:'switch',states:['off','on'],colors:['#55ddb3','#088667'],initial:true,
- parts:[
-  part('track',track),
-  part('fill',track,[1,12],{sx:0},{},{...accent,wipe:[1,6,22,12]}),
-  part('thumb',dot(7,12,4.15),[7,12],{},{x:10},white)
- ],
- on:[step('thumb','glide',0,675),step('fill','pour',0,675)],
- off:[step('thumb','return',0,570),step('fill','drain',0,570)]
-},
-{
- id:'lock',name:'Lock',domain:'lock',states:['locked','unlocked'],colors:['#ffac72','#ba5020'],
- parts:[
-  part('shackle',path('M6.5 12V8a5.5 5.5 0 1 1 11 0v5H15V8a3 3 0 1 0-6 0v4Z'),[16.25,11],{},{y:-2,r:28,c:1}),
-  part('body',rect(4,10,16,12,2),[12,22],{},{c:1}),
-  part('keyhole',dot(12,15.2,1.8)+rect(11.1,15,1.8,4,.65),[12,15.2],{},{r:90},{...ink,parent:'body'})
- ],
- on:[step('keyhole','turn',0,400),step('body','jiggle',95,580),step('shackle','lift-swing',230,730)],
- off:[step('shackle','latch',0,580),step('body','snap',450,390),step('keyhole','reset',470,400)]
-},
-{
- id:'blind',name:'Blind',domain:'cover',states:['closed','open'],colors:['#b8a0ff','#7651d1'],initial:true,
- parts:[
-  part('daylight',rect(4,5,14,15,1),[11,5],{sy:.5,a:0},{a:.23},accent),
-  part('sun',dot(13.6,12.6,2.25),[13.6,12.6],{y:2,a:0},{},accent),
-  ...slats.map((s,i)=>part(s,rect(4,5.75+i*3.25,14,2.35,.45),[11,5.75+i*3.25],{},{y:-2.45*i,sy:.27,c:1})),
-  part('cord',rect(19.2,4,1.55,10,.5),[20,4],{},{sy:1.38,c:1}),
-  part('pull',dot(20,14.1,1.43),[20,14.1],{},{sy:1/1.38,c:1},{parent:'cord'}),
-  part('rail',rect(2,2,20,2.7,.75),[12,3],{},{c:1})
- ],
- on:[step('cord','tug',0,610),step('pull','tint',0,610),step([...slats].reverse(),'roll-up',95,635,65),step('daylight','reveal',170,610),step('sun','reveal',370,600),step('rail','tint',440,520)],
- off:[step('cord','release',0,690),step('pull','tint',0,690),step('rail','tint',0,630),step(slats,'drop',55,610,71),step('sun','shade',90,430),step('daylight','shade',285,585)]
-},
-{
- id:'garage',name:'Garage door',domain:'cover',device_class:'garage',states:['closed','open'],colors:['#ffb56b','#ad5704'],
- parts:[
-  part('house',path('M1 8 12 2l11 6v13.5h-3V10.7H4v10.8H1Z'),[12,21],{},{c:1}),
-  part('lamp',rect(9.8,6.35,4.4,2.1,1.05),[12,7],{a:0},{a:0},{from:'#fff3ae'}),
-  ...[0,1,2].map(i=>part('panel-'+(i+1),rect(5.3,12+3.45*i,13.4,2.45,.4),[12,12],{},{y:-10.7},{clip:[5,11,14,11]}))
- ],
- on:[step('lamp','blink',0,1010),step(['panel-1','panel-2','panel-3'],'hoist',90,840,26),step('house','tint',395,640)],
- off:[step('lamp','blink',0,980),step(['panel-3','panel-2','panel-1'],'lower',105,810,21),step('house','tint',275,735)]
-},
-{
- id:'door',name:'Door',domain:'binary_sensor',device_class:'door',states:['off','on'],labels:['Closed','Open'],colors:['#ff9e68','#c25018'],initial:true,
- parts:[
-  part('frame',path('M4 21V3Q4 2 5 2h14q1 0 1 1v18h-2V4H6v17Z')+rect(2,20,20,2,.6),[12,20],{},{c:.86}),
-  part('opening',rect(6,4,12,16),[6,12],{a:0},{a:.17},accent),
-  part('leaf',rect(7,5,10,15,.35),[7,12],{},{sx:.53,k:21,c:1}),
-  part('lever',rect(12.55,11.75,3.55,1.55,.72)+dot(15.15,12.52,1.01),[15.15,12.52],{},{sx:1.3},{...ink,parent:'leaf'})
- ],
- on:[step('lever','press',0,510),step('leaf','swing',135,905),step('opening','reveal',240,625),step('frame','tint',345,610)],
- off:[step('leaf','slam',0,690),step('opening','shade',50,475),step('lever','click',260,480),step('frame','thud',495,375)]
-},
-{
- id:'window',name:'Window',domain:'binary_sensor',device_class:'window',states:['off','on'],labels:['Closed','Open'],colors:['#72beff','#1a70bd'],initial:true,
- parts:[
-  part('sill',rect(1,19.5,22,2.1,.65)+rect(3,2.5,18,1.75,.4),[12,20],{},{c:.84}),
-  ...['left','right'].flatMap((side,i)=>{
-    const x=3+9*i,pivot=[i?21:3,18.75];
-    return [
-     part(side,path(`M${x} 3.5h9v16h-9Z m2 2v4.7h5V5.5Z m0 6.6v5.4h5v-5.4Z`),
-      pivot,{},{sx:.53,k:i?-17:17,c:1}),
-     part(side+'-glass',rect(x+2,5.5,5,12),pivot,{a:.16},{a:.38,c:1},{parent:side})
-    ];
-  }),
-  ...[1,2].map((n,i)=>part('air-'+n,i?rect(9.2,13,5.5,1.55,.76):path('M9 10.1h4.2a.98.98 0 1 0-.98-.98h-1.6a2.58 2.58 0 1 1 2.58 2.58H9a.8.8 0 0 1 0-1.6Z'),
-   [12,12],{x:3,sx:.55,a:0},{x:-3,sx:.55,a:0},accent))
- ],
- on:[step(['left','right'],'unfold',0,760,85),step(['left-glass','right-glass'],'tint',75,640,85),step('sill','tint',180,570),step(['air-1','air-2'],'breeze',410,590,115)],
- off:[step(['air-2','air-1'],'draft',0,335,54),step(['right','left'],'seal',90,610,75),step(['right-glass','left-glass'],'tint',120,515,75),step('sill','tint',320,435)]
-},
-{
- id:'fan',name:'Fan',domain:'fan',states:['off','on'],colors:['#54d4e5','#007d94'],
- parts:[
-  part('blades',[0,120,240].map(a=>`<g transform="rotate(${a} 12 12)">${blade}</g>`).join(''),[12,12],{},{r:240,c:1}),
-  part('hub',dot(12,12,3.55),[12,12],{},{},ink),
-  part('motor',dot(12,12,2.25),[12,12],{},{c:1})
- ],
- on:[step('motor','flare',0,490),step('blades','spin-up',0,935,0,'in')],
- off:[step('blades','spin-down',0,1050,0,'out'),step('motor','bank',415,625)],
- loop:[step('blades','spin',0,600,0,'linear')]
-},
-{
- id:'heat',name:'Heating',domain:'climate',state_from:'hvac_action',states:['idle','heating'],colors:['#ff7668','#d43822'],initial:true,
- parts:[
-  part('flame',path('M11 1.8c.65 3.65-1.35 5.18-1.58 8.44C7.94 9.16 7.24 7.76 7.14 6.6 4.65 9.25 3.85 11.84 3.85 14.2a8.15 7.75 0 0 0 16.3 0c0-5.85-4.05-10.54-9.15-12.4Z'),
-    [12,22],{sx:.87,sy:.77},{c:1}),
-  part('core',path('M12.6 9.6c.5 3.52-4.05 4.6-4.05 7.08a3.55 3.55 0 0 0 7.1 0c0-2.42-1.1-5.2-3.05-7.08Z'),[12,20.2],
-   {sy:.57,sx:.75},{c:1},{from:'var(--surface)',to:'#ffda7e',parent:'flame'})
- ],
- on:[step('flame','kindle',0,780),step('core','flare',130,675)],
- off:[step('core','bank',0,525),step('flame','ember',80,800)],
- loop:[step('flame','flicker',0,1450)]
-},
-{
- id:'vacuum',name:'Robot vacuum',domain:'vacuum',states:['docked','cleaning'],colors:['#ba96ff','#7a48ca'],
- parts:[
-  part('dock',rect(6,1,12,2,.8),[12,2],{},{sx:.65,a:.54}),
-  ...[0,1,2].map((i)=>part('dust-'+(i+1),dot([3.2,1.9,6.1][i],[20,16.9,22.4][i],.86),[12,12],{a:0},{a:0},accent)),
-  part('bot',dot(12,12.15,8.35),[12,12],{},{y:2,x:.4,r:17,c:1}),
-  part('bumper',path('M5.05 12.5Q12 17.45 18.95 12.5v1.85Q12 19.3 5.05 14.35Z')+rect(10.5,17.4,3,1.4,.7),[12,12],{},{},{...ink,parent:'bot'}),
-  part('sensor',path('M12 6.6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1.65a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Z'),[12,9.6],{},{},{...ink,parent:'bot'})
- ],
- on:[step('bot','undock',0,870),step('dock','shade',175,610)],
- off:[step(['dust-1','dust-2','dust-3'],'tint',0,180),step('dock','reveal',0,500),step('bot','dock',0,900)],
- loop:[step('bot','roam',0,3400),step(['dust-1','dust-2','dust-3'],'collect',0,1420,410)]
-},
-{
- id:'play',name:'Media',domain:'media_player',states:['paused','playing'],colors:['#fa89bc','#be366d'],
- parts:[
-  part('triangle',path('M6 4.7q0-1.85 1.62-.9l12.43 7.33q1.43.87 0 1.74L7.62 20.2Q6 21.15 6 19.3Z'),[6,12],{},{sx:.22,sy:.76,c:1}),
-  ...[0,1].map(i=>part('bar-'+(i+1),rect(6,4,4,16,.85),[6,12],{x:.22,sx:.27,sy:.65},{x:i*8,c:1}))
- ],
- on:[step('triangle','fold',0,535),step(['bar-1','bar-2'],'split',90,630,100)],
- off:[step(['bar-2','bar-1'],'join',0,505,95),step('triangle','expand',215,565)]
-}
-];
+// motion.json colour tokens to gallery CSS colours.
+const TONES={off:'var(--off)',accent:'var(--hue)',ink:'var(--inset)',surface:'var(--surface)',white:'#fff'};
+const tone=v=>v&&(TONES[v]||v);
+const steps=list=>(list||[]).map(s=>({part:s.parts,preset:s.preset,at:s.at,ms:s.ms,stagger:s.stagger||0,ease:s.ease||'flow'}));
+// icon.svg gives the art and draw order, motion.json everything else.
+const icons=window.STATECONS.icons.map(({svg,motion:m})=>{
+ const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+ const [s0,s1]=m.states;
+ const parts=[...doc.documentElement.children].map(g=>{
+   const name=g.id.slice(5),d=m.parts[name]||{},fill=d.fill||{};
+   return {name,art:g.innerHTML,pivot:d.pivot||[12,12],off:d.pose?.[s0]||{},on:d.pose?.[s1]||{},
+     parent:d.parent,clip:d.clip,wipe:d.wipe,symmetry:d.symmetry,from:tone(fill.from),to:tone(fill.to)};
+ });
+ return {id:m.id,name:m.title,states:m.states,labels:m.labels,colors:[m.accent.dark,m.accent.light],parts,
+   on:steps(m.transitions[s1]),off:steps(m.transitions[s0]),loop:m.loop?.[s1]&&steps(m.loop[s1]),motion:m};
+});
 // Bind each step to its actual glyphs. The inspector reads the same lists.
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -395,11 +215,10 @@ const mix=(from,to,t)=>{
  for(const key in defaults)value[key]=from[key]+(to[key]-from[key])*t;
  return value;
 };
-function frames(preset,from,to){
+function frames(preset,from,to,symmetry=360){
  if(preset==='spin')to={...from,r:from.r+360};
  if(preset==='spin-down'){
-   // Any multiple of 120 degrees is the same rest pose for this rotor.
-   to={...to,r:120*Math.round((from.r+305)/120)};
+   to={...to,r:symmetry*Math.round((from.r+305)/symmetry)};
  }
  const keys=PRESETS[preset].map(([time,t,override])=>{
    const pose=mix(from,to,t);
@@ -416,7 +235,7 @@ function sequence(ic,list,active,loop=false){
    [s.part].flat().forEach((name,index)=>{
      const p=ic.byName[name];
      const start=s.at+index*s.stagger;
-     const keys=frames(s.preset,loop?p.on:p.pose,active?p.on:p.off);
+     const keys=frames(s.preset,loop?p.on:p.pose,active?p.on:p.off,p.symmetry);
      tracks.push({p,start,ms:s.ms,keys,curve:ease[s.ease]});
    });
  }
@@ -539,17 +358,14 @@ function select(ic){
  selected=ic;
  for(const i of icons)i.card.classList.toggle('sel',i===ic);
  $('#dtitle').textContent='icons/'+ic.id+'/';
- const {id:name,domain,device_class,state_from,states}=ic;
- const motion={['to '+states[1]]:ic.on,['to '+states[0]]:ic.off};
- if(ic.loop)motion.while={[states[1]]:ic.loop};
- const file={name,domain,device_class,state_from,states,default:states[0],motion};
- $('#djson').textContent=JSON.stringify(file,null,2)
-   .replace(/\{\n\s+"part"[^{}]*\}/g,s=>s.replace(/\n\s*/g,' ').replace('{ ','{').replace(' }','}'));
+ $('#djson').textContent=JSON.stringify(ic.motion,null,2)
+   .replace(/\{\n\s+"parts"[^{}]*\}/g,s=>s.replace(/\n\s*/g,' ').replace('{ ','{').replace(' }','}'))
+   .replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(_,x)=>'['+x.replace(/\n\s*/g,' ')+']');
  $('#djson').scrollTop=0;
+ const states=ic.states;
  $('#dtree').innerHTML=`<b>icon.svg</b>${ic.parts.map(p=>'<code>part-'+p.name+'</code>').join(' ')}
  <b>motion.json</b>${states[0]} to ${states[1]} and back
- <b>preview.png</b>Frame strips at 24 and 96 px
- <b>LICENSE.md</b>MIT license and author credit`;
+ <b>preview.png</b>Frame strips at 24 and 96 px (planned)`;
 }
 $('#presets').innerHTML=Object.keys(PRESETS).map(name=>`<code>${name}</code>`).join('');
 $('#toggle').onclick=()=>setState(selected,!selected.active);

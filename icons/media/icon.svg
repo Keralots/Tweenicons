@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-triangle"><path fill-rule="evenodd" d="M6 4.7q0-1.85 1.62-.9l12.43 7.33q1.43.87 0 1.74L7.62 20.2Q6 21.15 6 19.3Z"/></g>
+  <g id="part-bar-1"><rect x="6" y="4" width="4" height="16" rx="0.85"/></g>
+  <g id="part-bar-2"><rect x="6" y="4" width="4" height="16" rx="0.85"/></g>
+</svg>

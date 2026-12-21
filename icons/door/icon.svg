@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><path fill-rule="evenodd" d="M4 21V3Q4 2 5 2h14q1 0 1 1v18h-2V4H6v17Z"/><rect x="2" y="20" width="20" height="2" rx="0.6"/></g>
+  <g id="part-opening"><rect x="6" y="4" width="12" height="16" rx="0"/></g>
+  <g id="part-leaf"><rect x="7" y="5" width="10" height="15" rx="0.35"/></g>
+  <g id="part-lever"><rect x="12.55" y="11.75" width="3.55" height="1.55" rx="0.72"/><circle cx="15.15" cy="12.52" r="1.01"/></g>
+</svg>

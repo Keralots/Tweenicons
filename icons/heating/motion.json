@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "heating",
+  "title": "Heating",
+  "ha": {"domain": "climate", "state_from": "hvac_action"},
+  "states": ["idle", "heating"],
+  "accent": {"dark": "#ff7668", "light": "#d43822"},
+  "parts": {
+    "flame": {"pivot": [12, 22], "pose": {"idle": {"sx": 0.87, "sy": 0.77}, "heating": {"c": 1}}},
+    "core": {
+      "pivot": [12, 20.2],
+      "pose": {"idle": {"sy": 0.57, "sx": 0.75}, "heating": {"c": 1}},
+      "parent": "flame",
+      "fill": {"from": "surface", "to": "#ffda7e"}
+    }
+  },
+  "transitions": {
+    "heating": [
+      {"parts": ["flame"], "preset": "kindle", "at": 0, "ms": 780},
+      {"parts": ["core"], "preset": "flare", "at": 130, "ms": 675}
+    ],
+    "idle": [
+      {"parts": ["core"], "preset": "bank", "at": 0, "ms": 525},
+      {"parts": ["flame"], "preset": "ember", "at": 80, "ms": 800}
+    ]
+  },
+  "loop": {"heating": [{"parts": ["flame"], "preset": "flicker", "at": 0, "ms": 1450}]}
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bulb"><path fill-rule="evenodd" d="M12 4.1a6.35 6.35 0 0 1 4.74 10.58Q15.3 16.2 15.3 18H8.7q0-1.8-1.44-3.32A6.35 6.35 0 0 1 12 4.1Z"/></g>
+  <g id="part-warmth"><circle cx="12" cy="10.45" r="6.05"/></g>
+  <g id="part-filament"><path fill-rule="evenodd" d="M9.3 9.5 12 12.2l2.7-2.7 1.24 1.24-3.04 3.04V18h-1.8v-4.22l-3.04-3.04Z"/></g>
+  <g id="part-socket"><path fill-rule="evenodd" d="M8.8 19.3h6.4v.9q0 1.35-1.5 1.5l-.8.9h-1.8l-.8-.9q-1.5-.15-1.5-1.5Z"/></g>
+  <g id="part-ray-1"><g transform="rotate(-90 12 10.45)"><rect x="11.1" y="0.3" width="1.8" height="2.55" rx="0.9"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(-45 12 10.45)"><rect x="11.1" y="0.3" width="1.8" height="2.55" rx="0.9"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(0 12 10.45)"><rect x="11.1" y="0.3" width="1.8" height="2.55" rx="0.9"/></g></g>
+  <g id="part-ray-4"><g transform="rotate(45 12 10.45)"><rect x="11.1" y="0.3" width="1.8" height="2.55" rx="0.9"/></g></g>
+  <g id="part-ray-5"><g transform="rotate(90 12 10.45)"><rect x="11.1" y="0.3" width="1.8" height="2.55" rx="0.9"/></g></g>
+</svg>

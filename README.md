@@ -15,13 +15,23 @@ turning off are animated separately.
 - **Easy to contribute, for people and AI agents:** a small, strict format, a
   closed list of motion presets and a validator (planned).
 
-Status: early. The format is a draft and the icons live in the gallery
-mockup for now.
+Status: early. The format is a draft; 11 icons so far.
 
 ## Try it
 
 Open `gallery/index.html` in a browser. Tap an icon to change its state; use
 the 0.25x speed to see each step of the motion.
+
+## Tools
+
+Needs Node.js 18 or newer.
+
+```
+npm install
+npm run check     # validate every icon in icons/ (or: npm run check -- lock)
+npm run build     # rebuild gallery/icons.js from icons/ and presets/
+npm test          # both, and fail if gallery/icons.js is out of date
+```
 
 ## How an icon is made
 

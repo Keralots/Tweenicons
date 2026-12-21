@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-dock"><rect x="6" y="1" width="12" height="2" rx="0.8"/></g>
+  <g id="part-dust-1"><circle cx="3.2" cy="20" r="0.86"/></g>
+  <g id="part-dust-2"><circle cx="1.9" cy="16.9" r="0.86"/></g>
+  <g id="part-dust-3"><circle cx="6.1" cy="22.4" r="0.86"/></g>
+  <g id="part-bot"><circle cx="12" cy="12.15" r="8.35"/></g>
+  <g id="part-bumper"><path fill-rule="evenodd" d="M5.05 12.5Q12 17.45 18.95 12.5v1.85Q12 19.3 5.05 14.35Z"/><rect x="10.5" y="17.4" width="3" height="1.4" rx="0.7"/></g>
+  <g id="part-sensor"><path fill-rule="evenodd" d="M12 6.6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1.65a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Z"/></g>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "switch",
+  "title": "Switch",
+  "ha": {"domain": "switch"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#55ddb3", "light": "#088667"},
+  "parts": {
+    "track": {},
+    "fill": {
+      "pivot": [1, 12],
+      "pose": {"off": {"sx": 0}},
+      "fill": {"from": "accent"},
+      "wipe": [1, 6, 22, 12]
+    },
+    "thumb": {"pivot": [7, 12], "pose": {"on": {"x": 10}}, "fill": {"from": "white"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["thumb"], "preset": "glide", "at": 0, "ms": 675},
+      {"parts": ["fill"], "preset": "pour", "at": 0, "ms": 675}
+    ],
+    "off": [
+      {"parts": ["thumb"], "preset": "return", "at": 0, "ms": 570},
+      {"parts": ["fill"], "preset": "drain", "at": 0, "ms": 570}
+    ]
+  }
+}

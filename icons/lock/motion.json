@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "lock",
+  "title": "Lock",
+  "ha": {"domain": "lock"},
+  "states": ["locked", "unlocked"],
+  "accent": {"dark": "#ffac72", "light": "#ba5020"},
+  "parts": {
+    "shackle": {"pivot": [16.25, 11], "pose": {"unlocked": {"y": -2, "r": 28, "c": 1}}},
+    "body": {"pivot": [12, 22], "pose": {"unlocked": {"c": 1}}},
+    "keyhole": {
+      "pivot": [12, 15.2],
+      "pose": {"unlocked": {"r": 90}},
+      "parent": "body",
+      "fill": {"from": "ink"}
+    }
+  },
+  "transitions": {
+    "unlocked": [
+      {"parts": ["keyhole"], "preset": "turn", "at": 0, "ms": 400},
+      {"parts": ["body"], "preset": "jiggle", "at": 95, "ms": 580},
+      {"parts": ["shackle"], "preset": "lift-swing", "at": 230, "ms": 730}
+    ],
+    "locked": [
+      {"parts": ["shackle"], "preset": "latch", "at": 0, "ms": 580},
+      {"parts": ["body"], "preset": "snap", "at": 450, "ms": 390},
+      {"parts": ["keyhole"], "preset": "reset", "at": 470, "ms": 400}
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-shackle"><path fill-rule="evenodd" d="M6.5 12V8a5.5 5.5 0 1 1 11 0v5H15V8a3 3 0 1 0-6 0v4Z"/></g>
+  <g id="part-body"><rect x="4" y="10" width="16" height="12" rx="2"/></g>
+  <g id="part-keyhole"><circle cx="12" cy="15.2" r="1.8"/><rect x="11.1" y="15" width="1.8" height="4" rx="0.65"/></g>
+</svg>

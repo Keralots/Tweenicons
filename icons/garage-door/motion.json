@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "garage-door",
+  "title": "Garage door",
+  "ha": {"domain": "cover", "device_class": "garage"},
+  "states": ["closed", "open"],
+  "accent": {"dark": "#ffb56b", "light": "#ad5704"},
+  "parts": {
+    "house": {"pivot": [12, 21], "pose": {"open": {"c": 1}}},
+    "lamp": {
+      "pivot": [12, 7],
+      "pose": {"closed": {"a": 0}, "open": {"a": 0}},
+      "fill": {"from": "#fff3ae"}
+    },
+    "panel-1": {"pose": {"open": {"y": -10.7}}, "clip": [5, 11, 14, 11]},
+    "panel-2": {"pose": {"open": {"y": -10.7}}, "clip": [5, 11, 14, 11]},
+    "panel-3": {"pose": {"open": {"y": -10.7}}, "clip": [5, 11, 14, 11]}
+  },
+  "transitions": {
+    "open": [
+      {"parts": ["lamp"], "preset": "blink", "at": 0, "ms": 1010},
+      {
+        "parts": ["panel-1", "panel-2", "panel-3"],
+        "preset": "hoist",
+        "at": 90,
+        "ms": 840,
+        "stagger": 26
+      },
+      {"parts": ["house"], "preset": "tint", "at": 395, "ms": 640}
+    ],
+    "closed": [
+      {"parts": ["lamp"], "preset": "blink", "at": 0, "ms": 980},
+      {
+        "parts": ["panel-3", "panel-2", "panel-1"],
+        "preset": "lower",
+        "at": 105,
+        "ms": 810,
+        "stagger": 21
+      },
+      {"parts": ["house"], "preset": "tint", "at": 275, "ms": 735}
+    ]
+  }
+}

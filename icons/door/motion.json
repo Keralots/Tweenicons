@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "door",
+  "title": "Door",
+  "ha": {"domain": "binary_sensor", "device_class": "door"},
+  "states": ["off", "on"],
+  "labels": ["Closed", "Open"],
+  "accent": {"dark": "#ff9e68", "light": "#c25018"},
+  "parts": {
+    "frame": {"pivot": [12, 20], "pose": {"on": {"c": 0.86}}},
+    "opening": {
+      "pivot": [6, 12],
+      "pose": {"off": {"a": 0}, "on": {"a": 0.17}},
+      "fill": {"from": "accent"}
+    },
+    "leaf": {"pivot": [7, 12], "pose": {"on": {"sx": 0.53, "k": 21, "c": 1}}},
+    "lever": {
+      "pivot": [15.15, 12.52],
+      "pose": {"on": {"sx": 1.3}},
+      "parent": "leaf",
+      "fill": {"from": "ink"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["lever"], "preset": "press", "at": 0, "ms": 510},
+      {"parts": ["leaf"], "preset": "swing", "at": 135, "ms": 905},
+      {"parts": ["opening"], "preset": "reveal", "at": 240, "ms": 625},
+      {"parts": ["frame"], "preset": "tint", "at": 345, "ms": 610}
+    ],
+    "off": [
+      {"parts": ["leaf"], "preset": "slam", "at": 0, "ms": 690},
+      {"parts": ["opening"], "preset": "shade", "at": 50, "ms": 475},
+      {"parts": ["lever"], "preset": "click", "at": 260, "ms": 480},
+      {"parts": ["frame"], "preset": "thud", "at": 495, "ms": 375}
+    ]
+  }
+}

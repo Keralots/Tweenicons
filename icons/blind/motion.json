@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "blind",
+  "title": "Blind",
+  "ha": {"domain": "cover"},
+  "states": ["closed", "open"],
+  "accent": {"dark": "#b8a0ff", "light": "#7651d1"},
+  "parts": {
+    "daylight": {
+      "pivot": [11, 5],
+      "pose": {"closed": {"sy": 0.5, "a": 0}, "open": {"a": 0.23}},
+      "fill": {"from": "accent"}
+    },
+    "sun": {"pivot": [13.6, 12.6], "pose": {"closed": {"y": 2, "a": 0}}, "fill": {"from": "accent"}},
+    "slat-1": {"pivot": [11, 5.75], "pose": {"open": {"y": 0, "sy": 0.27, "c": 1}}},
+    "slat-2": {"pivot": [11, 9], "pose": {"open": {"y": -2.45, "sy": 0.27, "c": 1}}},
+    "slat-3": {"pivot": [11, 12.25], "pose": {"open": {"y": -4.9, "sy": 0.27, "c": 1}}},
+    "slat-4": {"pivot": [11, 15.5], "pose": {"open": {"y": -7.35, "sy": 0.27, "c": 1}}},
+    "slat-5": {"pivot": [11, 18.75], "pose": {"open": {"y": -9.8, "sy": 0.27, "c": 1}}},
+    "cord": {"pivot": [20, 4], "pose": {"open": {"sy": 1.38, "c": 1}}},
+    "pull": {"pivot": [20, 14.1], "pose": {"open": {"sy": 0.725, "c": 1}}, "parent": "cord"},
+    "rail": {"pivot": [12, 3], "pose": {"open": {"c": 1}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts": ["cord"], "preset": "tug", "at": 0, "ms": 610},
+      {"parts": ["pull"], "preset": "tint", "at": 0, "ms": 610},
+      {
+        "parts": ["slat-5", "slat-4", "slat-3", "slat-2", "slat-1"],
+        "preset": "roll-up",
+        "at": 95,
+        "ms": 635,
+        "stagger": 65
+      },
+      {"parts": ["daylight"], "preset": "reveal", "at": 170, "ms": 610},
+      {"parts": ["sun"], "preset": "reveal", "at": 370, "ms": 600},
+      {"parts": ["rail"], "preset": "tint", "at": 440, "ms": 520}
+    ],
+    "closed": [
+      {"parts": ["cord"], "preset": "release", "at": 0, "ms": 690},
+      {"parts": ["pull"], "preset": "tint", "at": 0, "ms": 690},
+      {"parts": ["rail"], "preset": "tint", "at": 0, "ms": 630},
+      {
+        "parts": ["slat-1", "slat-2", "slat-3", "slat-4", "slat-5"],
+        "preset": "drop",
+        "at": 55,
+        "ms": 610,
+        "stagger": 71
+      },
+      {"parts": ["sun"], "preset": "shade", "at": 90, "ms": 430},
+      {"parts": ["daylight"], "preset": "shade", "at": 285, "ms": 585}
+    ]
+  }
+}

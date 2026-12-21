@@ -13,15 +13,18 @@ order and do not skip the checks.
    that never move can share one part.
 3. **Draw `icon.svg`.** 24 x 24, filled shapes only, one
    `<g id="part-<name>">` per part, in rest geometry of the first state, no
-   transforms inside parts. MDI-like style: minimum feature 1.5 units, readable
-   at 24 px. Draw it yourself; never trace or copy another icon set.
+   colours (they come from `motion.json`). MDI-like style: minimum feature 1.5
+   units, readable at 24 px. Draw it yourself; never trace or copy another
+   icon set. `icons/lock/` is a small complete example.
 4. **Write `motion.json`.** Rest poses for both states, then one step list per
    target state. Use only presets from `presets/presets.json`. Give the way in
    and the way out different motion (a door swings open but slams shut).
    Keep each transition within 1200 ms.
-5. **Check.** Validate `motion.json` against `schema/motion.schema.json`.
-   Then look at the motion: open the gallery at 0.25x speed (later:
+5. **Check.** Run `npm install` once, then `npm run check -- <id>` and fix
+   every error it lists. Run `npm run build` to add the icon to the gallery,
+   open `gallery/index.html` at 0.25x speed (later:
    `statecons render <id> --frames`) and check every step at 24 px and 96 px.
+   `npm test` must pass before a pull request.
 6. **Describe the pull request:** the icon, its states, one line per
    transition, and confirm the drawing is original.
 
