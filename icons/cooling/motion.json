@@ -6,7 +6,7 @@
   "states": ["idle", "cooling"],
   "accent": {"dark": "#69d6ff", "light": "#0275b9"},
   "parts": {
-    "crystal": {"pivot": [12, 12], "pose": {"cooling": {"r": 60, "c": 1}}},
+    "crystal": {"pivot": [12, 12], "pose": {"cooling": {"r": 60, "c": 1}}, "symmetry": 60},
     "arm-1": {
       "pivot": [12, 12],
       "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
@@ -64,7 +64,8 @@
         "ms": 475,
         "stagger": 60
       },
-      {"parts": ["crystal"], "preset": "reset", "at": 70, "ms": 815}
+      {"parts": ["crystal"], "preset": "coast", "at": 0, "ms": 1000, "ease": "out"}
     ]
-  }
+  },
+  "loop": {"cooling": [{"parts": ["crystal"], "preset": "spin", "at": 0, "ms": 6000, "ease": "linear"}]}
 }

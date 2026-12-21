@@ -153,8 +153,9 @@ A preset is a list of keys `[time, progress, overrides]`:
 
 The start `[0, 0]` and end `[1, 1]` keys are implied. With `ease: flow` the
 motion passes through keys without stopping (monotone cubic); other easings
-apply per segment. `spin` adds 360 degrees per period; `spin-down` stops on a
-multiple of the part's `symmetry`.
+apply per segment. `spin` adds 360 degrees per period; `spin-down` makes
+most of a turn and stops on a multiple of the part's `symmetry`; `coast` stops on
+the next one at least 20 degrees ahead, for slow loops.
 
 Presets live in one shared file. Icons pick from that list; a new preset is
 its own pull request with a gallery example.

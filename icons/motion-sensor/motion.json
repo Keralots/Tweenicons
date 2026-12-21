@@ -32,5 +32,6 @@
       {"parts": ["forearm", "front-arm", "back-arm"], "preset": "join", "at": 160, "ms": 510, "stagger": 60},
       {"parts": ["head"], "preset": "drop", "at": 210, "ms": 610}
     ]
-  }
+  },
+  "loop": {"on": [{"parts": ["trail-1", "trail-2"], "preset": "draft", "at": 0, "ms": 1500, "stagger": 200}]}
 }

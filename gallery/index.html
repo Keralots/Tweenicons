@@ -220,6 +220,7 @@ function frames(preset,from,to,symmetry=360){
  if(preset==='spin-down'){
    to={...to,r:symmetry*Math.round((from.r+305)/symmetry)};
  }
+ if(preset==='coast')to={...to,r:symmetry*Math.ceil((from.r+20)/symmetry)};
  const keys=PRESETS[preset].map(([time,t,override])=>{
    const pose=mix(from,to,t);
    for(const key in override)if(key in defaults)pose[key]=override[key];

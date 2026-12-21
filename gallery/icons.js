@@ -615,6 +615,7 @@ window.STATECONS = {
     }
    ]
   ],
+  "coast": [],
   "kindle": [
    [
     0.17,
@@ -1432,7 +1433,8 @@ window.STATECONS = {
         "r": 60,
         "c": 1
        }
-      }
+      },
+      "symmetry": 60
      },
      "arm-1": {
       "pivot": [
@@ -1610,9 +1612,23 @@ window.STATECONS = {
        "parts": [
         "crystal"
        ],
-       "preset": "reset",
-       "at": 70,
-       "ms": 815
+       "preset": "coast",
+       "at": 0,
+       "ms": 1000,
+       "ease": "out"
+      }
+     ]
+    },
+    "loop": {
+     "cooling": [
+      {
+       "parts": [
+        "crystal"
+       ],
+       "preset": "spin",
+       "at": 0,
+       "ms": 6000,
+       "ease": "linear"
       }
      ]
     }
@@ -2808,6 +2824,20 @@ window.STATECONS = {
        "preset": "drop",
        "at": 210,
        "ms": 610
+      }
+     ]
+    },
+    "loop": {
+     "on": [
+      {
+       "parts": [
+        "trail-1",
+        "trail-2"
+       ],
+       "preset": "draft",
+       "at": 0,
+       "ms": 1500,
+       "stagger": 200
       }
      ]
     }
