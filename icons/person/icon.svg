@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-walls"><path d="M3 9h2.25v10.75h13.5V9H21v12q0 1-1 1H4q-1 0-1-1Z"/></g>
+  <g id="part-roof"><path d="M1 9.2 11.35 1.65q.65-.5 1.3 0L23 9.2l-1.4 1.95L12 4.2l-9.6 6.95Z"/></g>
+  <g id="part-shoulders"><path d="M3 19c0-4.35 5.2-6 9-6s9 1.65 9 6v1q0 1-1 1H4q-1 0-1-1Z"/></g>
+  <g id="part-head"><circle cx="12" cy="6.5" r="4.3"/></g>
+</svg>

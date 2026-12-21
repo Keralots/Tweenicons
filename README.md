@@ -30,6 +30,7 @@ Needs Node.js 18 or newer.
 npm install
 npm run check     # validate every icon in icons/ (or: npm run check -- lock)
 npm run build     # rebuild gallery/icons.js from icons/ and presets/
+npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
 npm test          # both, and fail if gallery/icons.js is out of date
 ```
 

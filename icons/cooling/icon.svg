@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-crystal"><circle cx="12" cy="12" r="3.3"/></g>
+  <g id="part-arm-1"><g transform="rotate(0 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-arm-2"><g transform="rotate(60 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-arm-3"><g transform="rotate(120 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-arm-4"><g transform="rotate(180 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-arm-5"><g transform="rotate(240 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-arm-6"><g transform="rotate(300 12 12)"><rect x="11" y="1" width="2" height="9.5" rx="0.8"/><path d="M7.9 4.2l1.35-1.35L12 5.6l2.75-2.75 1.35 1.35L12 8.3Z"/></g></g>
+  <g id="part-center"><circle cx="12" cy="12" r="1.5"/></g>
+</svg>

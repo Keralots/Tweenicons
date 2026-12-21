@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-rim"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Zm0 2.3a7.7 7.7 0 1 0 0 15.4 7.7 7.7 0 1 0 0-15.4Z"/></g>
+  <g id="part-disc"><circle cx="12" cy="12" r="9"/></g>
+  <g id="part-down"><path d="M5.45 12.35 7.35 10.45 12 15.1l-1.9 1.9Z"/></g>
+  <g id="part-up"><path d="M8.2 15.1 16.65 6.65 18.55 8.55 10.1 17Z"/></g>
+</svg>

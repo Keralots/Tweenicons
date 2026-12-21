@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "check",
+  "title": "Check",
+  "ha": {"domain": "binary_sensor"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#63e29c", "light": "#098348"},
+  "parts": {
+    "rim": {"pivot": [12, 12], "pose": {"on": {"c": 1}}},
+    "disc": {"pivot": [12, 12], "pose": {"off": {"sx": 0, "sy": 0, "a": 0}, "on": {"c": 1}}, "parent": "rim"},
+    "down": {
+      "pivot": [5.4, 12],
+      "pose": {"off": {"sx": 0}},
+      "wipe": [5.4, 10, 6.7, 7.5],
+      "fill": {"from": "ink"}
+    },
+    "up": {
+      "pivot": [8.2, 12],
+      "pose": {"off": {"sx": 0}},
+      "wipe": [8.2, 6, 10.5, 11.5],
+      "fill": {"from": "ink"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["rim"], "preset": "ignite", "at": 0, "ms": 630},
+      {"parts": ["disc"], "preset": "expand", "at": 65, "ms": 565},
+      {"parts": ["down"], "preset": "pour", "at": 350, "ms": 245},
+      {"parts": ["up"], "preset": "swing", "at": 490, "ms": 415}
+    ],
+    "off": [
+      {"parts": ["up"], "preset": "fold", "at": 0, "ms": 315},
+      {"parts": ["down"], "preset": "drain", "at": 175, "ms": 225},
+      {"parts": ["disc"], "preset": "seal", "at": 250, "ms": 480},
+      {"parts": ["rim"], "preset": "snap", "at": 375, "ms": 420}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cord"><rect x="10.8" y="18" width="2.4" height="5" rx="0.8"/></g>
+  <g id="part-plug"><rect x="8" y="7" width="2.25" height="6" rx="0.65"/><rect x="13.75" y="7" width="2.25" height="6" rx="0.65"/><path d="M5 12q0-1 1-1h12q1 0 1 1v1q0 1-1 1v1a6 5 0 0 1-12 0v-1q-1 0-1-1Z"/></g>
+  <g id="part-socket"><rect x="3" y="2" width="18" height="3" rx="1"/></g>
+  <g id="part-bolt"><path d="M12 12h2.5l-1.6 2.4h2.2l-4.8 4.7.95-3.1H9Z"/></g>
+  <g id="part-spark-1"><rect x="1" y="10" width="3.6" height="2" rx="1" transform="rotate(-30 2.8 11)"/></g>
+  <g id="part-spark-2"><rect x="19.4" y="10" width="3.6" height="2" rx="1" transform="rotate(30 21.2 11)"/></g>
+</svg>

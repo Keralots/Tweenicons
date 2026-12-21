@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "motion-sensor",
+  "title": "Motion sensor",
+  "ha": {"domain": "binary_sensor", "device_class": "motion"},
+  "states": ["off", "on"],
+  "labels": ["Clear", "Detected"],
+  "accent": {"dark": "#ff9974", "light": "#c24c1b"},
+  "parts": {
+    "trail-1": {"pivot": [8, 6], "pose": {"off": {"a": 0, "sx": 0.1}, "on": {"c": 1}}},
+    "trail-2": {"pivot": [6.5, 14], "pose": {"off": {"a": 0, "sx": 0.1}, "on": {"c": 1}}},
+    "torso": {"pivot": [12, 13], "pose": {"on": {"x": 0.6, "r": 25, "c": 1}}},
+    "head": {"pivot": [12, 3.6], "pose": {"on": {"x": 0.3, "c": 1}}, "parent": "torso"},
+    "back-arm": {"pivot": [12, 8.4], "pose": {"on": {"r": 1, "c": 1}}, "parent": "torso"},
+    "front-arm": {"pivot": [12, 8.4], "pose": {"on": {"c": 1}}, "parent": "torso"},
+    "forearm": {"pivot": [16.8, 10.6], "pose": {"on": {"r": -130, "c": 1}}, "parent": "torso"},
+    "back-leg": {"pivot": [12, 13.4], "pose": {"on": {"x": 0.6, "r": 34, "c": 1}}},
+    "front-leg": {"pivot": [12, 13.4], "pose": {"on": {"x": 0.6, "r": -13, "c": 1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["torso"], "preset": "turn", "at": 0, "ms": 710},
+      {"parts": ["back-leg", "front-leg"], "preset": "swing", "at": 65, "ms": 600, "stagger": 95},
+      {"parts": ["back-arm", "front-arm", "forearm"], "preset": "split", "at": 45, "ms": 580, "stagger": 60},
+      {"parts": ["head"], "preset": "roll-up", "at": 120, "ms": 595},
+      {"parts": ["trail-1", "trail-2"], "preset": "shoot", "at": 325, "ms": 430, "stagger": 105}
+    ],
+    "off": [
+      {"parts": ["trail-2", "trail-1"], "preset": "retract", "at": 0, "ms": 300, "stagger": 65},
+      {"parts": ["front-leg", "back-leg"], "preset": "reset", "at": 30, "ms": 555, "stagger": 90},
+      {"parts": ["torso"], "preset": "slam", "at": 115, "ms": 650},
+      {"parts": ["forearm", "front-arm", "back-arm"], "preset": "join", "at": 160, "ms": 510, "stagger": 60},
+      {"parts": ["head"], "preset": "drop", "at": 210, "ms": 610}
+    ]
+  }
+}

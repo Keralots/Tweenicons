@@ -7,9 +7,11 @@
   "scripts": {
     "check": "node tools/check.js",
     "build": "node tools/build-gallery.js",
+    "render": "node tools/render.js",
     "test": "node tools/check.js && node tools/build-gallery.js --verify"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "ajv": "^8.17.1"
   }
 }

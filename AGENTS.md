@@ -21,10 +21,14 @@ order and do not skip the checks.
    and the way out different motion (a door swings open but slams shut).
    Keep each transition within 1200 ms.
 5. **Check.** Run `npm install` once, then `npm run check -- <id>` and fix
-   every error it lists. Run `npm run build` to add the icon to the gallery,
-   open `gallery/index.html` at 0.25x speed (later:
-   `statecons render <id> --frames`) and check every step at 24 px and 96 px.
-   `npm test` must pass before a pull request.
+   every error it lists. Then look at the motion: `npm run render -- <id>`
+   writes `icons/<id>/preview.png`, one row of frames per transition (and
+   loop) at 96 px with the 24 px version under each frame, ending with the rest
+   pose. Open the image and check every frame: nothing cut off, nothing
+   vanishing by accident, no jump between the last frame and "rest", the
+   state readable at 24 px. People can also open `gallery/index.html` (after
+   `npm run build`) at 0.25x speed. `npm test` must pass before a pull
+   request.
 6. **Describe the pull request:** the icon, its states, one line per
    transition, and confirm the drawing is original.
 

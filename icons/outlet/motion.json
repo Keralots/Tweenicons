@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "outlet",
+  "title": "Outlet",
+  "ha": {"domain": "switch", "device_class": "outlet"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#ffbe62", "light": "#b35a08"},
+  "parts": {
+    "cord": {"pivot": [12, 23], "pose": {"on": {"sy": 2.4, "c": 1}}},
+    "plug": {"pivot": [12, 11], "pose": {"on": {"y": -6, "c": 1}}, "clip": [4, 5, 16, 17]},
+    "socket": {"pivot": [12, 5], "pose": {"on": {"c": 1}}},
+    "bolt": {
+      "pivot": [12, 15.5],
+      "pose": {"off": {"sx": 0.3, "sy": 0.3, "a": 0}},
+      "parent": "plug",
+      "fill": {"from": "ink"}
+    },
+    "spark-1": {"pivot": [12, 8], "pose": {"off": {"a": 0, "sx": 0.6, "sy": 0.6}}, "fill": {"from": "accent"}},
+    "spark-2": {"pivot": [12, 8], "pose": {"off": {"a": 0, "sx": 0.6, "sy": 0.6}}, "fill": {"from": "accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["plug", "cord"], "preset": "turn", "at": 0, "ms": 680},
+      {"parts": ["socket"], "preset": "snap", "at": 345, "ms": 380},
+      {"parts": ["bolt"], "preset": "flare", "at": 385, "ms": 480},
+      {"parts": ["spark-1", "spark-2"], "preset": "shoot", "at": 445, "ms": 410, "stagger": 70}
+    ],
+    "off": [
+      {"parts": ["spark-2", "spark-1"], "preset": "retract", "at": 0, "ms": 280, "stagger": 50},
+      {"parts": ["bolt"], "preset": "shade", "at": 35, "ms": 275},
+      {"parts": ["plug", "cord"], "preset": "drop", "at": 90, "ms": 655},
+      {"parts": ["socket"], "preset": "dim", "at": 220, "ms": 485}
+    ]
+  }
+}

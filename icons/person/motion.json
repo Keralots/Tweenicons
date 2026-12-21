@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "person",
+  "title": "Person",
+  "ha": {"domain": "person"},
+  "states": ["not_home", "home"],
+  "labels": ["Away", "Home"],
+  "accent": {"dark": "#64e0c3", "light": "#007f69"},
+  "parts": {
+    "walls": {"pivot": [12, 22], "pose": {"not_home": {"sy": 0, "a": 0}, "home": {"c": 1}}},
+    "roof": {"pivot": [12, 2], "pose": {"not_home": {"sx": 0.25, "sy": 0.25, "a": 0}, "home": {"c": 1}}},
+    "shoulders": {"pivot": [12, 21], "pose": {"home": {"y": -3, "sx": 0.56, "sy": 0.56, "c": 1}}},
+    "head": {"pivot": [12, 6.5], "pose": {"home": {"y": -0.8, "c": 1}}, "parent": "shoulders"}
+  },
+  "transitions": {
+    "home": [
+      {"parts": ["shoulders"], "preset": "turn", "at": 0, "ms": 750},
+      {"parts": ["head"], "preset": "drop", "at": 50, "ms": 690},
+      {"parts": ["roof"], "preset": "unfold", "at": 190, "ms": 650},
+      {"parts": ["walls"], "preset": "expand", "at": 345, "ms": 560}
+    ],
+    "not_home": [
+      {"parts": ["walls"], "preset": "fold", "at": 0, "ms": 445},
+      {"parts": ["roof"], "preset": "seal", "at": 95, "ms": 520},
+      {"parts": ["shoulders"], "preset": "release", "at": 215, "ms": 650},
+      {"parts": ["head"], "preset": "roll-up", "at": 265, "ms": 655}
+    ]
+  }
+}

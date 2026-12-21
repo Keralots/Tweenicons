@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "automation",
+  "title": "Automation",
+  "ha": {"domain": "automation"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#b399ff", "light": "#7644cf"},
+  "parts": {
+    "gear": {"pivot": [12, 12], "pose": {"on": {"r": 90, "c": 1}}},
+    "stop": {"pivot": [12, 12], "pose": {"on": {"sx": 0.18, "sy": 0.18, "r": 45, "a": 0, "c": 1}}},
+    "play": {"pivot": [9.8, 12], "pose": {"off": {"sx": 0.1, "sy": 0.52, "x": 1.9, "a": 0}, "on": {"c": 1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["gear"], "preset": "turn", "at": 0, "ms": 875},
+      {"parts": ["stop"], "preset": "fold", "at": 60, "ms": 420},
+      {"parts": ["play"], "preset": "unfold", "at": 290, "ms": 590}
+    ],
+    "off": [
+      {"parts": ["play"], "preset": "seal", "at": 0, "ms": 420},
+      {"parts": ["gear"], "preset": "reset", "at": 65, "ms": 690},
+      {"parts": ["stop"], "preset": "flare", "at": 265, "ms": 510}
+    ]
+  }
+}

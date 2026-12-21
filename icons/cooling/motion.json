@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cooling",
+  "title": "Cooling",
+  "ha": {"domain": "climate", "state_from": "hvac_action"},
+  "states": ["idle", "cooling"],
+  "accent": {"dark": "#69d6ff", "light": "#0275b9"},
+  "parts": {
+    "crystal": {"pivot": [12, 12], "pose": {"cooling": {"r": 60, "c": 1}}},
+    "arm-1": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "arm-2": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "arm-3": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "arm-4": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "arm-5": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "arm-6": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.79, "sy": 0.79}, "cooling": {"c": 1}},
+      "parent": "crystal"
+    },
+    "center": {
+      "pivot": [12, 12],
+      "pose": {"idle": {"sx": 0.6, "sy": 0.6}, "cooling": {"c": 1}},
+      "fill": {"from": "ink", "to": "surface"}
+    }
+  },
+  "transitions": {
+    "cooling": [
+      {"parts": ["crystal"], "preset": "turn", "at": 0, "ms": 965},
+      {
+        "parts": ["arm-1", "arm-2", "arm-3", "arm-4", "arm-5", "arm-6"],
+        "preset": "shoot",
+        "at": 110,
+        "ms": 510,
+        "stagger": 80
+      },
+      {"parts": ["center"], "preset": "flare", "at": 220, "ms": 615}
+    ],
+    "idle": [
+      {"parts": ["center"], "preset": "bank", "at": 0, "ms": 515},
+      {
+        "parts": ["arm-6", "arm-5", "arm-4", "arm-3", "arm-2", "arm-1"],
+        "preset": "seal",
+        "at": 0,
+        "ms": 475,
+        "stagger": 60
+      },
+      {"parts": ["crystal"], "preset": "reset", "at": 70, "ms": 815}
+    ]
+  }
+}
