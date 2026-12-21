@@ -1,0 +1,48 @@
+# Adding or changing an icon (for AI agents and people)
+
+Read [SPEC.md](SPEC.md) once. This page is the short procedure. Follow it in
+order and do not skip the checks.
+
+## Steps
+
+1. **Pick the icon.** One HA domain (and device class) with exactly two states
+   to animate between. Check `icons/` for an existing icon first. The folder
+   name is the id: `icons/garage-door/`.
+2. **Plan the parts before drawing.** Write down which pieces move, around
+   which pivot, and what each does on the way in and on the way out. Pieces
+   that never move can share one part.
+3. **Draw `icon.svg`.** 24 x 24, filled shapes only, one
+   `<g id="part-<name>">` per part, in rest geometry of the first state, no
+   transforms inside parts. MDI-like style: minimum feature 1.5 units, readable
+   at 24 px. Draw it yourself; never trace or copy another icon set.
+4. **Write `motion.json`.** Rest poses for both states, then one step list per
+   target state. Use only presets from `presets/presets.json`. Give the way in
+   and the way out different motion (a door swings open but slams shut).
+   Keep each transition within 1200 ms.
+5. **Check.** Validate `motion.json` against `schema/motion.schema.json`.
+   Then look at the motion: open the gallery at 0.25x speed (later:
+   `statecons render <id> --frames`) and check every step at 24 px and 96 px.
+6. **Describe the pull request:** the icon, its states, one line per
+   transition, and confirm the drawing is original.
+
+## Rules that are easy to break
+
+- Only these channels exist: `x y sx sy r h k a c` (SPEC 3.2). No path
+  morphing, no blur, no stroke drawing. A microcontroller must be able to play
+  it with transforms, opacity, colour and rectangle clips.
+- Every part named in `motion.json` exists in `icon.svg` and the other way
+  round.
+- A part whose rest pose differs between the states needs a step in both
+  transitions, or it jumps.
+- Colour should follow motion (`c` animated by a step), not switch at once.
+- Never invent a preset inside an icon. A new preset is a separate pull
+  request with a gallery example.
+- English only. No em or en dashes in any file.
+
+## Good motion, in short
+
+- Anticipation before a big move, a small overshoot at the end.
+- Stagger repeated parts (rays, slats, panels) by 40 to 120 ms.
+- Something must read as the state at a glance at 24 px: colour plus one clear
+  shape change.
+- Loops (fan, flame) are calm; they run for a long time on a small screen.

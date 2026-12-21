@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Statecons motion.json",
+  "description": "States, rest poses and choreography of one icon. See SPEC.md section 3. Cross-file rules (part names match icon.svg, preset names exist, timing limits) are checked by the validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "ha", "states", "accent", "parts", "transitions"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/$defs/name" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "ha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain"],
+      "properties": {
+        "domain": { "type": "string", "pattern": "^[a-z_]+$" },
+        "device_class": { "type": "string", "pattern": "^[a-z_]+$" },
+        "state_from": { "type": "string", "pattern": "^[a-z_]+$" }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "labels": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 20 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "accent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dark", "light"],
+      "properties": {
+        "dark": { "$ref": "#/$defs/hex" },
+        "light": { "$ref": "#/$defs/hex" }
+      }
+    },
+    "parts": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/part" }
+    },
+    "transitions": {
+      "type": "object",
+      "minProperties": 2,
+      "maxProperties": 2,
+      "additionalProperties": { "$ref": "#/$defs/steps" }
+    },
+    "loop": {
+      "type": "object",
+      "maxProperties": 2,
+      "additionalProperties": { "$ref": "#/$defs/steps" }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 32 },
+    "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+    "rect": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "colour": {
+      "anyOf": [
+        { "enum": ["off", "accent", "ink", "surface", "white"] },
+        { "$ref": "#/$defs/hex" }
+      ]
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -24, "maximum": 24 },
+        "y": { "type": "number", "minimum": -24, "maximum": 24 },
+        "sx": { "type": "number", "minimum": -4, "maximum": 4 },
+        "sy": { "type": "number", "minimum": -4, "maximum": 4 },
+        "r": { "type": "number", "minimum": -720, "maximum": 720 },
+        "h": { "type": "number", "minimum": -60, "maximum": 60 },
+        "k": { "type": "number", "minimum": -60, "maximum": 60 },
+        "a": { "type": "number", "minimum": 0, "maximum": 1 },
+        "c": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pivot": {
+          "type": "array",
+          "items": { "type": "number", "minimum": -12, "maximum": 36 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pose": {
+          "type": "object",
+          "maxProperties": 2,
+          "additionalProperties": { "$ref": "#/$defs/pose" }
+        },
+        "parent": { "$ref": "#/$defs/name" },
+        "fill": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": { "$ref": "#/$defs/colour" },
+            "to": { "$ref": "#/$defs/colour" }
+          }
+        },
+        "clip": { "$ref": "#/$defs/rect" },
+        "wipe": { "$ref": "#/$defs/rect" },
+        "symmetry": { "type": "number", "exclusiveMinimum": 0, "maximum": 360 }
+      },
+      "not": { "required": ["clip", "wipe"] }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parts", "preset", "at", "ms"],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "preset": { "type": "string", "pattern": "^[a-z][a-z-]*$" },
+        "at": { "type": "integer", "minimum": 0, "maximum": 1200 },
+        "ms": { "type": "integer", "minimum": 50, "maximum": 6000 },
+        "stagger": { "type": "integer", "minimum": 0, "maximum": 400 },
+        "ease": { "enum": ["flow", "linear", "smooth", "in", "out"] }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/step" },
+      "minItems": 1
+    }
+  }
+}

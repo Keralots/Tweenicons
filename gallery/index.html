@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statecons - Smart home icons</title>
+<style>
+:root{
+ color-scheme:dark;--bg:#0d1016;--surface:#181d26;--edge:#2b313d;--line:#343c49;
+ --ink:#f3f6fc;--soft:#a4aebe;--quiet:#8994a6;--off:#97a4b8;--mint:#66e5c4;
+ --action:#66e5c4;--selected:#18262b;--inset:#10151d;--size:96px
+}
+.light{
+ color-scheme:light;--bg:#f4f6fa;--surface:#fff;--edge:#dce1ea;--line:#cbd2de;
+ --ink:#182130;--soft:#505f73;--quiet:#627087;--off:#738297;--mint:#06745d;
+ --action:#7ce6c8;--selected:#f3fffb;--inset:#edf1f7
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,pre:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{width:min(1140px,92%);margin:auto}
+header{border-bottom:1px solid var(--edge)}
+nav,.brand,.row,.controls,.segment,.btn,.state,.status,.intro,.inspect-title,footer{display:flex;align-items:center}
+nav,.row,.intro,.inspect-title,footer{justify-content:space-between}
+nav{height:74px}
+.brand{font-weight:725;font-size:23px;letter-spacing:-.9px;gap:10px}
+.brand svg{color:var(--mint);width:32px}
+.controls{gap:12px}
+.status{color:var(--soft);font-size:13px;gap:7px;margin-right:8px}
+.ui{width:18px;height:18px;fill:currentColor;flex:none}
+.btn,.segment{border:1px solid var(--line);border-radius:10px;height:40px;font-size:14px;font-weight:550}
+.btn{justify-content:center;gap:9px;padding:0 15px;background:var(--surface)}
+.btn:hover,.segment button:hover{color:var(--ink);background:var(--edge)}
+.primary{background:var(--action);color:#08241f;border-color:transparent;font-weight:650}
+.primary:hover{background:#96f4da;color:#08241f}
+.segment{background:var(--inset);padding:3px;gap:2px}
+.segment button{color:var(--soft);border-radius:7px;height:100%;min-width:49px;flex:1;font-size:13px;font-variant-numeric:tabular-nums}
+.segment [aria-pressed=true],.segment [aria-pressed=true]:hover{color:var(--ink);background:var(--line)}
+.light .segment [aria-pressed=true]{background:var(--surface);box-shadow:0 1px 3px #16243928}
+.intro{margin:36px 0 24px;align-items:flex-end;gap:18px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.2;letter-spacing:-1.35px;font-weight:680}
+p{color:var(--soft);margin-top:7px}
+.size-label{font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card,.speed,.panel{background:var(--surface);border:1px solid var(--edge);border-radius:16px;min-width:0}
+.card,.speed{height:182px;padding:0 18px 17px}
+.card{display:flex;flex-direction:column;transition:background .22s,border-color .22s;--hue:var(--dark)}
+.light .card{--hue:var(--day)}
+.card:hover{border-color:var(--quiet)}
+.card.sel{border-color:var(--mint);background:var(--selected)}
+.stage{display:grid;place-items:center;flex:1;width:100%}
+.stage svg{width:var(--size);height:var(--size);fill:var(--off)}
+.row{gap:4px;width:100%;text-align:left;font-size:15px;letter-spacing:-.25px;font-weight:600}
+.state{gap:6px;border-radius:20px;padding:4px 10px;font-weight:550;font-size:12px;letter-spacing:0;line-height:1.4;color:var(--soft);background:color-mix(in srgb,currentColor 10%,transparent);transition:color .4s .16s,background .4s .16s}
+.state::before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+.on .state{color:var(--hue)}
+.speed{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:0;background:var(--inset);gap:14px}
+.speed h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:560}
+.speed .segment{width:100%;max-width:205px;background:var(--bg)}
+.speed .segment button{min-width:0}
+.speed .ui{color:var(--mint);width:21px;height:21px}
+h2{font-size:24px;letter-spacing:-.7px;margin:48px 0 6px}
+h3{font-size:16px;font-weight:625}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:16px}
+.panel{padding:22px}
+.inspect-title{gap:6px;margin-bottom:16px}
+code,pre,.mono{font:13px/1.65 ui-monospace,Consolas,monospace}
+.inspect-title code,.inspect-title h3{font-size:15px;font-weight:600}
+.inspect-title span,footer{font-size:13px;color:var(--soft)}
+.inspect-title .btn{font-size:13px;height:32px;padding:0 10px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:var(--inset);border-radius:10px;padding:16px;scrollbar-color:var(--line) transparent}
+.tree{color:var(--soft);line-height:1.6;font-size:14px}
+.tree b{color:var(--ink);font-weight:550;display:block;margin:14px 0 3px}
+.tree code{color:var(--mint);display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 26px}
+.cols p{font-size:14px;line-height:1.65}
+.sub{max-width:780px}
+.presets{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.presets code{background:var(--surface);border-radius:6px;padding:3px 8px;color:var(--soft)}
+footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:12px}
+@media(max-width:1050px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .detail{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
+@media(max-width:760px){
+ nav{height:64px}.brand{font-size:21px}.status{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .detail,.cols{grid-template-columns:1fr}
+ .intro{margin:24px 0 18px}.intro .controls{justify-content:space-between;width:100%;gap:6px}
+ .size-label{display:none}.card,.speed{padding:0 12px 13px;height:166px}
+ .speed{padding-bottom:0}.row{font-size:14px}.state{padding:3px 7px}
+}
+@media(max-width:500px){
+ .wrap{width:93%}.card{height:176px;padding:0 5px 12px}.grid{gap:9px}
+ .row{flex-direction:column;gap:4px}.speed{padding:0 6px}.speed .segment button{font-size:12px}
+ .speed h3{font-size:13px;gap:5px}.btn{padding:0 11px}.segment button{min-width:43px}
+ .intro p{font-size:14px}.panel{padding:16px}.controls{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Gallery settings">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+<rect x="1" y="12" width="6" height="13" rx="3" opacity=".55"/>
+<rect x="10" y="5" width="6" height="22" rx="3" opacity=".8"/>
+<path d="M20 6.7a2 2 0 0 1 3.2-1.6l8 9.5q1 1.4 0 2.8l-8 9.5a2 2 0 0 1-3.2-1.6z"/></svg>Statecons</div>
+<div class="controls"><span class="status">MIT licensed</span>
+<button class="btn" id="theme"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM3.5 5l1.5-1.5 2.2 2.2-1.5 1.5zm13.3 13.3 1.5-1.5 2.2 2.2-1.5 1.5zM19 3.5 20.5 5l-2.2 2.2-1.5-1.5zM5.7 16.8l1.5 1.5L5 20.5 3.5 19z"/><circle cx="12" cy="12" r="5.8"/></svg><span>Light theme</span></button></div>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Smart home icons</h1><p>Select an icon to toggle its state and inspect the motion.</p></div>
+<div class="controls">
+<span class="size-label">Size (px)</span>
+<div class="segment" role="group" aria-label="Icon size in pixels">
+<button data-sz="24" aria-pressed="false">24</button>
+<button data-sz="48" aria-pressed="false">48</button>
+<button data-sz="96" aria-pressed="true">96</button>
+</div>
+<button class="btn primary" id="all"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 3 6 5-6 5v-4H3V7h12zM9 21l-6-5 6-5v4h12v2H9z"/></svg>Toggle all</button>
+</div></div>
+<div class="grid" id="grid">
+<div class="speed">
+<h3><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19a10.5 10.5 0 0 1 13-15l-1.6 1.7A8.4 8.4 0 0 0 4.3 17h15.4c1-2.5.8-5-.3-7.1L21 8.2A10.5 10.5 0 0 1 21 19zM10.6 12.6 20 5l-6.5 10a2 2 0 1 1-2.9-2.4z"/></svg>Playback speed</h3>
+<div class="segment" role="group" aria-label="Playback speed">
+<button data-rate=".25" aria-pressed="false">0.25x</button>
+<button data-rate=".5" aria-pressed="false">0.5x</button>
+<button data-rate="1" aria-pressed="true">1x</button></div>
+</div>
+</div>
+<h2>Motion inspector</h2>
+<div class="detail">
+<section class="panel"><div class="inspect-title"><h3 id="dtitle"></h3><button class="btn" id="toggle">Toggle</button></div><div class="tree" id="dtree"></div></section>
+<section class="panel"><div class="inspect-title"><h3 class="mono">motion.json</h3><span>Times in ms</span></div><pre id="djson" tabindex="0" aria-label="Motion data"></pre></section>
+</div>
+<h2>How an icon is built</h2>
+<p class="sub">Statecons pairs a filled SVG with two short motion sequences. The same parts can be rendered as font glyphs on a microcontroller.</p>
+<div class="cols">
+<section class="panel"><h3>1. Draw</h3><p>Work on a 24 x 24 grid. Give each moving shape its own named group and pivot. Number repeated pieces in the order they appear in the drawing.</p></section>
+<section class="panel"><h3>2. Choreograph</h3><p>Set a start time, duration and easing for each preset. A stagger offsets successive parts. The <code>while</code> list describes loops that start after the transition.</p></section>
+<section class="panel"><h3>3. Build</h3><p>The planned <code>statecons build</code> command will export SVG for the web and a font with motion tables for ESP32 displays running LVGL.</p></section>
+</div>
+<h3>Motion presets</h3>
+<div class="presets" id="presets"></div>
+<h2>Contributing with AI agents</h2>
+<p class="sub">The proposed workflow gives human and automated contributors the same drawing rules and review steps.</p>
+<div class="cols">
+<section class="panel"><h3>Drawing guide</h3><p>Document grid spacing, part names and pivot placement in <code>AGENTS.md</code> and <code>llms.txt</code> with a complete example.</p></section>
+<section class="panel"><h3>Strict schema</h3><p>Limit each motion step to known parts, presets, easing curves and timing values.</p></section>
+<section class="panel"><h3>Validation</h3><p>Check that both directions are present, that all parts exist and that the drawing fits the grid.</p></section>
+<section class="panel"><h3>Review frames</h3><p>Render both sequences at 24 and 96 pixels. Look for clipped edges, disappearing details and jumps between frames.</p></section>
+<section class="panel"><h3>Template icon</h3><p>Start from a blank SVG and a motion file with both state names in place.</p></section>
+<section class="panel"><h3>Pull requests</h3><p>Attach frame strips and validation results. Confirm that every drawing is original and suitable for the MIT license.</p></section>
+</div>
+<footer><span>Statecons - MIT license</span><span>Astra gallery mockup</span></footer>
+</main>
+<script>
+'use strict';
+// Coordinates and translations are in grid units. Angles are in degrees.
+// Each intermediate key is [time, progress between poses, optional overrides].
+// Values outside 0..1 give a part anticipation or follow-through.
+const PRESETS = {
+  ignite:[[.17,0,{sx:1.04,sy:.9}],[.54,.64,{sx:.99,sy:1.07}],[.8,1,{sx:1.035,sy:.975}]],
+  dim:[[.28,.25,{sx:.98,sy:1.025}],[.72,1,{sx:1.04,sy:.92}]],
+  'heat-up':[[.3,.28,{sy:.7}],[.68,1,{sy:1.15}]],
+  cool:[[.42,.12],[.78,.83,{sy:.84}]],
+  shoot:[[.26,.33,{a:.94}],[.66,1.14],[.87,.96]],
+  retract:[[.2,-.08],[.76,.81,{a:.57}]],
+  // The colored track edge stays under the thumb throughout its main travel.
+  glide:[[.18,-.034,{sx:.88,sy:1.07}],[.37,.22,{sx:1.33,sy:.87}],
+         [.66,.92,{sx:1.08,sy:.94}],[.76,1.045,{sx:.87,sy:1.09}],[.89,.974,{sx:1.04,sy:.97}]],
+  return:[[.16,-.026,{sx:.92,sy:1.04}],[.46,.4,{sx:1.39,sy:.83}],
+          [.7,1.035,{sx:.89,sy:1.09}],[.86,.97,{sx:1.05,sy:.96}]],
+  pour:[[.18,.19],[.37,.37],[.66,.69],[.82,1]],
+  drain:[[.16,.19],[.46,.455],[.7,.76]],
+  turn:[[.18,-.09],[.7,1.12]],
+  reset:[[.25,-.06],[.78,1.08]],
+  jiggle:[[.25,.04,{r:-4}],[.45,.16,{r:3}],[.7,.73,{r:-1.3}]],
+  'lift-swing':[[.12,0,{y:.45}],[.37,.4,{y:-2.2,r:0}],[.74,1.14],[.9,.95]],
+  latch:[[.16,-.06],[.59,.78,{y:-2.2,r:0}],[.84,1,{y:.42}]],
+  snap:[[.25,.51,{sy:.91,sx:1.04}],[.6,.9,{sy:1.035,sx:.98}]],
+  tug:[[.2,0,{sy:1.12}],[.7,1.1]],
+  release:[[.38,.26],[.76,1.09]],
+  'roll-up':[[.13,0,{y:.32}],[.8,1,{yOffset:-.42}]],
+  drop:[[.19,.08],[.77,1,{yOffset:.48}],[.9,1,{yOffset:-.16}]],
+  reveal:[[.34,.14],[.85,1.03]],
+  shade:[[.45,.69]],
+  blink:[[.12,1,{a:1}],[.34,1,{a:.18}],[.55,1,{a:1}],[.78,1,{a:.25}]],
+  hoist:[[.13,0,{y:.33}],[.86,.96]],
+  lower:[[.78,1,{y:.33}],[.91,1,{y:-.26}]],
+  tint:[],
+  press:[[.36,0,{r:-29}],[.73,1,{r:5}]],
+  click:[[.5,.4,{r:-17}],[.79,1,{r:6}]],
+  swing:[[.12,.025],[.65,1.13],[.85,.953]],
+  slam:[[.16,-.06],[.73,1],[.85,.927]],
+  thud:[[.21,.52,{x:.54}],[.49,.8,{x:-.32}],[.74,1,{x:.13}]],
+  unfold:[[.14,.015],[.69,1.12],[.87,.96]],
+  seal:[[.16,-.05],[.79,1],[.91,.956]],
+  breeze:[[.33,0,{x:1.5,a:.95,sx:1}],[.65,0,{x:-.9,a:.85,sx:1}]],
+  draft:[[.4,0,{x:-1.3,a:.72,sx:.92}]],
+  'spin-up':[[.12,0,{r:-7}]],
+  spin:[],
+  'spin-down':[[.89,1,{rOffset:4}]],
+  kindle:[[.17,-.22,{sx:.9}],[.54,1.19,{h:-3}],[.77,.91,{h:2}]],
+  ember:[[.21,-.045,{h:2}],[.72,1.23,{sx:.9,h:-2}]],
+  flare:[[.56,1.16],[.8,.93]],
+  bank:[[.39,.19,{sx:1.04}],[.86,.96]],
+  flicker:[[.24,0,{h:2.7,sy:1.04,sx:.97}],[.52,0,{h:-1,sy:.96,sx:1.025}],[.81,0,{h:-2.6,sy:1.025}]],
+  undock:[[.16,0,{y:-.32}],[.54,.83,{r:0}],[.81,1.09,{r:24}]],
+  dock:[[.4,.25,{r:-6}],[.8,1,{y:-.24}],[.93,1,{y:.14}]],
+  roam:[[.22,0,{x:1.6,y:2,r:-18}],[.52,0,{x:-.6,y:2.65,r:-34}],[.79,0,{x:-1.55,y:1.65,r:6}]],
+  collect:[[.21,0,{a:1}],[.74,0,{x:2,y:-1,a:1}],[.95,0,{x:4,y:-3,a:0}]],
+  fold:[[.21,-.055],[.76,1]],
+  split:[[.22,.05],[.72,1.08],[.88,.97]],
+  join:[[.22,-.065],[.87,1]],
+  expand:[[.24,.05],[.74,1.07],[.89,.97]]
+};
+// A monotone cubic passes through a moving key without braking at every
+// waypoint. Only a change in direction brings that channel to rest.
+function flow(keys,j,u){
+ const [a,from]=keys[j-1],[b,to]=keys[j],span=b-a;
+ const value=mix(from,to,ease.smooth(u));
+ function slope(i,key){
+   if(i===0||i===keys.length-1)return 0;
+   const [t,v]=keys[i],[l,prev]=keys[i-1],[r,next]=keys[i+1];
+   const v1=(v[key]-prev[key])/(t-l),v2=(next[key]-v[key])/(r-t);
+   return v1*v2>0?2*v1*v2/(v1+v2):0;
+ }
+ for(const key in defaults){
+   if(from[key]!==to[key])
+     value[key]+=span*u*(1-u)*((1-u)*slope(j-1,key)-u*slope(j,key));
+ }
+ return value;
+}
+const ease = {
+  flow,
+  linear:t=>t,
+  smooth:t=>t*t*(3-2*t),
+  in:t=>t*t,
+  out:t=>1-(1-t)**2
+};
+const step=(part,preset,at,ms,stagger=0,curve='flow')=>({part,preset,at,ms,stagger,ease:curve});
+const rect=(x,y,w,h,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const path=d=>`<path fill-rule="evenodd" d="${d}"/>`;
+const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const part=(name,art,pivot=[12,12],off={},on={},options={})=>({name,art,pivot,off,on,...options});
+const ink={from:'var(--inset)'}, white={from:'#fff'}, accent={from:'var(--hue)'};
+const bulb=path('M12 4.1a6.35 6.35 0 0 1 4.74 10.58Q15.3 16.2 15.3 18H8.7q0-1.8-1.44-3.32A6.35 6.35 0 0 1 12 4.1Z');
+const track=rect(1,6,22,12,6);
+const slats=[1,2,3,4,5].map(i=>'slat-'+i);
+const rays=[-90,-45,0,45,90];
+const blade=path('M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z');
+const icons=[
+{
+ id:'light',name:'Light',domain:'light',states:['off','on'],colors:['#ffd05d','#ac6600'],initial:true,
+ parts:[
+  part('bulb',bulb,[12,18],{},{c:1}),
+  part('warmth',dot(12,10.45,6.05),[12,12],{a:0,sx:.08,sy:.08},{},{...accent,parent:'bulb'}),
+  part('filament',path('M9.3 9.5 12 12.2l2.7-2.7 1.24 1.24-3.04 3.04V18h-1.8v-4.22l-3.04-3.04Z'),[12,18],{},{c:1},{from:'var(--surface)',to:'#fff9da',parent:'bulb'}),
+  part('socket',path('M8.8 19.3h6.4v.9q0 1.35-1.5 1.5l-.8.9h-1.8l-.8-.9q-1.5-.15-1.5-1.5Z')),
+  ...rays.map((angle,i)=>part('ray-'+(i+1),`<g transform="rotate(${angle} 12 10.45)">${rect(11.1,.3,1.8,2.55,.9)}</g>`,
+    [12,10.45],{sx:.61,sy:.61,a:0},{},accent))
+ ],
+ on:[step('bulb','ignite',0,710),step('filament','heat-up',0,355),step('warmth','reveal',65,460),step(['ray-3','ray-2','ray-4','ray-1','ray-5'],'shoot',325,425,65)],
+ off:[step(['ray-5','ray-1','ray-4','ray-2','ray-3'],'retract',0,300,42),step('bulb','dim',110,810),step('warmth','shade',250,615),step('filament','cool',175,800)]
+},
+{
+ id:'switch',name:'Switch',domain:'switch',states:['off','on'],colors:['#55ddb3','#088667'],initial:true,
+ parts:[
+  part('track',track),
+  part('fill',track,[1,12],{sx:0},{},{...accent,wipe:[1,6,22,12]}),
+  part('thumb',dot(7,12,4.15),[7,12],{},{x:10},white)
+ ],
+ on:[step('thumb','glide',0,675),step('fill','pour',0,675)],
+ off:[step('thumb','return',0,570),step('fill','drain',0,570)]
+},
+{
+ id:'lock',name:'Lock',domain:'lock',states:['locked','unlocked'],colors:['#ffac72','#ba5020'],
+ parts:[
+  part('shackle',path('M6.5 12V8a5.5 5.5 0 1 1 11 0v5H15V8a3 3 0 1 0-6 0v4Z'),[16.25,11],{},{y:-2,r:28,c:1}),
+  part('body',rect(4,10,16,12,2),[12,22],{},{c:1}),
+  part('keyhole',dot(12,15.2,1.8)+rect(11.1,15,1.8,4,.65),[12,15.2],{},{r:90},{...ink,parent:'body'})
+ ],
+ on:[step('keyhole','turn',0,400),step('body','jiggle',95,580),step('shackle','lift-swing',230,730)],
+ off:[step('shackle','latch',0,580),step('body','snap',450,390),step('keyhole','reset',470,400)]
+},
+{
+ id:'blind',name:'Blind',domain:'cover',states:['closed','open'],colors:['#b8a0ff','#7651d1'],initial:true,
+ parts:[
+  part('daylight',rect(4,5,14,15,1),[11,5],{sy:.5,a:0},{a:.23},accent),
+  part('sun',dot(13.6,12.6,2.25),[13.6,12.6],{y:2,a:0},{},accent),
+  ...slats.map((s,i)=>part(s,rect(4,5.75+i*3.25,14,2.35,.45),[11,5.75+i*3.25],{},{y:-2.45*i,sy:.27,c:1})),
+  part('cord',rect(19.2,4,1.55,10,.5),[20,4],{},{sy:1.38,c:1}),
+  part('pull',dot(20,14.1,1.43),[20,14.1],{},{sy:1/1.38,c:1},{parent:'cord'}),
+  part('rail',rect(2,2,20,2.7,.75),[12,3],{},{c:1})
+ ],
+ on:[step('cord','tug',0,610),step('pull','tint',0,610),step([...slats].reverse(),'roll-up',95,635,65),step('daylight','reveal',170,610),step('sun','reveal',370,600),step('rail','tint',440,520)],
+ off:[step('cord','release',0,690),step('pull','tint',0,690),step('rail','tint',0,630),step(slats,'drop',55,610,71),step('sun','shade',90,430),step('daylight','shade',285,585)]
+},
+{
+ id:'garage',name:'Garage door',domain:'cover',device_class:'garage',states:['closed','open'],colors:['#ffb56b','#ad5704'],
+ parts:[
+  part('house',path('M1 8 12 2l11 6v13.5h-3V10.7H4v10.8H1Z'),[12,21],{},{c:1}),
+  part('lamp',rect(9.8,6.35,4.4,2.1,1.05),[12,7],{a:0},{a:0},{from:'#fff3ae'}),
+  ...[0,1,2].map(i=>part('panel-'+(i+1),rect(5.3,12+3.45*i,13.4,2.45,.4),[12,12],{},{y:-10.7},{clip:[5,11,14,11]}))
+ ],
+ on:[step('lamp','blink',0,1010),step(['panel-1','panel-2','panel-3'],'hoist',90,840,26),step('house','tint',395,640)],
+ off:[step('lamp','blink',0,980),step(['panel-3','panel-2','panel-1'],'lower',105,810,21),step('house','tint',275,735)]
+},
+{
+ id:'door',name:'Door',domain:'binary_sensor',device_class:'door',states:['off','on'],labels:['Closed','Open'],colors:['#ff9e68','#c25018'],initial:true,
+ parts:[
+  part('frame',path('M4 21V3Q4 2 5 2h14q1 0 1 1v18h-2V4H6v17Z')+rect(2,20,20,2,.6),[12,20],{},{c:.86}),
+  part('opening',rect(6,4,12,16),[6,12],{a:0},{a:.17},accent),
+  part('leaf',rect(7,5,10,15,.35),[7,12],{},{sx:.53,k:21,c:1}),
+  part('lever',rect(12.55,11.75,3.55,1.55,.72)+dot(15.15,12.52,1.01),[15.15,12.52],{},{sx:1.3},{...ink,parent:'leaf'})
+ ],
+ on:[step('lever','press',0,510),step('leaf','swing',135,905),step('opening','reveal',240,625),step('frame','tint',345,610)],
+ off:[step('leaf','slam',0,690),step('opening','shade',50,475),step('lever','click',260,480),step('frame','thud',495,375)]
+},
+{
+ id:'window',name:'Window',domain:'binary_sensor',device_class:'window',states:['off','on'],labels:['Closed','Open'],colors:['#72beff','#1a70bd'],initial:true,
+ parts:[
+  part('sill',rect(1,19.5,22,2.1,.65)+rect(3,2.5,18,1.75,.4),[12,20],{},{c:.84}),
+  ...['left','right'].flatMap((side,i)=>{
+    const x=3+9*i,pivot=[i?21:3,18.75];
+    return [
+     part(side,path(`M${x} 3.5h9v16h-9Z m2 2v4.7h5V5.5Z m0 6.6v5.4h5v-5.4Z`),
+      pivot,{},{sx:.53,k:i?-17:17,c:1}),
+     part(side+'-glass',rect(x+2,5.5,5,12),pivot,{a:.16},{a:.38,c:1},{parent:side})
+    ];
+  }),
+  ...[1,2].map((n,i)=>part('air-'+n,i?rect(9.2,13,5.5,1.55,.76):path('M9 10.1h4.2a.98.98 0 1 0-.98-.98h-1.6a2.58 2.58 0 1 1 2.58 2.58H9a.8.8 0 0 1 0-1.6Z'),
+   [12,12],{x:3,sx:.55,a:0},{x:-3,sx:.55,a:0},accent))
+ ],
+ on:[step(['left','right'],'unfold',0,760,85),step(['left-glass','right-glass'],'tint',75,640,85),step('sill','tint',180,570),step(['air-1','air-2'],'breeze',410,590,115)],
+ off:[step(['air-2','air-1'],'draft',0,335,54),step(['right','left'],'seal',90,610,75),step(['right-glass','left-glass'],'tint',120,515,75),step('sill','tint',320,435)]
+},
+{
+ id:'fan',name:'Fan',domain:'fan',states:['off','on'],colors:['#54d4e5','#007d94'],
+ parts:[
+  part('blades',[0,120,240].map(a=>`<g transform="rotate(${a} 12 12)">${blade}</g>`).join(''),[12,12],{},{r:240,c:1}),
+  part('hub',dot(12,12,3.55),[12,12],{},{},ink),
+  part('motor',dot(12,12,2.25),[12,12],{},{c:1})
+ ],
+ on:[step('motor','flare',0,490),step('blades','spin-up',0,935,0,'in')],
+ off:[step('blades','spin-down',0,1050,0,'out'),step('motor','bank',415,625)],
+ loop:[step('blades','spin',0,600,0,'linear')]
+},
+{
+ id:'heat',name:'Heating',domain:'climate',state_from:'hvac_action',states:['idle','heating'],colors:['#ff7668','#d43822'],initial:true,
+ parts:[
+  part('flame',path('M11 1.8c.65 3.65-1.35 5.18-1.58 8.44C7.94 9.16 7.24 7.76 7.14 6.6 4.65 9.25 3.85 11.84 3.85 14.2a8.15 7.75 0 0 0 16.3 0c0-5.85-4.05-10.54-9.15-12.4Z'),
+    [12,22],{sx:.87,sy:.77},{c:1}),
+  part('core',path('M12.6 9.6c.5 3.52-4.05 4.6-4.05 7.08a3.55 3.55 0 0 0 7.1 0c0-2.42-1.1-5.2-3.05-7.08Z'),[12,20.2],
+   {sy:.57,sx:.75},{c:1},{from:'var(--surface)',to:'#ffda7e',parent:'flame'})
+ ],
+ on:[step('flame','kindle',0,780),step('core','flare',130,675)],
+ off:[step('core','bank',0,525),step('flame','ember',80,800)],
+ loop:[step('flame','flicker',0,1450)]
+},
+{
+ id:'vacuum',name:'Robot vacuum',domain:'vacuum',states:['docked','cleaning'],colors:['#ba96ff','#7a48ca'],
+ parts:[
+  part('dock',rect(6,1,12,2,.8),[12,2],{},{sx:.65,a:.54}),
+  ...[0,1,2].map((i)=>part('dust-'+(i+1),dot([3.2,1.9,6.1][i],[20,16.9,22.4][i],.86),[12,12],{a:0},{a:0},accent)),
+  part('bot',dot(12,12.15,8.35),[12,12],{},{y:2,x:.4,r:17,c:1}),
+  part('bumper',path('M5.05 12.5Q12 17.45 18.95 12.5v1.85Q12 19.3 5.05 14.35Z')+rect(10.5,17.4,3,1.4,.7),[12,12],{},{},{...ink,parent:'bot'}),
+  part('sensor',path('M12 6.6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1.65a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Z'),[12,9.6],{},{},{...ink,parent:'bot'})
+ ],
+ on:[step('bot','undock',0,870),step('dock','shade',175,610)],
+ off:[step(['dust-1','dust-2','dust-3'],'tint',0,180),step('dock','reveal',0,500),step('bot','dock',0,900)],
+ loop:[step('bot','roam',0,3400),step(['dust-1','dust-2','dust-3'],'collect',0,1420,410)]
+},
+{
+ id:'play',name:'Media',domain:'media_player',states:['paused','playing'],colors:['#fa89bc','#be366d'],
+ parts:[
+  part('triangle',path('M6 4.7q0-1.85 1.62-.9l12.43 7.33q1.43.87 0 1.74L7.62 20.2Q6 21.15 6 19.3Z'),[6,12],{},{sx:.22,sy:.76,c:1}),
+  ...[0,1].map(i=>part('bar-'+(i+1),rect(6,4,4,16,.85),[6,12],{x:.22,sx:.27,sy:.65},{x:i*8,c:1}))
+ ],
+ on:[step('triangle','fold',0,535),step(['bar-1','bar-2'],'split',90,630,100)],
+ off:[step(['bar-2','bar-1'],'join',0,505,95),step('triangle','expand',215,565)]
+}
+];
+// Bind each step to its actual glyphs. The inspector reads the same lists.
+const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let selected=icons[0],rate=1,request=0,lastTime=0;
+const defaults={x:0,y:0,sx:1,sy:1,r:0,h:0,k:0,a:1,c:0};
+const mix=(from,to,t)=>{
+ const value={};
+ for(const key in defaults)value[key]=from[key]+(to[key]-from[key])*t;
+ return value;
+};
+function frames(preset,from,to){
+ if(preset==='spin')to={...from,r:from.r+360};
+ if(preset==='spin-down'){
+   // Any multiple of 120 degrees is the same rest pose for this rotor.
+   to={...to,r:120*Math.round((from.r+305)/120)};
+ }
+ const keys=PRESETS[preset].map(([time,t,override])=>{
+   const pose=mix(from,to,t);
+   for(const key in override)if(key in defaults)pose[key]=override[key];
+   pose.y+=override?.yOffset||0;
+   pose.r+=override?.rOffset||0;
+   return [time,pose];
+ });
+ return [[0,from],...keys,[1,to]];
+}
+function sequence(ic,list,active,loop=false){
+ const tracks=[];
+ for(const s of list){
+   [s.part].flat().forEach((name,index)=>{
+     const p=ic.byName[name];
+     const start=s.at+index*s.stagger;
+     const keys=frames(s.preset,loop?p.on:p.pose,active?p.on:p.off);
+     tracks.push({p,start,ms:s.ms,keys,curve:ease[s.ease]});
+   });
+ }
+ return {tracks,duration:Math.max(...tracks.map(t=>t.start+t.ms))};
+}
+function sample(seq,elapsed,loop=false){
+ for(const {p,start,ms,keys,curve} of seq.tracks){
+   let t=(elapsed-start)/ms;
+   if(loop&&t>0)t%=1;
+   if(t<=0){p.pose=keys[0][1];continue}
+   if(t>=1){p.pose=keys.at(-1)[1];continue}
+   const j=keys.findIndex(([time])=>time>=t);
+   const [a,from]=keys[j-1],[b,to]=keys[j];
+   const u=(t-a)/(b-a);
+   p.pose=curve===flow?flow(keys,j,u):mix(from,to,curve(u));
+ }
+}
+function transform(p){
+ const [cx,cy]=p.pivot,{x,y,sx,sy,r,h,k}=p.pose;
+ return `translate(${x+cx} ${y+cy}) rotate(${r}) skewX(${h}) skewY(${k}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`;
+}
+function paint(ic){
+ for(const p of ic.parts){
+   const parentPose=p.parent&&ic.byName[p.parent].pose;
+   if(p.drawn===p.pose&&p.parentPose===parentPose)continue;
+   const {a,c}=p.pose;
+   const matrix=(p.parent?transform(ic.byName[p.parent])+' ':'')+transform(p);
+   (p.mask||p.node).setAttribute('transform',matrix);
+   p.node.setAttribute('opacity',Math.max(0,Math.min(1,a)));
+   const from=p.from||'var(--off)',to=p.to||'var(--hue)';
+   p.node.style.fill=c<=0?from:c>=1?to:`color-mix(in srgb, ${from}, ${to} ${(c*100).toFixed(2)}%)`;
+   p.drawn=p.pose;
+   p.parentPose=parentPose;
+ }
+}
+function rest(ic){
+ ic.play=null;
+ ic.clock=0;
+ for(const p of ic.parts)p.pose=ic.active?p.on:p.off;
+ ic.card.classList.remove('go-on','go-off');
+ paint(ic);
+}
+function tick(time){
+ request=0;
+ const delta=Math.max(0,time-lastTime)*rate;
+ lastTime=time;
+ for(const ic of icons){
+   if(ic.play){
+     const q=ic.play;
+     q.time+=delta*q.direction;
+     if(q.time>=q.duration||q.time<=0&&q.direction<0){
+       const rewind=q.direction<0,clock=ic.clock;
+       rest(ic);
+       if(rewind&&ic.active&&ic.cycle){
+         ic.clock=clock;
+         sample(ic.cycle,clock,true);
+       }
+     }else sample(q,q.time);
+     paint(ic);
+   }else if(ic.active&&ic.cycle){
+     ic.clock+=delta;
+     sample(ic.cycle,ic.clock,true);
+     paint(ic);
+   }
+ }
+ schedule(true);
+}
+function schedule(continuing=false){
+ if(request||reduced.matches||!icons.some(i=>i.play||i.active&&i.cycle))return;
+ if(!continuing)lastTime=performance.now();
+ request=requestAnimationFrame(tick);
+}
+function setState(ic,active){
+ if(ic.active===active)return;
+ ic.active=active;
+ const card=ic.card;
+ card.classList.toggle('on',active);
+ card.setAttribute('aria-pressed',active);
+ card.querySelector('.state').textContent=label(ic);
+ if(reduced.matches){rest(ic);return}
+ // A second tap during travel retraces the current path from this exact frame.
+ if(ic.play)ic.play.direction*=-1;
+ else ic.play={...sequence(ic,active?ic.on:ic.off,active),direction:1,time:0};
+ card.classList.toggle('go-on',active);
+ card.classList.toggle('go-off',!active);
+ schedule();
+}
+function markup(ic,p){
+ const id=ic.id+'-part-'+p.name,clip=p.clip||p.wipe;
+ const glyph=`<g id="${id}" data-part="${p.name}">${p.art}</g>`;
+ if(!clip)return glyph;
+ return `<defs><clipPath id="${id}-clip">${rect(...clip)}</clipPath></defs><g clip-path="url(#${id}-clip)">${glyph}</g>`;
+}
+function label(ic){
+ const state=(ic.labels||ic.states)[Number(ic.active)];
+ return state[0].toUpperCase()+state.slice(1);
+}
+for(const ic of icons){
+ const card=ic.card=document.createElement('button');
+ ic.active=!!ic.initial;
+ card.className='card i-'+ic.id+(ic.active?' on':'');
+ card.dataset.id=ic.id;
+ card.setAttribute('aria-pressed',ic.active);
+ card.style.cssText=`--dark:${ic.colors[0]};--day:${ic.colors[1]}`;
+ card.innerHTML=`<span class="stage"><svg viewBox="0 0 24 24" aria-hidden="true">${ic.parts.map(p=>markup(ic,p)).join('')}</svg></span>
+ <span class="row">${ic.name}<span class="state">${label(ic)}</span></span>`;
+ $('.speed').before(card);
+ ic.byName=Object.fromEntries(ic.parts.map(p=>[p.name,p]));
+ for(const p of ic.parts){
+   p.node=card.querySelector(`[data-part="${p.name}"]`);
+   if(p.wipe)p.mask=card.querySelector('#'+p.node.id+'-clip rect');
+   p.off={...defaults,...p.off};
+   p.on={...defaults,...p.on};
+ }
+ rest(ic);
+ if(ic.loop)ic.cycle=sequence(ic,ic.loop,true,true);
+ card.onclick=()=>{setState(ic,!ic.active);select(ic)};
+}
+function select(ic){
+ selected=ic;
+ for(const i of icons)i.card.classList.toggle('sel',i===ic);
+ $('#dtitle').textContent='icons/'+ic.id+'/';
+ const {id:name,domain,device_class,state_from,states}=ic;
+ const motion={['to '+states[1]]:ic.on,['to '+states[0]]:ic.off};
+ if(ic.loop)motion.while={[states[1]]:ic.loop};
+ const file={name,domain,device_class,state_from,states,default:states[0],motion};
+ $('#djson').textContent=JSON.stringify(file,null,2)
+   .replace(/\{\n\s+"part"[^{}]*\}/g,s=>s.replace(/\n\s*/g,' ').replace('{ ','{').replace(' }','}'));
+ $('#djson').scrollTop=0;
+ $('#dtree').innerHTML=`<b>icon.svg</b>${ic.parts.map(p=>'<code>part-'+p.name+'</code>').join(' ')}
+ <b>motion.json</b>${states[0]} to ${states[1]} and back
+ <b>preview.png</b>Frame strips at 24 and 96 px
+ <b>LICENSE.md</b>MIT license and author credit`;
+}
+$('#presets').innerHTML=Object.keys(PRESETS).map(name=>`<code>${name}</code>`).join('');
+$('#toggle').onclick=()=>setState(selected,!selected.active);
+$('#all').onclick=()=>{
+ const next=icons.some(ic=>!ic.active);
+ for(const ic of icons)setState(ic,next);
+};
+$('#theme').onclick=()=>{
+ const light=document.body.classList.toggle('light');
+ $('#theme span').textContent=light?'Dark theme':'Light theme';
+};
+for(const segment of document.querySelectorAll('.segment')){
+ segment.onclick=e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   for(const item of segment.children)item.setAttribute('aria-pressed',item===b);
+   if(b.dataset.sz)$('#grid').style.setProperty('--size',b.dataset.sz+'px');
+   else rate=Number(b.dataset.rate);
+ };
+}
+function syncMotion(){
+ cancelAnimationFrame(request);
+ request=0;
+ for(const ic of icons)rest(ic);
+ schedule();
+}
+reduced.addEventListener('change',syncMotion);
+select(selected);
+schedule();
+</script>
+</body>
+</html>
