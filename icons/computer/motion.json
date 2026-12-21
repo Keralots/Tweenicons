@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "computer",
+  "title": "Computer",
+  "ha": {"domain": "switch"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#69d6ff", "light": "#0275b9"},
+  "parts": {
+    "stand": {},
+    "bezel": {"pivot": [12, 10], "pose": {"on": {"c": 0.18}}},
+    "glass": {"fill": {"from": "ink"}},
+    "scan": {"pivot": [12, 10.375], "pose": {"off": {"sx": 0.03, "a": 0}}, "fill": {"from": "#dbfcff"}},
+    "screen": {"pivot": [12, 10.375], "pose": {"off": {"sy": 0.03, "a": 0}}, "fill": {"from": "accent"}},
+    "sun": {
+      "pivot": [16.8, 8],
+      "pose": {"off": {"a": 0, "sx": 0.32, "sy": 0.32, "y": 5}},
+      "fill": {"from": "ink"}
+    },
+    "hills": {
+      "pivot": [12, 14.75],
+      "pose": {"off": {"y": 7.5}},
+      "fill": {"from": "ink"},
+      "clip": [4.5, 5, 15, 9.75]
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["bezel"], "preset": "tint", "at": 0, "ms": 625},
+      {"parts": ["scan"], "preset": "unfold", "at": 0, "ms": 340},
+      {"parts": ["screen"], "preset": "expand", "at": 200, "ms": 530},
+      {"parts": ["hills"], "preset": "swing", "at": 415, "ms": 595},
+      {"parts": ["sun"], "preset": "turn", "at": 445, "ms": 675}
+    ],
+    "off": [
+      {"parts": ["sun"], "preset": "shade", "at": 0, "ms": 365},
+      {"parts": ["hills"], "preset": "join", "at": 45, "ms": 425},
+      {"parts": ["screen"], "preset": "fold", "at": 295, "ms": 465},
+      {"parts": ["scan"], "preset": "seal", "at": 645, "ms": 335},
+      {"parts": ["bezel"], "preset": "drain", "at": 210, "ms": 850}
+    ]
+  }
+}

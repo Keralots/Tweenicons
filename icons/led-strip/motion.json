@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "led-strip",
+  "title": "LED strip",
+  "ha": {"domain": "light"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#43e4c4", "light": "#007c72"},
+  "parts": {
+    "tape": {"pivot": [12, 12], "pose": {"on": {"c": 1, "k": -5}}},
+    "led-1": {
+      "pivot": [6.5, 4.75],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    },
+    "led-2": {
+      "pivot": [13, 4.75],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    },
+    "led-3": {
+      "pivot": [15, 12],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    },
+    "led-4": {
+      "pivot": [9, 12],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    },
+    "led-5": {
+      "pivot": [11, 19.25],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    },
+    "led-6": {
+      "pivot": [17.5, 19.25],
+      "pose": {"off": {"sx": 0.65, "sy": 0.65}, "on": {"c": 1}},
+      "parent": "tape",
+      "fill": {"from": "ink", "to": "#fffce1"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["tape"], "preset": "turn", "at": 0, "ms": 835},
+      {
+        "parts": ["led-1", "led-2", "led-3", "led-4", "led-5", "led-6"],
+        "preset": "flare",
+        "at": 95,
+        "ms": 385,
+        "stagger": 120
+      }
+    ],
+    "off": [
+      {
+        "parts": ["led-6", "led-5", "led-4", "led-3", "led-2", "led-1"],
+        "preset": "seal",
+        "at": 0,
+        "ms": 335,
+        "stagger": 95
+      },
+      {"parts": ["tape"], "preset": "release", "at": 215, "ms": 730}
+    ]
+  }
+}

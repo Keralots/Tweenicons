@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "printer-3d",
+  "title": "3D printer",
+  "ha": {"domain": "switch"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#57e0cd", "light": "#007870"},
+  "parts": {
+    "frame": {"pivot": [12, 22], "pose": {"on": {"c": 0.35}}},
+    "bed": {"pivot": [12, 22], "pose": {"on": {"c": 0.45}}},
+    "print": {"pivot": [12, 17.5], "pose": {"off": {"a": 0, "sy": 0}}, "fill": {"from": "accent"}},
+    "rail": {"pivot": [12, 11.5], "pose": {"on": {"y": -4, "c": 0.35}}},
+    "carriage": {"pivot": [9.5, 11.5], "pose": {"on": {"x": 4.5, "c": 1}}, "parent": "rail"}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["frame"], "preset": "tint", "at": 0, "ms": 790},
+      {"parts": ["bed"], "preset": "snap", "at": 0, "ms": 435},
+      {"parts": ["carriage"], "preset": "swing", "at": 40, "ms": 740},
+      {"parts": ["rail", "print"], "preset": "reveal", "at": 310, "ms": 855}
+    ],
+    "off": [
+      {"parts": ["carriage"], "preset": "join", "at": 0, "ms": 560},
+      {"parts": ["print"], "preset": "fold", "at": 230, "ms": 520},
+      {"parts": ["rail"], "preset": "lower", "at": 455, "ms": 620},
+      {"parts": ["bed"], "preset": "dim", "at": 560, "ms": 605},
+      {"parts": ["frame"], "preset": "drain", "at": 230, "ms": 900}
+    ]
+  },
+  "loop": {"on": [{"parts": ["carriage"], "preset": "breeze", "at": 0, "ms": 3600}]}
+}

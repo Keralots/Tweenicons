@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sleep",
+  "title": "Sleep",
+  "ha": {"domain": "input_boolean"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#b9a2ff", "light": "#7051c3"},
+  "parts": {
+    "moon": {"pivot": [12, 12], "pose": {"on": {"r": -16, "c": 1}}},
+    "star-1": {
+      "pivot": [15, 8.75],
+      "pose": {"off": {"a": 0, "sx": 0.22, "sy": 0.22, "r": -55, "y": -3.5}},
+      "fill": {"from": "accent"}
+    },
+    "star-2": {
+      "pivot": [19.5, 4.5],
+      "pose": {"off": {"a": 0, "sx": 0.22, "sy": 0.22, "r": -55, "y": -2.5}},
+      "fill": {"from": "accent"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["moon"], "preset": "press", "at": 0, "ms": 1020},
+      {"parts": ["star-1", "star-2"], "preset": "unfold", "at": 335, "ms": 650, "stagger": 120}
+    ],
+    "off": [
+      {"parts": ["star-2", "star-1"], "preset": "release", "at": 0, "ms": 555, "stagger": 115},
+      {"parts": ["moon"], "preset": "swing", "at": 180, "ms": 825}
+    ]
+  }
+}

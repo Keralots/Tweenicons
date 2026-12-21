@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "desk-lamp",
+  "title": "Desk lamp",
+  "ha": {"domain": "light"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#ffd05d", "light": "#ac6600"},
+  "parts": {
+    "base": {"pivot": [7, 20], "pose": {"on": {"c": 0.55}}},
+    "arm": {"pivot": [4, 11], "pose": {"on": {"r": -8, "c": 1}}},
+    "pin": {"pivot": [4, 11], "fill": {"from": "ink"}},
+    "head": {"pivot": [14.6, 5], "pose": {"on": {"x": -0.94, "y": -1.42, "r": -19, "c": 1}}},
+    "bulb": {
+      "pivot": [14.6, 12],
+      "pose": {"on": {"c": 1}},
+      "parent": "head",
+      "fill": {"from": "off", "to": "#fff6c1"}
+    },
+    "ray-1": {
+      "pivot": [14.6, 10],
+      "pose": {"off": {"sx": 0.5, "sy": 0.5, "a": 0}},
+      "parent": "head",
+      "fill": {"from": "accent"}
+    },
+    "ray-2": {
+      "pivot": [14.6, 10],
+      "pose": {"off": {"sx": 0.5, "sy": 0.5, "a": 0}},
+      "parent": "head",
+      "fill": {"from": "accent"}
+    },
+    "ray-3": {
+      "pivot": [14.6, 10],
+      "pose": {"off": {"sx": 0.5, "sy": 0.5, "a": 0}},
+      "parent": "head",
+      "fill": {"from": "accent"}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["base"], "preset": "snap", "at": 0, "ms": 390},
+      {"parts": ["arm"], "preset": "turn", "at": 40, "ms": 630},
+      {"parts": ["head"], "preset": "swing", "at": 65, "ms": 765},
+      {"parts": ["bulb"], "preset": "heat-up", "at": 195, "ms": 465},
+      {"parts": ["ray-2", "ray-1", "ray-3"], "preset": "shoot", "at": 405, "ms": 470, "stagger": 85}
+    ],
+    "off": [
+      {"parts": ["ray-3", "ray-1", "ray-2"], "preset": "retract", "at": 0, "ms": 285, "stagger": 45},
+      {"parts": ["bulb"], "preset": "shade", "at": 95, "ms": 300},
+      {"parts": ["head"], "preset": "slam", "at": 375, "ms": 670},
+      {"parts": ["arm"], "preset": "reset", "at": 375, "ms": 620},
+      {"parts": ["base"], "preset": "snap", "at": 710, "ms": 380}
+    ]
+  }
+}

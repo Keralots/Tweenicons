@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "power-supply",
+  "title": "Power supply",
+  "ha": {"domain": "switch"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#68ebae", "light": "#007957"},
+  "parts": {
+    "case": {"pivot": [12, 20], "pose": {"on": {"c": 0.22}}},
+    "panel": {"fill": {"from": "ink"}},
+    "display": {"pivot": [8, 7.75], "pose": {"off": {"a": 0, "sy": 0.05, "sx": 0.5}}, "fill": {"from": "accent"}},
+    "dial": {"pivot": [18.25, 7.75], "pose": {"on": {"r": 165, "c": 1}}},
+    "sockets": {"fill": {"from": "ink"}},
+    "bar-1": {"pivot": [5, 9.75], "pose": {"off": {"a": 0, "sy": 0.02}}, "fill": {"from": "ink"}},
+    "bar-2": {"pivot": [8, 9.75], "pose": {"off": {"a": 0, "sy": 0.02}}, "fill": {"from": "ink"}},
+    "bar-3": {"pivot": [11, 9.75], "pose": {"off": {"a": 0, "sy": 0.02}}, "fill": {"from": "ink"}},
+    "terminal-1": {"pivot": [5.25, 16], "pose": {"off": {"a": 0, "sx": 0.15, "sy": 0.15}}, "fill": {"from": "accent"}},
+    "terminal-2": {"pivot": [11.75, 16], "pose": {"off": {"a": 0, "sx": 0.15, "sy": 0.15}}, "fill": {"from": "accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["case"], "preset": "tint", "at": 0, "ms": 700},
+      {"parts": ["display"], "preset": "expand", "at": 0, "ms": 510},
+      {"parts": ["bar-1", "bar-2", "bar-3"], "preset": "shoot", "at": 190, "ms": 375, "stagger": 85},
+      {"parts": ["dial"], "preset": "turn", "at": 240, "ms": 760},
+      {"parts": ["terminal-1", "terminal-2"], "preset": "flare", "at": 620, "ms": 390, "stagger": 95}
+    ],
+    "off": [
+      {"parts": ["terminal-2", "terminal-1"], "preset": "retract", "at": 0, "ms": 290, "stagger": 70},
+      {"parts": ["dial"], "preset": "reset", "at": 45, "ms": 655},
+      {"parts": ["bar-3", "bar-2", "bar-1"], "preset": "fold", "at": 120, "ms": 300, "stagger": 75},
+      {"parts": ["display"], "preset": "seal", "at": 455, "ms": 525},
+      {"parts": ["case"], "preset": "shade", "at": 270, "ms": 740}
+    ]
+  }
+}

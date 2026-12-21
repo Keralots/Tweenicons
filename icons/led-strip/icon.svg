@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-tape"><path d="M3.2 2.25H15.9a6.125 6.125 0 0 1 0 12.25H8.1a1.125 1.125 0 0 0 0 2.25H20.8q1 0 1 1v3q0 1-1 1H8.1a6.125 6.125 0 0 1 0-12.25H15.9a1.125 1.125 0 0 0 0-2.25H3.2q-1 0-1-1v-3q0-1 1-1Z"/></g>
+  <g id="part-led-1"><rect x="5.15" y="3.4" width="2.7" height="2.7" rx="0.6"/></g>
+  <g id="part-led-2"><rect x="11.65" y="3.4" width="2.7" height="2.7" rx="0.6"/></g>
+  <g id="part-led-3"><rect x="13.65" y="10.65" width="2.7" height="2.7" rx="0.6"/></g>
+  <g id="part-led-4"><rect x="7.65" y="10.65" width="2.7" height="2.7" rx="0.6"/></g>
+  <g id="part-led-5"><rect x="9.65" y="17.9" width="2.7" height="2.7" rx="0.6"/></g>
+  <g id="part-led-6"><rect x="16.15" y="17.9" width="2.7" height="2.7" rx="0.6"/></g>
+</svg>

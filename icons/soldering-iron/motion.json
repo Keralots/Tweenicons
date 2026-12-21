@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "soldering-iron",
+  "title": "Soldering iron",
+  "ha": {"domain": "switch"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#ffa364", "light": "#c34c15"},
+  "parts": {
+    "handle": {"pivot": [19, 5.2], "pose": {"on": {"r": -3.5, "c": 1}}},
+    "grooves": {"pivot": [19, 5.2], "parent": "handle", "fill": {"from": "ink"}},
+    "shaft": {"pivot": [19, 5.2], "pose": {"on": {"c": 0.45}}, "parent": "handle", "fill": {"from": "off"}},
+    "tip": {
+      "pivot": [5.77, 16.72],
+      "pose": {"on": {"c": 1, "sx": 1.04, "sy": 1.04}},
+      "parent": "handle",
+      "fill": {"from": "off", "to": "#ff793f"}
+    },
+    "wisp": {"pivot": [3.5, 15.5], "pose": {"off": {"a": 0, "sy": 0.12}}, "fill": {"from": "accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["handle"], "preset": "turn", "at": 0, "ms": 680},
+      {"parts": ["shaft"], "preset": "pour", "at": 35, "ms": 510},
+      {"parts": ["tip"], "preset": "flare", "at": 85, "ms": 555},
+      {"parts": ["wisp"], "preset": "unfold", "at": 420, "ms": 735}
+    ],
+    "off": [
+      {"parts": ["wisp"], "preset": "fold", "at": 0, "ms": 430},
+      {"parts": ["tip"], "preset": "bank", "at": 335, "ms": 690},
+      {"parts": ["shaft"], "preset": "drain", "at": 280, "ms": 580},
+      {"parts": ["handle"], "preset": "release", "at": 275, "ms": 735}
+    ]
+  },
+  "loop": {"on": [{"parts": ["wisp"], "preset": "draft", "at": 0, "ms": 2900}]}
+}

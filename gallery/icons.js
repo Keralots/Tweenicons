@@ -1246,6 +1246,214 @@ window.STATECONS = {
    }
   },
   {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-rail\"><rect x=\"1.5\" y=\"5.5\" width=\"21\" height=\"3.25\" rx=\"1\"/></g>\n  <g id=\"part-dome\"><path d=\"M3.5 10.25h17C20 14.35 16 17 12 17S4 14.35 3.5 10.25Z\"/></g>\n  <g id=\"part-glow\"><path d=\"M7 10.25h10q-.6 3.7-5 3.7t-5-3.7Z\"/></g>\n  <g id=\"part-ray-1\"><g transform=\"rotate(46 12 6)\"><rect x=\"11\" y=\"16.75\" width=\"2\" height=\"3.5\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-2\"><g transform=\"rotate(23 12 6)\"><rect x=\"11\" y=\"16.75\" width=\"2\" height=\"3.5\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-3\"><g transform=\"rotate(0 12 6)\"><rect x=\"11\" y=\"16.75\" width=\"2\" height=\"4.5\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-4\"><g transform=\"rotate(-23 12 6)\"><rect x=\"11\" y=\"16.75\" width=\"2\" height=\"3.5\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-5\"><g transform=\"rotate(-46 12 6)\"><rect x=\"11\" y=\"16.75\" width=\"2\" height=\"3.5\" rx=\"1\"/></g></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "ceiling-light",
+    "title": "Ceiling light",
+    "ha": {
+     "domain": "light"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#ffd05d",
+     "light": "#ac6600"
+    },
+    "parts": {
+     "rail": {
+      "pivot": [
+       12,
+       7
+      ],
+      "pose": {
+       "on": {
+        "y": -2,
+        "c": 0.4
+       }
+      }
+     },
+     "dome": {
+      "pivot": [
+       12,
+       10.25
+      ],
+      "pose": {
+       "on": {
+        "c": 1,
+        "y": -2
+       }
+      }
+     },
+     "glow": {
+      "pivot": [
+       12,
+       10.25
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.15,
+        "sy": 0.15
+       }
+      },
+      "parent": "dome",
+      "fill": {
+       "from": "#fff4c4"
+      }
+     },
+     "ray-1": {
+      "pivot": [
+       12,
+       6
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.59,
+        "sy": 0.59
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-2": {
+      "pivot": [
+       12,
+       6
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.59,
+        "sy": 0.59
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-3": {
+      "pivot": [
+       12,
+       6
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.59,
+        "sy": 0.59
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-4": {
+      "pivot": [
+       12,
+       6
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.59,
+        "sy": 0.59
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-5": {
+      "pivot": [
+       12,
+       6
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.59,
+        "sy": 0.59
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "rail",
+        "dome"
+       ],
+       "preset": "ignite",
+       "at": 0,
+       "ms": 650
+      },
+      {
+       "parts": [
+        "glow"
+       ],
+       "preset": "reveal",
+       "at": 115,
+       "ms": 445
+      },
+      {
+       "parts": [
+        "ray-3",
+        "ray-2",
+        "ray-4",
+        "ray-1",
+        "ray-5"
+       ],
+       "preset": "shoot",
+       "at": 265,
+       "ms": 455,
+       "stagger": 90
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "ray-5",
+        "ray-1",
+        "ray-4",
+        "ray-2",
+        "ray-3"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 325,
+       "stagger": 60
+      },
+      {
+       "parts": [
+        "glow"
+       ],
+       "preset": "bank",
+       "at": 185,
+       "ms": 460
+      },
+      {
+       "parts": [
+        "rail",
+        "dome"
+       ],
+       "preset": "dim",
+       "at": 245,
+       "ms": 730
+      }
+     ]
+    }
+   }
+  },
+  {
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-rim\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Zm0 2.3a7.7 7.7 0 1 0 0 15.4 7.7 7.7 0 1 0 0-15.4Z\"/></g>\n  <g id=\"part-disc\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></g>\n  <g id=\"part-down\"><path d=\"M5.45 12.35 7.35 10.45 12 15.1l-1.9 1.9Z\"/></g>\n  <g id=\"part-up\"><path d=\"M8.2 15.1 16.65 6.65 18.55 8.55 10.1 17Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
@@ -1399,6 +1607,197 @@ window.STATECONS = {
        "preset": "snap",
        "at": 375,
        "ms": 420
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-stand\"><path d=\"M10 17h4v3h3q1 0 1 1v1H6v-1q0-1 1-1h3Z\"/></g>\n  <g id=\"part-bezel\"><rect x=\"1\" y=\"2.5\" width=\"22\" height=\"15.75\" rx=\"1\"/></g>\n  <g id=\"part-glass\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"11.75\" rx=\"0.4\"/></g>\n  <g id=\"part-scan\"><rect x=\"4\" y=\"9.5\" width=\"16\" height=\"1.75\" rx=\"0.8\"/></g>\n  <g id=\"part-screen\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"11.75\" rx=\"0.4\"/></g>\n  <g id=\"part-sun\"><circle cx=\"16.8\" cy=\"8\" r=\"1.85\"/></g>\n  <g id=\"part-hills\"><path d=\"M4.5 14.75 9.75 7.5 14 12l2-1.5 3.5 4.25Z\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "computer",
+    "title": "Computer",
+    "ha": {
+     "domain": "switch"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#69d6ff",
+     "light": "#0275b9"
+    },
+    "parts": {
+     "stand": {},
+     "bezel": {
+      "pivot": [
+       12,
+       10
+      ],
+      "pose": {
+       "on": {
+        "c": 0.18
+       }
+      }
+     },
+     "glass": {
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "scan": {
+      "pivot": [
+       12,
+       10.375
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.03,
+        "a": 0
+       }
+      },
+      "fill": {
+       "from": "#dbfcff"
+      }
+     },
+     "screen": {
+      "pivot": [
+       12,
+       10.375
+      ],
+      "pose": {
+       "off": {
+        "sy": 0.03,
+        "a": 0
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "sun": {
+      "pivot": [
+       16.8,
+       8
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.32,
+        "sy": 0.32,
+        "y": 5
+       }
+      },
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "hills": {
+      "pivot": [
+       12,
+       14.75
+      ],
+      "pose": {
+       "off": {
+        "y": 7.5
+       }
+      },
+      "fill": {
+       "from": "ink"
+      },
+      "clip": [
+       4.5,
+       5,
+       15,
+       9.75
+      ]
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "bezel"
+       ],
+       "preset": "tint",
+       "at": 0,
+       "ms": 625
+      },
+      {
+       "parts": [
+        "scan"
+       ],
+       "preset": "unfold",
+       "at": 0,
+       "ms": 340
+      },
+      {
+       "parts": [
+        "screen"
+       ],
+       "preset": "expand",
+       "at": 200,
+       "ms": 530
+      },
+      {
+       "parts": [
+        "hills"
+       ],
+       "preset": "swing",
+       "at": 415,
+       "ms": 595
+      },
+      {
+       "parts": [
+        "sun"
+       ],
+       "preset": "turn",
+       "at": 445,
+       "ms": 675
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "sun"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 365
+      },
+      {
+       "parts": [
+        "hills"
+       ],
+       "preset": "join",
+       "at": 45,
+       "ms": 425
+      },
+      {
+       "parts": [
+        "screen"
+       ],
+       "preset": "fold",
+       "at": 295,
+       "ms": 465
+      },
+      {
+       "parts": [
+        "scan"
+       ],
+       "preset": "seal",
+       "at": 645,
+       "ms": 335
+      },
+      {
+       "parts": [
+        "bezel"
+       ],
+       "preset": "drain",
+       "at": 210,
+       "ms": 850
       }
      ]
     }
@@ -1629,6 +2028,232 @@ window.STATECONS = {
        "at": 0,
        "ms": 6000,
        "ease": "linear"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-base\"><path d=\"M1.5 21q0-2 2.5-2h6q2.5 0 2.5 2v.6q0 .9-.9.9H2.4q-.9 0-.9-.9Z\"/><path d=\"M6 20 2.8 11l2.4-.8 3.4 9.5Z\"/></g>\n  <g id=\"part-arm\"><path d=\"M3.3 9.95 14 3.95l1.2 2.1-10.7 6Z\"/><circle cx=\"4\" cy=\"11\" r=\"2.7\"/></g>\n  <g id=\"part-pin\"><circle cx=\"4\" cy=\"11\" r=\"1\"/></g>\n  <g id=\"part-head\"><rect x=\"13\" y=\"2.6\" width=\"3.2\" height=\"4\" rx=\"1\"/><path d=\"M11.5 6q.4-1 1.4-1h3.4q1 0 1.4 1l2.4 5q.5 1-.6 1H9.7q-1.1 0-.6-1Z\"/></g>\n  <g id=\"part-bulb\"><path d=\"M12.25 12a2.35 2.35 0 0 0 4.7 0Z\"/></g>\n  <g id=\"part-ray-1\"><g transform=\"rotate(29 14.6 10)\"><rect x=\"13.6\" y=\"16.5\" width=\"2\" height=\"3.25\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-2\"><g transform=\"rotate(0 14.6 10)\"><rect x=\"13.6\" y=\"16.5\" width=\"2\" height=\"4.5\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-3\"><g transform=\"rotate(-29 14.6 10)\"><rect x=\"13.6\" y=\"16.5\" width=\"2\" height=\"3.25\" rx=\"1\"/></g></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "desk-lamp",
+    "title": "Desk lamp",
+    "ha": {
+     "domain": "light"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#ffd05d",
+     "light": "#ac6600"
+    },
+    "parts": {
+     "base": {
+      "pivot": [
+       7,
+       20
+      ],
+      "pose": {
+       "on": {
+        "c": 0.55
+       }
+      }
+     },
+     "arm": {
+      "pivot": [
+       4,
+       11
+      ],
+      "pose": {
+       "on": {
+        "r": -8,
+        "c": 1
+       }
+      }
+     },
+     "pin": {
+      "pivot": [
+       4,
+       11
+      ],
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "head": {
+      "pivot": [
+       14.6,
+       5
+      ],
+      "pose": {
+       "on": {
+        "x": -0.94,
+        "y": -1.42,
+        "r": -19,
+        "c": 1
+       }
+      }
+     },
+     "bulb": {
+      "pivot": [
+       14.6,
+       12
+      ],
+      "pose": {
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "head",
+      "fill": {
+       "from": "off",
+       "to": "#fff6c1"
+      }
+     },
+     "ray-1": {
+      "pivot": [
+       14.6,
+       10
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.5,
+        "sy": 0.5,
+        "a": 0
+       }
+      },
+      "parent": "head",
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-2": {
+      "pivot": [
+       14.6,
+       10
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.5,
+        "sy": 0.5,
+        "a": 0
+       }
+      },
+      "parent": "head",
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-3": {
+      "pivot": [
+       14.6,
+       10
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.5,
+        "sy": 0.5,
+        "a": 0
+       }
+      },
+      "parent": "head",
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "base"
+       ],
+       "preset": "snap",
+       "at": 0,
+       "ms": 390
+      },
+      {
+       "parts": [
+        "arm"
+       ],
+       "preset": "turn",
+       "at": 40,
+       "ms": 630
+      },
+      {
+       "parts": [
+        "head"
+       ],
+       "preset": "swing",
+       "at": 65,
+       "ms": 765
+      },
+      {
+       "parts": [
+        "bulb"
+       ],
+       "preset": "heat-up",
+       "at": 195,
+       "ms": 465
+      },
+      {
+       "parts": [
+        "ray-2",
+        "ray-1",
+        "ray-3"
+       ],
+       "preset": "shoot",
+       "at": 405,
+       "ms": 470,
+       "stagger": 85
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "ray-3",
+        "ray-1",
+        "ray-2"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 285,
+       "stagger": 45
+      },
+      {
+       "parts": [
+        "bulb"
+       ],
+       "preset": "shade",
+       "at": 95,
+       "ms": 300
+      },
+      {
+       "parts": [
+        "head"
+       ],
+       "preset": "slam",
+       "at": 375,
+       "ms": 670
+      },
+      {
+       "parts": [
+        "arm"
+       ],
+       "preset": "reset",
+       "at": 375,
+       "ms": 620
+      },
+      {
+       "parts": [
+        "base"
+       ],
+       "preset": "snap",
+       "at": 710,
+       "ms": 380
       }
      ]
     }
@@ -2132,6 +2757,209 @@ window.STATECONS = {
        "preset": "flicker",
        "at": 0,
        "ms": 1450
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-tape\"><path d=\"M3.2 2.25H15.9a6.125 6.125 0 0 1 0 12.25H8.1a1.125 1.125 0 0 0 0 2.25H20.8q1 0 1 1v3q0 1-1 1H8.1a6.125 6.125 0 0 1 0-12.25H15.9a1.125 1.125 0 0 0 0-2.25H3.2q-1 0-1-1v-3q0-1 1-1Z\"/></g>\n  <g id=\"part-led-1\"><rect x=\"5.15\" y=\"3.4\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n  <g id=\"part-led-2\"><rect x=\"11.65\" y=\"3.4\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n  <g id=\"part-led-3\"><rect x=\"13.65\" y=\"10.65\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n  <g id=\"part-led-4\"><rect x=\"7.65\" y=\"10.65\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n  <g id=\"part-led-5\"><rect x=\"9.65\" y=\"17.9\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n  <g id=\"part-led-6\"><rect x=\"16.15\" y=\"17.9\" width=\"2.7\" height=\"2.7\" rx=\"0.6\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "led-strip",
+    "title": "LED strip",
+    "ha": {
+     "domain": "light"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#43e4c4",
+     "light": "#007c72"
+    },
+    "parts": {
+     "tape": {
+      "pivot": [
+       12,
+       12
+      ],
+      "pose": {
+       "on": {
+        "c": 1,
+        "k": -5
+       }
+      }
+     },
+     "led-1": {
+      "pivot": [
+       6.5,
+       4.75
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     },
+     "led-2": {
+      "pivot": [
+       13,
+       4.75
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     },
+     "led-3": {
+      "pivot": [
+       15,
+       12
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     },
+     "led-4": {
+      "pivot": [
+       9,
+       12
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     },
+     "led-5": {
+      "pivot": [
+       11,
+       19.25
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     },
+     "led-6": {
+      "pivot": [
+       17.5,
+       19.25
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.65,
+        "sy": 0.65
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "parent": "tape",
+      "fill": {
+       "from": "ink",
+       "to": "#fffce1"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "tape"
+       ],
+       "preset": "turn",
+       "at": 0,
+       "ms": 835
+      },
+      {
+       "parts": [
+        "led-1",
+        "led-2",
+        "led-3",
+        "led-4",
+        "led-5",
+        "led-6"
+       ],
+       "preset": "flare",
+       "at": 95,
+       "ms": 385,
+       "stagger": 120
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "led-6",
+        "led-5",
+        "led-4",
+        "led-3",
+        "led-2",
+        "led-1"
+       ],
+       "preset": "seal",
+       "at": 0,
+       "ms": 335,
+       "stagger": 95
+      },
+      {
+       "parts": [
+        "tape"
+       ],
+       "preset": "release",
+       "at": 215,
+       "ms": 730
       }
      ]
     }
@@ -3185,6 +4013,423 @@ window.STATECONS = {
    }
   },
   {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-case\"><rect x=\"1\" y=\"2.5\" width=\"22\" height=\"18.5\" rx=\"1\"/><rect x=\"3\" y=\"20\" width=\"4\" height=\"3\" rx=\"0.6\"/><rect x=\"17\" y=\"20\" width=\"4\" height=\"3\" rx=\"0.6\"/></g>\n  <g id=\"part-panel\"><rect x=\"2.75\" y=\"4.25\" width=\"10.5\" height=\"7\" rx=\"0.6\"/><circle cx=\"18.25\" cy=\"7.75\" r=\"3.5\"/><rect x=\"15.75\" y=\"13.75\" width=\"5.5\" height=\"1.75\" rx=\"0.85\"/><rect x=\"15.75\" y=\"17.25\" width=\"5.5\" height=\"1.75\" rx=\"0.85\"/></g>\n  <g id=\"part-display\"><rect x=\"2.75\" y=\"4.25\" width=\"10.5\" height=\"7\" rx=\"0.6\"/></g>\n  <g id=\"part-dial\"><rect x=\"17.35\" y=\"4\" width=\"1.8\" height=\"3.75\" rx=\"0.75\" transform=\"rotate(-115 18.25 7.75)\"/></g>\n  <g id=\"part-sockets\"><circle cx=\"5.25\" cy=\"16\" r=\"2.5\"/><circle cx=\"11.75\" cy=\"16\" r=\"2.5\"/></g>\n  <g id=\"part-bar-1\"><rect x=\"4.25\" y=\"8.25\" width=\"1.5\" height=\"1.5\" rx=\"0.4\"/></g>\n  <g id=\"part-bar-2\"><rect x=\"7.25\" y=\"7\" width=\"1.5\" height=\"2.75\" rx=\"0.4\"/></g>\n  <g id=\"part-bar-3\"><rect x=\"10.25\" y=\"5.75\" width=\"1.5\" height=\"4\" rx=\"0.4\"/></g>\n  <g id=\"part-terminal-1\"><circle cx=\"5.25\" cy=\"16\" r=\"1\"/></g>\n  <g id=\"part-terminal-2\"><circle cx=\"11.75\" cy=\"16\" r=\"1\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "power-supply",
+    "title": "Power supply",
+    "ha": {
+     "domain": "switch"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#68ebae",
+     "light": "#007957"
+    },
+    "parts": {
+     "case": {
+      "pivot": [
+       12,
+       20
+      ],
+      "pose": {
+       "on": {
+        "c": 0.22
+       }
+      }
+     },
+     "panel": {
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "display": {
+      "pivot": [
+       8,
+       7.75
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.05,
+        "sx": 0.5
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "dial": {
+      "pivot": [
+       18.25,
+       7.75
+      ],
+      "pose": {
+       "on": {
+        "r": 165,
+        "c": 1
+       }
+      }
+     },
+     "sockets": {
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "bar-1": {
+      "pivot": [
+       5,
+       9.75
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.02
+       }
+      },
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "bar-2": {
+      "pivot": [
+       8,
+       9.75
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.02
+       }
+      },
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "bar-3": {
+      "pivot": [
+       11,
+       9.75
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.02
+       }
+      },
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "terminal-1": {
+      "pivot": [
+       5.25,
+       16
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.15,
+        "sy": 0.15
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "terminal-2": {
+      "pivot": [
+       11.75,
+       16
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.15,
+        "sy": 0.15
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "case"
+       ],
+       "preset": "tint",
+       "at": 0,
+       "ms": 700
+      },
+      {
+       "parts": [
+        "display"
+       ],
+       "preset": "expand",
+       "at": 0,
+       "ms": 510
+      },
+      {
+       "parts": [
+        "bar-1",
+        "bar-2",
+        "bar-3"
+       ],
+       "preset": "shoot",
+       "at": 190,
+       "ms": 375,
+       "stagger": 85
+      },
+      {
+       "parts": [
+        "dial"
+       ],
+       "preset": "turn",
+       "at": 240,
+       "ms": 760
+      },
+      {
+       "parts": [
+        "terminal-1",
+        "terminal-2"
+       ],
+       "preset": "flare",
+       "at": 620,
+       "ms": 390,
+       "stagger": 95
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "terminal-2",
+        "terminal-1"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 290,
+       "stagger": 70
+      },
+      {
+       "parts": [
+        "dial"
+       ],
+       "preset": "reset",
+       "at": 45,
+       "ms": 655
+      },
+      {
+       "parts": [
+        "bar-3",
+        "bar-2",
+        "bar-1"
+       ],
+       "preset": "fold",
+       "at": 120,
+       "ms": 300,
+       "stagger": 75
+      },
+      {
+       "parts": [
+        "display"
+       ],
+       "preset": "seal",
+       "at": 455,
+       "ms": 525
+      },
+      {
+       "parts": [
+        "case"
+       ],
+       "preset": "shade",
+       "at": 270,
+       "ms": 740
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-frame\"><path d=\"M1.5 22V2q0-1 1-1h19q1 0 1 1v20h-2.25V3.5H3.75V22Z\"/></g>\n  <g id=\"part-bed\"><rect x=\"1\" y=\"20.5\" width=\"22\" height=\"2.25\" rx=\"0.75\"/><rect x=\"5.5\" y=\"17.5\" width=\"13\" height=\"1.5\" rx=\"0.65\"/></g>\n  <g id=\"part-print\"><path d=\"M7 17.5V16q0-.5.5-.5H9V14q0-.5.5-.5h5q.5 0 .5.5v1.5h1.5q.5 0 .5.5v1.5Z\"/></g>\n  <g id=\"part-rail\"><rect x=\"3.5\" y=\"10.75\" width=\"17\" height=\"1.75\" rx=\"0.4\"/></g>\n  <g id=\"part-carriage\"><rect x=\"6.5\" y=\"9.5\" width=\"6\" height=\"4\" rx=\"0.7\"/><path d=\"M7.7 13h3.6l-.9 2.75H8.6Z\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "printer-3d",
+    "title": "3D printer",
+    "ha": {
+     "domain": "switch"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#57e0cd",
+     "light": "#007870"
+    },
+    "parts": {
+     "frame": {
+      "pivot": [
+       12,
+       22
+      ],
+      "pose": {
+       "on": {
+        "c": 0.35
+       }
+      }
+     },
+     "bed": {
+      "pivot": [
+       12,
+       22
+      ],
+      "pose": {
+       "on": {
+        "c": 0.45
+       }
+      }
+     },
+     "print": {
+      "pivot": [
+       12,
+       17.5
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "rail": {
+      "pivot": [
+       12,
+       11.5
+      ],
+      "pose": {
+       "on": {
+        "y": -4,
+        "c": 0.35
+       }
+      }
+     },
+     "carriage": {
+      "pivot": [
+       9.5,
+       11.5
+      ],
+      "pose": {
+       "on": {
+        "x": 4.5,
+        "c": 1
+       }
+      },
+      "parent": "rail"
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "frame"
+       ],
+       "preset": "tint",
+       "at": 0,
+       "ms": 790
+      },
+      {
+       "parts": [
+        "bed"
+       ],
+       "preset": "snap",
+       "at": 0,
+       "ms": 435
+      },
+      {
+       "parts": [
+        "carriage"
+       ],
+       "preset": "swing",
+       "at": 40,
+       "ms": 740
+      },
+      {
+       "parts": [
+        "rail",
+        "print"
+       ],
+       "preset": "reveal",
+       "at": 310,
+       "ms": 855
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "carriage"
+       ],
+       "preset": "join",
+       "at": 0,
+       "ms": 560
+      },
+      {
+       "parts": [
+        "print"
+       ],
+       "preset": "fold",
+       "at": 230,
+       "ms": 520
+      },
+      {
+       "parts": [
+        "rail"
+       ],
+       "preset": "lower",
+       "at": 455,
+       "ms": 620
+      },
+      {
+       "parts": [
+        "bed"
+       ],
+       "preset": "dim",
+       "at": 560,
+       "ms": 605
+      },
+      {
+       "parts": [
+        "frame"
+       ],
+       "preset": "drain",
+       "at": 230,
+       "ms": 900
+      }
+     ]
+    },
+    "loop": {
+     "on": [
+      {
+       "parts": [
+        "carriage"
+       ],
+       "preset": "breeze",
+       "at": 0,
+       "ms": 3600
+      }
+     ]
+    }
+   }
+  },
+  {
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-dock\"><rect x=\"6\" y=\"1\" width=\"12\" height=\"2\" rx=\"0.8\"/></g>\n  <g id=\"part-dust-1\"><circle cx=\"3.2\" cy=\"20\" r=\"0.86\"/></g>\n  <g id=\"part-dust-2\"><circle cx=\"1.9\" cy=\"16.9\" r=\"0.86\"/></g>\n  <g id=\"part-dust-3\"><circle cx=\"6.1\" cy=\"22.4\" r=\"0.86\"/></g>\n  <g id=\"part-bot\"><circle cx=\"12\" cy=\"12.15\" r=\"8.35\"/></g>\n  <g id=\"part-bumper\"><path fill-rule=\"evenodd\" d=\"M5.05 12.5Q12 17.45 18.95 12.5v1.85Q12 19.3 5.05 14.35Z\"/><rect x=\"10.5\" y=\"17.4\" width=\"3\" height=\"1.4\" rx=\"0.7\"/></g>\n  <g id=\"part-sensor\"><path fill-rule=\"evenodd\" d=\"M12 6.6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 1.65a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
@@ -3348,6 +4593,518 @@ window.STATECONS = {
        "at": 0,
        "ms": 1420,
        "stagger": 410
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-book-1\"><rect x=\"3\" y=\"3\" width=\"3.75\" height=\"10\" rx=\"0.65\"/></g>\n  <g id=\"part-book-2\"><rect x=\"8.25\" y=\"1.5\" width=\"3.75\" height=\"11.5\" rx=\"0.65\"/></g>\n  <g id=\"part-book-3\"><g transform=\"rotate(-19 19 12.65)\"><rect x=\"17\" y=\"2.65\" width=\"4\" height=\"10.5\" rx=\"0.65\"/></g></g>\n  <g id=\"part-shelf\"><rect x=\"1\" y=\"13\" width=\"22\" height=\"2.5\" rx=\"0.85\"/></g>\n  <g id=\"part-lamp\"><rect x=\"4\" y=\"15.5\" width=\"16\" height=\"2\" rx=\"0.75\"/></g>\n  <g id=\"part-ray-1\"><g transform=\"rotate(26 6 19)\"><rect x=\"5\" y=\"19\" width=\"2\" height=\"3.25\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-2\"><g transform=\"rotate(0 12 19)\"><rect x=\"11\" y=\"19\" width=\"2\" height=\"4\" rx=\"1\"/></g></g>\n  <g id=\"part-ray-3\"><g transform=\"rotate(-26 18 19)\"><rect x=\"17\" y=\"19\" width=\"2\" height=\"3.25\" rx=\"1\"/></g></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "shelf-light",
+    "title": "Shelf light",
+    "ha": {
+     "domain": "light"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#ffbd68",
+     "light": "#ae5400"
+    },
+    "parts": {
+     "book-1": {
+      "pivot": [
+       4.875,
+       13
+      ],
+      "pose": {
+       "on": {
+        "c": 0.8
+       }
+      }
+     },
+     "book-2": {
+      "pivot": [
+       10.125,
+       13
+      ],
+      "pose": {
+       "on": {
+        "c": 1
+       }
+      }
+     },
+     "book-3": {
+      "pivot": [
+       19,
+       12.65
+      ],
+      "pose": {
+       "on": {
+        "r": 9,
+        "c": 0.85
+       }
+      }
+     },
+     "shelf": {
+      "pivot": [
+       12,
+       14
+      ],
+      "pose": {
+       "on": {
+        "c": 0.5
+       }
+      }
+     },
+     "lamp": {
+      "pivot": [
+       12,
+       15.5
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.5,
+        "a": 0
+       },
+       "on": {
+        "c": 1
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-1": {
+      "pivot": [
+       12,
+       14
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.7,
+        "sy": 0.25,
+        "a": 0
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-2": {
+      "pivot": [
+       12,
+       14
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.7,
+        "sy": 0.25,
+        "a": 0
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "ray-3": {
+      "pivot": [
+       12,
+       14
+      ],
+      "pose": {
+       "off": {
+        "sx": 0.7,
+        "sy": 0.25,
+        "a": 0
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "shelf"
+       ],
+       "preset": "snap",
+       "at": 0,
+       "ms": 410
+      },
+      {
+       "parts": [
+        "lamp"
+       ],
+       "preset": "expand",
+       "at": 110,
+       "ms": 540
+      },
+      {
+       "parts": [
+        "book-1",
+        "book-2"
+       ],
+       "preset": "jiggle",
+       "at": 125,
+       "ms": 620,
+       "stagger": 100
+      },
+      {
+       "parts": [
+        "book-3"
+       ],
+       "preset": "swing",
+       "at": 325,
+       "ms": 680
+      },
+      {
+       "parts": [
+        "ray-1",
+        "ray-2",
+        "ray-3"
+       ],
+       "preset": "shoot",
+       "at": 345,
+       "ms": 470,
+       "stagger": 100
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "book-3"
+       ],
+       "preset": "slam",
+       "at": 0,
+       "ms": 565
+      },
+      {
+       "parts": [
+        "book-2",
+        "book-1"
+       ],
+       "preset": "drop",
+       "at": 250,
+       "ms": 440,
+       "stagger": 90
+      },
+      {
+       "parts": [
+        "ray-3",
+        "ray-2",
+        "ray-1"
+       ],
+       "preset": "retract",
+       "at": 75,
+       "ms": 315,
+       "stagger": 55
+      },
+      {
+       "parts": [
+        "lamp"
+       ],
+       "preset": "fold",
+       "at": 290,
+       "ms": 590
+      },
+      {
+       "parts": [
+        "shelf"
+       ],
+       "preset": "dim",
+       "at": 365,
+       "ms": 625
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-moon\"><path d=\"M10 1.8q1.25-.15.8 1.05a9.1 9.1 0 0 0 10.35 11.8q1.25-.22.74.96A10.5 10.5 0 1 1 10 1.8Z\"/></g>\n  <g id=\"part-star-1\"><path d=\"M15 6.25q.5 1.85 2.5 2.5-2 .65-2.5 2.5-.65-1.85-2.5-2.5 1.85-.65 2.5-2.5Z\"/></g>\n  <g id=\"part-star-2\"><path d=\"M19.5 1.25q.8 2.45 3.25 3.25-2.45.8-3.25 3.25-.8-2.45-3.25-3.25 2.45-.8 3.25-3.25Z\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "sleep",
+    "title": "Sleep",
+    "ha": {
+     "domain": "input_boolean"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#b9a2ff",
+     "light": "#7051c3"
+    },
+    "parts": {
+     "moon": {
+      "pivot": [
+       12,
+       12
+      ],
+      "pose": {
+       "on": {
+        "r": -16,
+        "c": 1
+       }
+      }
+     },
+     "star-1": {
+      "pivot": [
+       15,
+       8.75
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.22,
+        "sy": 0.22,
+        "r": -55,
+        "y": -3.5
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     },
+     "star-2": {
+      "pivot": [
+       19.5,
+       4.5
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.22,
+        "sy": 0.22,
+        "r": -55,
+        "y": -2.5
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "moon"
+       ],
+       "preset": "press",
+       "at": 0,
+       "ms": 1020
+      },
+      {
+       "parts": [
+        "star-1",
+        "star-2"
+       ],
+       "preset": "unfold",
+       "at": 335,
+       "ms": 650,
+       "stagger": 120
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "star-2",
+        "star-1"
+       ],
+       "preset": "release",
+       "at": 0,
+       "ms": 555,
+       "stagger": 115
+      },
+      {
+       "parts": [
+        "moon"
+       ],
+       "preset": "swing",
+       "at": 180,
+       "ms": 825
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-handle\"><g transform=\"rotate(-41 2 20)\"><rect x=\"13\" y=\"16.75\" width=\"11.5\" height=\"6.5\" rx=\"1\"/><rect x=\"12.5\" y=\"15.25\" width=\"2.4\" height=\"9.5\" rx=\"0.9\"/><rect x=\"23.5\" y=\"18.55\" width=\"3.8\" height=\"2.9\" rx=\"0.65\"/></g></g>\n  <g id=\"part-grooves\"><g transform=\"rotate(-41 2 20)\"><rect x=\"16.6\" y=\"18.35\" width=\"1.6\" height=\"3.3\" rx=\"0.8\"/><rect x=\"19.8\" y=\"18.35\" width=\"1.6\" height=\"3.3\" rx=\"0.8\"/></g></g>\n  <g id=\"part-shaft\"><g transform=\"rotate(-41 2 20)\"><rect x=\"6.5\" y=\"18.25\" width=\"6\" height=\"3.5\" rx=\"0.4\"/><rect x=\"4\" y=\"19.15\" width=\"3.5\" height=\"1.7\" rx=\"0.4\"/></g></g>\n  <g id=\"part-tip\"><g transform=\"rotate(-41 2 20)\"><path d=\"M.4 19.25 5 18.7v2.6l-4.6-.55q-.6-.75 0-1.5Z\"/></g></g>\n  <g id=\"part-wisp\"><path d=\"M2.9 15.3c2-2-.9-3.3-.9-5.7 0-2.6 3.4-3.8 1.65-6.1l1.5-1c2.75 3.85-1.25 5.3-1.25 7.1 0 1.65 3.1 3.75.25 7Z\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "soldering-iron",
+    "title": "Soldering iron",
+    "ha": {
+     "domain": "switch"
+    },
+    "states": [
+     "off",
+     "on"
+    ],
+    "accent": {
+     "dark": "#ffa364",
+     "light": "#c34c15"
+    },
+    "parts": {
+     "handle": {
+      "pivot": [
+       19,
+       5.2
+      ],
+      "pose": {
+       "on": {
+        "r": -3.5,
+        "c": 1
+       }
+      }
+     },
+     "grooves": {
+      "pivot": [
+       19,
+       5.2
+      ],
+      "parent": "handle",
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "shaft": {
+      "pivot": [
+       19,
+       5.2
+      ],
+      "pose": {
+       "on": {
+        "c": 0.45
+       }
+      },
+      "parent": "handle",
+      "fill": {
+       "from": "off"
+      }
+     },
+     "tip": {
+      "pivot": [
+       5.77,
+       16.72
+      ],
+      "pose": {
+       "on": {
+        "c": 1,
+        "sx": 1.04,
+        "sy": 1.04
+       }
+      },
+      "parent": "handle",
+      "fill": {
+       "from": "off",
+       "to": "#ff793f"
+      }
+     },
+     "wisp": {
+      "pivot": [
+       3.5,
+       15.5
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.12
+       }
+      },
+      "fill": {
+       "from": "accent"
+      }
+     }
+    },
+    "transitions": {
+     "on": [
+      {
+       "parts": [
+        "handle"
+       ],
+       "preset": "turn",
+       "at": 0,
+       "ms": 680
+      },
+      {
+       "parts": [
+        "shaft"
+       ],
+       "preset": "pour",
+       "at": 35,
+       "ms": 510
+      },
+      {
+       "parts": [
+        "tip"
+       ],
+       "preset": "flare",
+       "at": 85,
+       "ms": 555
+      },
+      {
+       "parts": [
+        "wisp"
+       ],
+       "preset": "unfold",
+       "at": 420,
+       "ms": 735
+      }
+     ],
+     "off": [
+      {
+       "parts": [
+        "wisp"
+       ],
+       "preset": "fold",
+       "at": 0,
+       "ms": 430
+      },
+      {
+       "parts": [
+        "tip"
+       ],
+       "preset": "bank",
+       "at": 335,
+       "ms": 690
+      },
+      {
+       "parts": [
+        "shaft"
+       ],
+       "preset": "drain",
+       "at": 280,
+       "ms": 580
+      },
+      {
+       "parts": [
+        "handle"
+       ],
+       "preset": "release",
+       "at": 275,
+       "ms": 735
+      }
+     ]
+    },
+    "loop": {
+     "on": [
+      {
+       "parts": [
+        "wisp"
+       ],
+       "preset": "draft",
+       "at": 0,
+       "ms": 2900
       }
      ]
     }

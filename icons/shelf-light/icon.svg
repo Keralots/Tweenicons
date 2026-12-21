@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-book-1"><rect x="3" y="3" width="3.75" height="10" rx="0.65"/></g>
+  <g id="part-book-2"><rect x="8.25" y="1.5" width="3.75" height="11.5" rx="0.65"/></g>
+  <g id="part-book-3"><g transform="rotate(-19 19 12.65)"><rect x="17" y="2.65" width="4" height="10.5" rx="0.65"/></g></g>
+  <g id="part-shelf"><rect x="1" y="13" width="22" height="2.5" rx="0.85"/></g>
+  <g id="part-lamp"><rect x="4" y="15.5" width="16" height="2" rx="0.75"/></g>
+  <g id="part-ray-1"><g transform="rotate(26 6 19)"><rect x="5" y="19" width="2" height="3.25" rx="1"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(0 12 19)"><rect x="11" y="19" width="2" height="4" rx="1"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(-26 18 19)"><rect x="17" y="19" width="2" height="3.25" rx="1"/></g></g>
+</svg>

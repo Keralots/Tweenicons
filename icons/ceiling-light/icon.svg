@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-rail"><rect x="1.5" y="5.5" width="21" height="3.25" rx="1"/></g>
+  <g id="part-dome"><path d="M3.5 10.25h17C20 14.35 16 17 12 17S4 14.35 3.5 10.25Z"/></g>
+  <g id="part-glow"><path d="M7 10.25h10q-.6 3.7-5 3.7t-5-3.7Z"/></g>
+  <g id="part-ray-1"><g transform="rotate(46 12 6)"><rect x="11" y="16.75" width="2" height="3.5" rx="1"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(23 12 6)"><rect x="11" y="16.75" width="2" height="3.5" rx="1"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(0 12 6)"><rect x="11" y="16.75" width="2" height="4.5" rx="1"/></g></g>
+  <g id="part-ray-4"><g transform="rotate(-23 12 6)"><rect x="11" y="16.75" width="2" height="3.5" rx="1"/></g></g>
+  <g id="part-ray-5"><g transform="rotate(-46 12 6)"><rect x="11" y="16.75" width="2" height="3.5" rx="1"/></g></g>
+</svg>

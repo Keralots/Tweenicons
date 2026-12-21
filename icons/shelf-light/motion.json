@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "shelf-light",
+  "title": "Shelf light",
+  "ha": {"domain": "light"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#ffbd68", "light": "#ae5400"},
+  "parts": {
+    "book-1": {"pivot": [4.875, 13], "pose": {"on": {"c": 0.8}}},
+    "book-2": {"pivot": [10.125, 13], "pose": {"on": {"c": 1}}},
+    "book-3": {"pivot": [19, 12.65], "pose": {"on": {"r": 9, "c": 0.85}}},
+    "shelf": {"pivot": [12, 14], "pose": {"on": {"c": 0.5}}},
+    "lamp": {
+      "pivot": [12, 15.5],
+      "pose": {"off": {"sx": 0.5, "a": 0}, "on": {"c": 1}},
+      "fill": {"from": "accent"}
+    },
+    "ray-1": {"pivot": [12, 14], "pose": {"off": {"sx": 0.7, "sy": 0.25, "a": 0}}, "fill": {"from": "accent"}},
+    "ray-2": {"pivot": [12, 14], "pose": {"off": {"sx": 0.7, "sy": 0.25, "a": 0}}, "fill": {"from": "accent"}},
+    "ray-3": {"pivot": [12, 14], "pose": {"off": {"sx": 0.7, "sy": 0.25, "a": 0}}, "fill": {"from": "accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["shelf"], "preset": "snap", "at": 0, "ms": 410},
+      {"parts": ["lamp"], "preset": "expand", "at": 110, "ms": 540},
+      {"parts": ["book-1", "book-2"], "preset": "jiggle", "at": 125, "ms": 620, "stagger": 100},
+      {"parts": ["book-3"], "preset": "swing", "at": 325, "ms": 680},
+      {"parts": ["ray-1", "ray-2", "ray-3"], "preset": "shoot", "at": 345, "ms": 470, "stagger": 100}
+    ],
+    "off": [
+      {"parts": ["book-3"], "preset": "slam", "at": 0, "ms": 565},
+      {"parts": ["book-2", "book-1"], "preset": "drop", "at": 250, "ms": 440, "stagger": 90},
+      {"parts": ["ray-3", "ray-2", "ray-1"], "preset": "retract", "at": 75, "ms": 315, "stagger": 55},
+      {"parts": ["lamp"], "preset": "fold", "at": 290, "ms": 590},
+      {"parts": ["shelf"], "preset": "dim", "at": 365, "ms": 625}
+    ]
+  }
+}
