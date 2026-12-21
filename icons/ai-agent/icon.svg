@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-head">
+    <path d="M3.5 13q0-4.5 4.5-4.5h8q4.5 0 4.5 4.5v5q0 4.5-4.5 4.5H8q-4.5 0-4.5-4.5Z"/>
+    <rect x="1" y="12.5" width="3.5" height="6" rx="1"/>
+    <rect x="19.5" y="12.5" width="3.5" height="6" rx="1"/>
+  </g>
+  <g id="part-antenna"><rect x="11.1" y="4.5" width="1.8" height="4.8" transform="rotate(-35 12 8.5)"/></g>
+  <g id="part-tip"><circle cx="12" cy="4.5" r="1.75" transform="rotate(-35 12 8.5)"/></g>
+  <g id="part-visor"><path d="M9 10.15h6a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 1 0-7Z"/></g>
+  <g id="part-eye-1"><rect x="7.25" y="12.75" width="3.5" height="1.8" rx="1.6" ry="0.9"/></g>
+  <g id="part-eye-2"><rect x="13.25" y="12.75" width="3.5" height="1.8" rx="1.6" ry="0.9"/></g>
+  <g id="part-mouth"><path d="M10.6 20.1C10.1 19.35 10.55 18.3 11.2 18.8Q12 19.5 12.8 18.8C13.45 18.3 13.9 19.35 13.4 20.1Q12 21.9 10.6 20.1Z"/></g>
+</svg>

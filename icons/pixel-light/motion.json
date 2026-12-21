@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pixel-light",
+  "title": "Pixel light",
+  "ha": {"domain": "light"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#50dbee", "light": "#00869c"},
+  "parts": {
+    "pixel-1": {
+      "pivot": [3.375, 5.925], "fill": {"from": "off", "to": "#ffca45"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-2": {
+      "pivot": [9.125, 5.925], "fill": {"from": "off", "to": "#ff9045"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-3": {
+      "pivot": [9.125, 11.675], "fill": {"from": "off", "to": "#ff6368"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-4": {
+      "pivot": [14.875, 11.675], "fill": {"from": "off", "to": "#ed62bd"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-5": {
+      "pivot": [14.875, 17.425], "fill": {"from": "off", "to": "#aa79ff"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-6": {
+      "pivot": [20.625, 17.425], "fill": {"from": "off", "to": "#5c9aff"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    },
+    "pixel-7": {
+      "pivot": [20.625, 23.175], "fill": {"from": "off", "to": "#23d5de"},
+      "pose": {"off": {"sx": 0.86, "sy": 0.86, "y": -0.35}, "on": {"c": 1}}
+    }
+  },
+  "transitions": {
+    "on": [
+      {
+        "parts": ["pixel-1", "pixel-2", "pixel-3", "pixel-4", "pixel-5", "pixel-6", "pixel-7"],
+        "preset": "flare", "at": 0, "ms": 455, "stagger": 115
+      }
+    ],
+    "off": [
+      {
+        "parts": ["pixel-7", "pixel-6", "pixel-5", "pixel-4", "pixel-3", "pixel-2", "pixel-1"],
+        "preset": "seal", "at": 0, "ms": 390, "stagger": 85
+      }
+    ]
+  },
+  "loop": {
+    "on": [
+      {
+        "parts": ["pixel-1", "pixel-2", "pixel-3", "pixel-4", "pixel-5", "pixel-6", "pixel-7"],
+        "preset": "cool", "at": 0, "ms": 1850, "stagger": 120
+      }
+    ]
+  }
+}

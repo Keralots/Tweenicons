@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ai-agent",
+  "title": "AI agent",
+  "ha": {"domain": "input_boolean"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#62dfd2", "light": "#007d78"},
+  "parts": {
+    "head": {"pivot": [12, 15.5], "pose": {"on": {"y": -2, "c": 1}}},
+    "antenna": {"pivot": [12, 8.5], "parent": "head", "pose": {"on": {"r": 35, "c": 1}}},
+    "tip": {
+      "pivot": [12, 8.5], "parent": "head",
+      "fill": {"from": "off", "to": "#ffb53d"},
+      "pose": {"on": {"r": 35, "c": 1}}
+    },
+    "visor": {"parent": "head", "fill": {"from": "ink"}},
+    "eye-1": {
+      "pivot": [9, 13.65], "parent": "head",
+      "pose": {"off": {"sy": 0.9, "a": 0.72}, "on": {"sx": 0.72, "sy": 2.1, "c": 1}}
+    },
+    "eye-2": {
+      "pivot": [15, 13.65], "parent": "head",
+      "pose": {"off": {"sy": 0.9, "a": 0.72}, "on": {"sx": 0.72, "sy": 2.1, "c": 1}}
+    },
+    "mouth": {
+      "pivot": [12, 19.95], "parent": "head", "fill": {"from": "ink"},
+      "pose": {"on": {"sx": 1.8}}
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["antenna", "tip"], "preset": "swing", "at": 0, "ms": 620},
+      {"parts": ["head"], "preset": "turn", "at": 95, "ms": 745},
+      {"parts": ["eye-1", "eye-2"], "preset": "flare", "at": 275, "ms": 440, "stagger": 45},
+      {"parts": ["mouth"], "preset": "unfold", "at": 435, "ms": 475}
+    ],
+    "off": [
+      {"parts": ["eye-2", "eye-1"], "preset": "seal", "at": 0, "ms": 285, "stagger": 40},
+      {"parts": ["mouth"], "preset": "shade", "at": 100, "ms": 325},
+      {"parts": ["head"], "preset": "drop", "at": 235, "ms": 620},
+      {"parts": ["antenna", "tip"], "preset": "release", "at": 320, "ms": 665}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts": ["mouth"], "preset": "bank", "at": 0, "ms": 1120},
+      {"parts": ["eye-1", "eye-2"], "preset": "cool", "at": 0, "ms": 2240}
+    ]
+  }
+}
