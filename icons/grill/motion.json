@@ -8,7 +8,7 @@
   "parts": {
     "flame-1": {"pivot":[10.6,12.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"#ffcf5a","to":"#ffcf5a"}},
     "flame-2": {"pivot":[16.3,12.6],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"#ffcf5a","to":"#ffcf5a"}},
-    "lid": {"pivot":[3.6,11.2],"pose":{"on":{"r":-27}}},
+    "lid": {"pivot":[3.6,11.2],"pose":{"on":{"r":-23}}},
     "legs": {},
     "bowl": {"pivot":[12,19],"pose":{"on":{"c":1}}}
   },

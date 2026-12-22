@@ -7,7 +7,7 @@
   "labels": ["Sleeping","Moving"],
   "accent": {"dark":"#e0a872","light":"#8a5418"},
   "parts": {
-    "tail": {"pivot":[17,19.6],"pose":{"off":{"r":58},"on":{"c":1}}},
+    "tail": {"pivot":[17,19.6],"pose":{"off":{"r":58,"sx":0.88,"sy":0.88},"on":{"c":1}}},
     "body": {"pivot":[12,22.4],"pose":{"off":{"sy":0.62,"sx":1.1},"on":{"c":1}}},
     "gap": {"pose":{"off":{"y":6}},"fill":{"from":"ink"}},
     "head": {"pivot":[12,8],"pose":{"off":{"y":6},"on":{"c":1}}},

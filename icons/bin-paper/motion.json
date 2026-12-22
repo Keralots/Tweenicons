@@ -10,7 +10,7 @@
     "item": {"pivot":[13.4,5],"pose":{"off":{"a":0,"y":-3,"sx":0.6,"sy":0.6}},"fill":{"from":"off"}},
     "body": {"pose":{"on":{"c":1}}},
     "glyph": {"fill":{"from":"ink"}},
-    "lid": {"pivot":[4,8.6],"pose":{"on":{"r":-47,"sx":0.7,"x":-1.4,"y":0.6,"c":1}}}
+    "lid": {"pivot":[4,8.6],"pose":{"on":{"r":-47,"sx":0.65,"x":-1.4,"y":1.1,"c":1}}}
   },
   "transitions": {
     "on": [

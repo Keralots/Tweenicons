@@ -8,8 +8,8 @@
   "parts": {
     "pipe": {},
     "body": {},
-    "gap": {"pivot":[12,17.8],"fill":{"from":"ink"},"pose":{"open":{"r":90}}},
-    "lever": {"pivot":[12,17.8],"pose":{"closed":{"sy":0.98},"open":{"r":90,"c":1}}},
+    "gap": {"pivot":[12,17.8],"fill":{"from":"ink"},"pose":{"open":{"r":90,"sy":0.8}}},
+    "lever": {"pivot":[12,17.8],"pose":{"closed":{"sy":0.98},"open":{"r":90,"c":1,"sy":0.78}}},
     "flame": {"pivot":[12,13.4],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"sx":0.3,"sy":0.2}}},
     "core": {"parent":"flame","pivot":[12,13.4],"fill":{"from":"ink"},"pose":{"closed":{"a":0}}}
   },

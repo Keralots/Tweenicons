@@ -30,7 +30,10 @@ order and do not skip the checks.
    `npm run build`) at 0.25x speed. `npm test` must pass before a pull
    request; it also builds the device pack, where one icon may unpack to at
    most 64 KB.
-6. **Describe the pull request:** the icon, its states, one line per
+6. **Pick a group.** The showcase page sorts icons by Home Assistant domain. For
+   a `switch`, `binary_sensor` or `input_boolean` icon add the id to a group in
+   `tools/groups.js`, or it lands in Household. Then run `npm run build`.
+7. **Describe the pull request:** the icon, its states, one line per
    transition, and confirm the drawing is original.
 
 ## Rules that are easy to break
@@ -46,6 +49,8 @@ order and do not skip the checks.
   still reads in the `once` and `off` modes (SPEC 4.1). `npm run check` fails
   below 4%.
 - `states` are the words Home Assistant sends (`closed` / `open` for a cover).
+- Both rest poses stay inside the 24 x 24 box, or players cut the art off. A
+  lid or lever that turns often sticks out. `npm run check` measures it.
 - Centre the rest pose in the 24 x 24 box. A part that makes room for something
   new moves aside in the active state only.
 - Add a `loop` only to things that keep doing something.

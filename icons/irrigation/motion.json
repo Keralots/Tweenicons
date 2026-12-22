@@ -9,7 +9,7 @@
     "drop-1": {"pivot":[1.7,10.9],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
     "drop-2": {"pivot":[4.5,18.2],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
     "drop-3": {"pivot":[1.7,16.9],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
-    "can": {"pivot":[16,13.5],"pose":{"on":{"r":-27,"sx":0.93,"sy":0.93,"y":-2.6,"c":1}}}
+    "can": {"pivot":[16,13.5],"pose":{"on":{"r":-27,"sx":0.93,"sy":0.93,"y":-2.6,"c":1,"x":-0.6}}}
   },
   "transitions": {
     "on": [

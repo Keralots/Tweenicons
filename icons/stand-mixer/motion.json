@@ -8,9 +8,9 @@
   "parts": {
     "base": {},
     "bowl": {"fill":{"from":"off","to":"white"}},
-    "beater": {"pivot":[5.6,7],"pose":{"off":{"r":-26}},"fill":{"from":"off"}},
+    "beater": {"pivot":[5.6,7],"pose":{"off":{"r":-18,"y":0.7}},"fill":{"from":"off"}},
     "front": {},
-    "head": {"pivot":[5.6,7],"pose":{"off":{"r":-26},"on":{"c":1}}},
+    "head": {"pivot":[5.6,7],"pose":{"off":{"r":-18,"y":0.7},"on":{"c":1}}},
     "knob": {"parent":"head","fill":{"from":"ink"}},
     "splash": {"pose":{"off":{"a":0,"y":2}},"fill":{"from":"accent"}}
   },

@@ -23,7 +23,9 @@ Status: early. The format is a draft; 373 icons so far.
 
 ## Try it
 
-Open `gallery/index.html` in a browser. Tap an icon to change its state; use
+See all icons moving on the [Tweenicons page](https://tweenicons.stolaris.dev/).
+
+Working on an icon? Open `gallery/index.html` in a browser. Tap an icon to change its state; use
 the 0.25x speed to see each step of the motion.
 
 ## Tools
@@ -33,10 +35,10 @@ Needs Node.js 18 or newer.
 ```
 npm install
 npm run check     # validate every icon in icons/ (or: npm run check -- lock)
-npm run build     # rebuild gallery/icons.js and the device pack from icons/ and presets/
+npm run build     # rebuild the gallery, the page in docs/ and the device pack from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
 npm run demo      # rebuild gallery/demo.gif, the animation at the top of this page
-npm test          # check, fail if gallery/icons.js or the device pack is out of date
+npm test          # check, fail if the gallery, docs/ or the device pack is out of date
 npm run pack      # rebuild only the device pack; with ids (npm run pack -- lock) a small one in dist/
 ```
 

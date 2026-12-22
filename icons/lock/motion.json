@@ -6,7 +6,7 @@
   "states": ["locked", "unlocked"],
   "accent": {"dark": "#ffac72", "light": "#ba5020"},
   "parts": {
-    "shackle": {"pivot": [16.25, 11], "pose": {"unlocked": {"y": -2, "r": 28, "c": 1}}},
+    "shackle": {"pivot": [16.25, 11], "pose": {"unlocked": {"y": -0.7, "r": 28, "c": 1}}},
     "body": {"pivot": [12, 22], "pose": {"unlocked": {"c": 1}}},
     "keyhole": {
       "pivot": [12, 15.2],

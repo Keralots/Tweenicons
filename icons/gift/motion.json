@@ -7,8 +7,8 @@
   "labels": ["Wrapped","Open"],
   "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
   "parts": {
-    "lid": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11,"c":1}}},
-    "bow": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11}}},
+    "lid": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11,"c":1,"y":0.8}}},
+    "bow": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11,"y":0.8}}},
     "box": {"pivot":[12,22],"pose":{"on":{"c":1}}},
     "ribbon": {"parent":"box","fill":{"from":"ink"}}
   },

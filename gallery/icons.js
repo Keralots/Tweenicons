@@ -5232,9 +5232,9 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "r": -47,
-        "sx": 0.7,
+        "sx": 0.65,
         "x": -1.4,
-        "y": 0.6,
+        "y": 1.1,
         "c": 1
        }
       }
@@ -5355,9 +5355,9 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "r": -47,
-        "sx": 0.7,
+        "sx": 0.65,
         "x": -1.4,
-        "y": 0.6,
+        "y": 1.1,
         "c": 1
        }
       }
@@ -5478,9 +5478,9 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "r": -47,
-        "sx": 0.7,
+        "sx": 0.65,
         "x": -1.4,
-        "y": 0.6,
+        "y": 1.1,
         "c": 1
        }
       }
@@ -5601,9 +5601,9 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "r": -47,
-        "sx": 0.7,
+        "sx": 0.65,
         "x": -1.4,
-        "y": 0.6,
+        "y": 1.1,
         "c": 1
        }
       }
@@ -10599,7 +10599,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cloud\"><path d=\"M6.4 15.4a4.9 4.9 0 0 1-.5-9.8A6.6 6.6 0 0 1 18.4 6.9a4.3 4.3 0 0 1-.4 8.5Z\" transform=\"translate(-1.8 -.6) scale(1.15)\"/></g>\n  <g id=\"part-text\"><path d=\"M8.662 12.703A0.8 0.8 0 0 1 9.647 13.964A3 3 0 1 1 9.647 9.236A0.8 0.8 0 0 1 8.662 10.497A1.4 1.4 0 1 0 8.662 12.703Z\"/><path fill-rule=\"evenodd\" d=\"M10.2 11.6a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM11.8 11.6a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0 -2.8 0Z\"/><g transform=\"rotate(0 17.2 12)\"><rect x=\"16.65\" y=\"11.45\" width=\"2.8\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(90 18.9 12)\"><rect x=\"18.35\" y=\"11.45\" width=\"2.6\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(180 18.9 13.5)\"><rect x=\"18.35\" y=\"12.95\" width=\"2.8\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(90 17.2 13.5)\"><rect x=\"16.65\" y=\"12.95\" width=\"2.6\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(0 17.2 15)\"><rect x=\"16.65\" y=\"14.45\" width=\"2.9\" height=\"1.1\" rx=\"0.55\"/></g></g>\n  <g id=\"part-dot-1\"><circle cx=\"7\" cy=\"20.8\" r=\"1.7\"/></g>\n  <g id=\"part-dot-2\"><circle cx=\"12\" cy=\"20.8\" r=\"1.7\"/></g>\n  <g id=\"part-dot-3\"><circle cx=\"17\" cy=\"20.8\" r=\"1.7\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cloud\"><path d=\"M6.4 15.4a4.9 4.9 0 0 1-.5-9.8A6.6 6.6 0 0 1 18.4 6.9a4.3 4.3 0 0 1-.4 8.5Z\" transform=\"translate(-1.2 -.4) scale(1.1)\"/></g>\n  <g id=\"part-text\"><path d=\"M8.662 12.703A0.8 0.8 0 0 1 9.647 13.964A3 3 0 1 1 9.647 9.236A0.8 0.8 0 0 1 8.662 10.497A1.4 1.4 0 1 0 8.662 12.703Z\"/><path fill-rule=\"evenodd\" d=\"M10.2 11.6a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM11.8 11.6a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0 -2.8 0Z\"/><g transform=\"rotate(0 17.2 12)\"><rect x=\"16.65\" y=\"11.45\" width=\"2.8\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(90 18.9 12)\"><rect x=\"18.35\" y=\"11.45\" width=\"2.6\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(180 18.9 13.5)\"><rect x=\"18.35\" y=\"12.95\" width=\"2.8\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(90 17.2 13.5)\"><rect x=\"16.65\" y=\"12.95\" width=\"2.6\" height=\"1.1\" rx=\"0.55\"/></g><g transform=\"rotate(0 17.2 15)\"><rect x=\"16.65\" y=\"14.45\" width=\"2.9\" height=\"1.1\" rx=\"0.55\"/></g></g>\n  <g id=\"part-dot-1\"><circle cx=\"7\" cy=\"20.8\" r=\"1.7\"/></g>\n  <g id=\"part-dot-2\"><circle cx=\"12\" cy=\"20.8\" r=\"1.7\"/></g>\n  <g id=\"part-dot-3\"><circle cx=\"17\" cy=\"20.8\" r=\"1.7\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "co2",
@@ -14241,7 +14241,9 @@ window.TWEENICONS = {
       ],
       "pose": {
        "off": {
-        "r": 58
+        "r": 58,
+        "sx": 0.88,
+        "sy": 0.88
        },
        "on": {
         "c": 1
@@ -20768,7 +20770,8 @@ window.TWEENICONS = {
       },
       "pose": {
        "open": {
-        "r": 90
+        "r": 90,
+        "sy": 0.8
        }
       }
      },
@@ -20783,7 +20786,8 @@ window.TWEENICONS = {
        },
        "open": {
         "r": 90,
-        "c": 1
+        "c": 1,
+        "sy": 0.78
        }
       }
      },
@@ -21254,7 +21258,8 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "r": -11,
-        "c": 1
+        "c": 1,
+        "y": 0.8
        }
       }
      },
@@ -21265,7 +21270,8 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
-        "r": -11
+        "r": -11,
+        "y": 0.8
        }
       }
      },
@@ -21764,7 +21770,7 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
-        "r": -27
+        "r": -23
        }
       }
      },
@@ -24773,7 +24779,8 @@ window.TWEENICONS = {
         "sx": 0.93,
         "sy": 0.93,
         "y": -2.6,
-        "c": 1
+        "c": 1,
+        "x": -0.6
        }
       }
      }
@@ -27360,7 +27367,7 @@ window.TWEENICONS = {
       ],
       "pose": {
        "unlocked": {
-        "y": -2,
+        "y": -0.7,
         "r": 28,
         "c": 1
        }
@@ -44377,7 +44384,8 @@ window.TWEENICONS = {
       ],
       "pose": {
        "off": {
-        "r": -26
+        "r": -18,
+        "y": 0.7
        }
       },
       "fill": {
@@ -44392,7 +44400,8 @@ window.TWEENICONS = {
       ],
       "pose": {
        "off": {
-        "r": -26
+        "r": -18,
+        "y": 0.7
        },
        "on": {
         "c": 1

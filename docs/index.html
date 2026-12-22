@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tweenicons - animated smart home icons</title>
+  <meta name="description" content="Open source animated icons for smart home states. Every icon moves one way when it turns on and another when it turns off, in a browser and on an ESP32 display.">
+  <meta name="theme-color" content="#091120">
+  <link rel="canonical" href="https://tweenicons.stolaris.dev/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tweenicons.stolaris.dev/">
+  <meta property="og:title" content="Tweenicons - animated smart home icons">
+  <meta property="og:description" content="Open source animated icons for smart home states, for browsers and ESP32 displays.">
+  <meta property="og:image" content="https://tweenicons.stolaris.dev/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { if (localStorage.getItem('tweeniconsTheme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <div class="layout">
+      <aside class="rail">
+        <div class="rail-inner">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-off" x="1" y="6" width="12" height="12" rx="3.5"/><circle class="mark-on" cx="16" cy="12" r="7"/></svg>
+            <div class="brand-text"><div class="brand-name">Tweenicons</div><div class="brand-sub">animated icons</div></div>
+          </div>
+          <nav class="toc" aria-label="On this page">
+            <div class="rail-label">On this page</div>
+            <a href="#icons-head" class="toc-item"><span class="toc-num">00</span><span>Browse the icons</span></a>
+            <a href="#motion-head" class="toc-item"><span class="toc-num">01</span><span>See how one moves</span></a>
+            <a href="#deck-head" class="toc-item"><span class="toc-num">02</span><span>Put them on a TouchDeck</span></a>
+            <a href="#build-head" class="toc-item"><span class="toc-num">03</span><span>Use them in a project</span></a>
+            <a href="#draw-head" class="toc-item"><span class="toc-num">04</span><span>Draw your own</span></a>
+          </nav>
+          <nav class="rail-links" aria-label="Project links">
+            <div class="rail-label">Project</div>
+            <a href="https://github.com/Keralots/Tweenicons" target="_blank" rel="noopener">github</a>
+            <a href="https://github.com/Keralots/Tweenicons/blob/main/SPEC.md" target="_blank" rel="noopener">format</a>
+            <a href="https://github.com/Keralots/Tweenicons/issues" target="_blank" rel="noopener">report a bug</a>
+            <a href="https://github.com/Keralots/Tweenicons/releases" target="_blank" rel="noopener">releases</a>
+            <a href="https://ko-fi.com/keralots" target="_blank" rel="noopener">support the project</a>
+            <a href="https://stolaris.dev/" target="_blank" rel="noopener">stolaris.dev</a>
+          </nav>
+          <div class="rail-foot">
+            <div>icons <span id="rail-version">...</span></div>
+            <button id="theme" class="link-btn" type="button">light theme</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Smart home icons that <span class="accent">move when the state does.</span></h1>
+            <p><span id="count">Hundreds of</span> open source icons, each with two states. A lock turns its key before the shackle lifts. A blind rolls up slat by slat, then drops.</p>
+            <p>The same files play in a browser and on an ESP32 display.</p>
+            <div class="actions">
+              <a class="btn btn-main" href="#icons-head">Browse the icons</a>
+              <a class="btn" href="https://github.com/Keralots/Tweenicons" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+          </div>
+          <div class="deck-wrap">
+            <div class="deck" id="deck"></div>
+            <div class="deck-foot"><span>Tap a tile to switch it</span><button id="pause" class="link-btn" type="button">pause</button></div>
+          </div>
+        </section>
+        <noscript><p class="lede">The icons on this page are drawn with JavaScript. The files are on <a href="https://github.com/Keralots/Tweenicons/tree/main/icons">GitHub</a>.</p></noscript>
+
+        <section class="panel" aria-labelledby="icons-head">
+          <div class="panel-head"><span class="num">00</span><h2 id="icons-head">Browse the icons</h2></div>
+          <p class="lede">Click an icon to switch it. Click again while it is moving and it turns back from where it is.</p>
+          <div class="tools">
+            <input id="search" class="search" type="search" placeholder="Search: lamp, door, battery" aria-label="Search icons" autocomplete="off" spellcheck="false">
+            <div class="segment" role="group" aria-label="Motion" id="mode">
+              <button type="button" data-mode="continuous" aria-pressed="true">continuous</button><button type="button" data-mode="once" aria-pressed="false">once</button><button type="button" data-mode="off" aria-pressed="false">off</button>
+            </div>
+            <div class="segment" role="group" aria-label="Speed" id="speed">
+              <button type="button" data-rate="1" aria-pressed="true">1x</button><button type="button" data-rate="0.25" aria-pressed="false">0.25x</button>
+            </div>
+            <button id="all" class="btn btn-small" type="button">Turn all off</button>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Groups"></div>
+          <p class="status-line" id="found" role="status"></p>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>No icon matches. <a href="https://github.com/Keralots/Tweenicons/issues" target="_blank" rel="noopener">Ask for it on GitHub</a> or <button id="clear" class="link-btn" type="button">clear the search</button>.</div>
+          <button id="more" class="btn more" type="button" hidden>Show all icons</button>
+          <div class="picked" id="picked" hidden>
+            <div class="picked-name"><strong id="picked-title"></strong><code id="picked-id"></code></div>
+            <div class="picked-info" id="picked-info"></div>
+            <div class="picked-links"><a href="#motion-head">its motion</a><a id="picked-files" target="_blank" rel="noopener">its files</a></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="motion-head">
+          <div class="panel-head"><span class="num">01</span><h2 id="motion-head">See how one moves</h2></div>
+          <p class="lede">An icon is a few separate pieces and a list of steps. Drag the slider to walk through it. Pick another icon above to see its steps here.</p>
+          <div class="motion">
+            <div class="motion-stage">
+              <svg id="big" viewBox="0 0 24 24" role="img"></svg>
+              <div class="sizes"><svg id="s48" viewBox="0 0 24 24" aria-hidden="true"></svg><svg id="s24" viewBox="0 0 24 24" aria-hidden="true"></svg></div>
+            </div>
+            <div class="motion-side">
+              <div class="motion-top">
+                <h3 id="motion-title"></h3>
+                <div class="segment" role="group" aria-label="Direction" id="direction"></div>
+              </div>
+              <div class="tracks" id="tracks"></div>
+              <div class="scrub"><button id="play" class="btn btn-main btn-small" type="button">Play</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="Time"><output id="clock" for="time">0 ms</output></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="deck-head">
+          <div class="panel-head"><span class="num">02</span><h2 id="deck-head">Put them on a TouchDeck</h2></div>
+          <p class="lede"><a href="https://touchdeck.stolaris.dev/" target="_blank" rel="noopener">TouchDeck</a> is a touch control deck for Home Assistant. It keeps the whole icon pack in its own memory.</p>
+          <ol class="step-list">
+            <li>Open the web portal of your deck and go to <strong>Pages &amp; tiles &gt; Icons &gt; Animated icons</strong>.</li>
+            <li>Press <strong>Install latest from GitHub</strong>.</li>
+            <li>No internet on that network? Download the pack below and use <strong>Upload .pack file</strong> in the same place.</li>
+          </ol>
+          <a class="btn btn-main" href="https://github.com/Keralots/Tweenicons/releases/latest/download/tweenicons.pack">Download tweenicons.pack</a>
+        </section>
+
+        <section class="panel" aria-labelledby="build-head">
+          <div class="panel-head"><span class="num">03</span><h2 id="build-head">Use them in a project</h2></div>
+          <p class="lede">Each icon is a drawing and a small motion file. A player only has to move, turn, scale and fade the pieces.</p>
+          <dl class="specs">
+            <div class="spec-row"><dt>icon.svg</dt><dd>24 x 24, filled shapes, one group per moving piece</dd></div>
+            <div class="spec-row"><dt>motion.json</dt><dd>Home Assistant domain, both states, steps for each direction</dd></div>
+            <div class="spec-row"><dt>engine.js</dt><dd>works out every pose, no dependencies, runs this page</dd></div>
+            <div class="spec-row"><dt>.pack</dt><dd>all icons as alpha masks at 32, 64 and 128 px for LVGL</dd></div>
+            <div class="spec-row"><dt>license</dt><dd>MIT, icons and code</dd></div>
+          </dl>
+          <p class="hint">There is no ready made web component or Home Assistant card yet, and the format may still change before 1.0. The <a href="https://github.com/Keralots/Tweenicons/blob/main/SPEC.md" target="_blank" rel="noopener">format description</a> covers everything a player needs.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="draw-head">
+          <div class="panel-head"><span class="num">04</span><h2 id="draw-head">Draw your own</h2></div>
+          <p class="lede">Missing something from your home? The guide is one page and works for people and for AI agents. A checker finds most mistakes before you open a pull request.</p>
+          <div class="cmd"><div class="cmd-head"><span class="cmd-dot"></span><span class="cmd-dot"></span><span class="cmd-dot"></span><span class="cmd-title">icons/my-icon/</span></div><pre><span class="pr">$ </span>npm install
+<span class="pr">$ </span>npm run check -- my-icon
+<span class="pr">$ </span>npm run render -- my-icon</pre></div>
+          <a class="btn" href="https://github.com/Keralots/Tweenicons/blob/main/AGENTS.md" target="_blank" rel="noopener">Read the guide</a>
+        </section>
+
+        <footer class="footer">
+          <span>Tweenicons - open source animated icons for smart home states.</span>
+          <span><a href="https://github.com/Keralots/Tweenicons" target="_blank" rel="noopener">source</a> / <a href="https://github.com/Keralots/Tweenicons/issues" target="_blank" rel="noopener">report a bug</a> / <a href="https://ko-fi.com/keralots" target="_blank" rel="noopener">support on Ko-fi</a></span>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="engine.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

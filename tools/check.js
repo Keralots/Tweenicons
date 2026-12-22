@@ -18,6 +18,7 @@ const SHAPES = new Set(['g', 'path', 'rect', 'circle', 'ellipse', 'polygon']);
 const ATTRS = new Set(['id', 'd', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r',
   'points', 'fill-rule', 'transform']);
 const MAX_TRANSITION_MS = 1200;
+const MAX_OVERFLOW = 0.3;    // units outside the 24 x 24 box at rest, where players cut the art off
 const MIN_SHAPE_CHANGE = 4;  // percent of the picture, colour ignored (SPEC 4.1)
 // State words Home Assistant sends for these domains; other domains vary too much to check.
 const HA_STATES = { cover: ['closed', 'open'], valve: ['closed', 'open'], lock: ['locked', 'unlocked'], binary_sensor: ['off', 'on'], light: ['off', 'on'], switch: ['off', 'on'] };
@@ -136,7 +137,12 @@ function checkIcon(dir) {
 
   // With the motion over (mode "once") the states must still look different without colour.
   if (!errors.length) {
-    const change = shape.change(Engine.icon(m, parts.svgParts(fs.readFileSync(svgFile, 'utf8'))));
+    const ic = Engine.icon(m, parts.svgParts(fs.readFileSync(svgFile, 'utf8')));
+    const change = shape.change(ic);
+    [['off', s0], ['on', s1]].forEach(([key, state]) => {
+      const far = shape.overflow(ic, key);
+      if (far > MAX_OVERFLOW) err(`at rest in "${state}" the art leaves the 24 x 24 box by ${far.toFixed(2)} units and gets cut off`);
+    });
     if (change < MIN_SHAPE_CHANGE)
       err(`the two rest poses differ by ${change.toFixed(1)}% without colour, at least ${MIN_SHAPE_CHANGE}% is needed: change a shape, not only the colour`);
   }
