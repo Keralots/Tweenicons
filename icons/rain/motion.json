@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "rain",
+  "title": "Rain",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Dry","Rain"],
+  "accent": {"dark":"#6fc3ff","light":"#1a6fb8"},
+  "parts": {
+    "drop-1": {"pivot":[7.3999999999999995,14.8],"pose":{"off":{"a":0,"sy":0.15,"y":-1.5}},"fill":{"from":"accent"}},
+    "drop-2": {"pivot":[12.600000000000001,14.8],"pose":{"off":{"a":0,"sy":0.15,"y":-1.5}},"fill":{"from":"accent"}},
+    "drop-3": {"pivot":[17.8,14.8],"pose":{"off":{"a":0,"sy":0.15,"y":-1.5}},"fill":{"from":"accent"}},
+    "cloud": {"pivot":[12,13.7],"pose":{"off":{"y":4.4,"sx":1.06,"sy":1.06},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cloud"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["drop-2","drop-1","drop-3"],"preset":"shoot","at":360,"ms":480,"stagger":120}
+    ],
+    "off": [
+      {"parts":["drop-3","drop-1","drop-2"],"preset":"fold","at":0,"ms":360,"stagger":80},
+      {"parts":["cloud"],"preset":"lower","at":240,"ms":720}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["drop-1","drop-2","drop-3"],"preset":"heat-up","at":0,"ms":1500,"stagger":460}
+    ]
+  }
+}

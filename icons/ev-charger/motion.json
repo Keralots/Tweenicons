@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ev-charger",
+  "title": "EV charger",
+  "ha": {"domain":"binary_sensor","device_class":"battery_charging"},
+  "states": ["off","on"],
+  "labels": ["Idle","Charging"],
+  "accent": {"dark":"#6fe08a","light":"#137a34"},
+  "parts": {
+    "base": {},
+    "post": {"pivot":[8.1,19.4],"pose":{"on":{"c":1}}},
+    "screen": {"parent":"post","fill":{"from":"ink"}},
+    "bolt": {"pivot":[8.1,8.4],"pose":{"on":{"c":1,"sx":1.1,"sy":1.1}}},
+    "cable": {},
+    "plug": {"pivot":[19.3,11],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["plug"],"preset":"jiggle","at":0,"ms":520},
+      {"parts":["post"],"preset":"pour","at":160,"ms":640},
+      {"parts":["bolt"],"preset":"flare","at":360,"ms":560}
+    ],
+    "off": [
+      {"parts":["bolt"],"preset":"bank","at":0,"ms":480},
+      {"parts":["post"],"preset":"drain","at":120,"ms":700},
+      {"parts":["plug"],"preset":"tug","at":240,"ms":480}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bolt"],"preset":"blink","at":0,"ms":4400}
+    ]
+  }
+}

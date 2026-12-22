@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="5.5" y="1.25" width="14" height="21" rx="1.8"/></g>
+  <g id="part-inside"><rect x="7.3" y="9.6" width="10.4" height="11" rx="0.5"/></g>
+  <g id="part-light"><rect x="11.6" y="13.6" width="5" height="1.5" rx="0.4"/><rect x="13.2" y="10.9" width="1.9" height="2.8" rx="0.5"/><rect x="11.6" y="17.6" width="5" height="1.5" rx="0.4"/></g>
+  <g id="part-seam"><rect x="5" y="7.4" width="15" height="1.35"/></g>
+  <g id="part-handle-top"><rect x="15.8" y="3.1" width="1.5" height="2.9" rx="0.6"/></g>
+  <g id="part-door"><rect x="5.5" y="8.75" width="14" height="13.5" rx="1.2"/></g>
+  <g id="part-handle"><rect x="15.8" y="10.6" width="1.5" height="4.6" rx="0.6"/></g>
+</svg>

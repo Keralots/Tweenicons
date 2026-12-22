@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "game-console",
+  "title": "Game console",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b79cff","light":"#6d48c9"},
+  "parts": {
+    "signal": {"pivot":[12,6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "pad": {"pivot":[12,21],"pose":{"on":{"c":1}}},
+    "dpad": {"pivot":[7.7,12.05],"parent":"pad","fill":{"from":"ink"}},
+    "button-1": {"pivot":[17.9,10.2],"parent":"pad","fill":{"from":"ink"}},
+    "button-2": {"pivot":[15,13.4],"parent":"pad","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dpad"],"preset":"ignite","at":0,"ms":360},
+      {"parts":["pad"],"preset":"jiggle","at":80,"ms":640},
+      {"parts":["button-2","button-1"],"preset":"ignite","at":240,"ms":380,"stagger":130},
+      {"parts":["signal"],"preset":"shoot","at":560,"ms":480}
+    ],
+    "off": [
+      {"parts":["signal"],"preset":"retract","at":0,"ms":300},
+      {"parts":["button-1","button-2"],"preset":"tug","at":60,"ms":320,"stagger":90},
+      {"parts":["pad"],"preset":"dim","at":180,"ms":620}
+    ]
+  }
+}

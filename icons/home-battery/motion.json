@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "home-battery",
+  "title": "Home battery",
+  "ha": {"domain":"binary_sensor","device_class":"battery_charging"},
+  "states": ["off","on"],
+  "labels": ["Idle","Charging"],
+  "accent": {"dark":"#7fe07a","light":"#2d7a1c"},
+  "parts": {
+    "house": {"pivot":[12,22.5],"pose":{"on":{"c":1}}},
+    "battery": {"parent":"house","fill":{"from":"ink"}},
+    "cell-1": {"pivot":[12,19.4],"pose":{"off":{},"on":{"c":1}}},
+    "cell-2": {"pivot":[12,15.8],"pose":{"off":{"a":0,"sy":0.1},"on":{"c":1}}},
+    "cell-3": {"pivot":[12,12.2],"pose":{"off":{"a":0,"sy":0.1},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cell-1","cell-2","cell-3"],"preset":"unfold","at":0,"ms":460,"stagger":190},
+      {"parts":["house"],"preset":"snap","at":440,"ms":560}
+    ],
+    "off": [
+      {"parts":["cell-3","cell-2"],"preset":"fold","at":0,"ms":380,"stagger":150},
+      {"parts":["cell-1"],"preset":"shade","at":300,"ms":500},
+      {"parts":["house"],"preset":"drain","at":240,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["cell-3"],"preset":"blink","at":0,"ms":4400}
+    ]
+  }
+}

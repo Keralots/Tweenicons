@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-rays"><g transform="rotate(0 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(45 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(90 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(135 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(225 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(270 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g><g transform="rotate(315 16.6 6.4)"><rect x="15.8" y="0.9" width="1.6" height="2.3" rx="0.8"/></g></g>
+  <g id="part-sun"><circle cx="16.6" cy="6.4" r="2.5"/></g>
+  <g id="part-stand"><rect x="10.9" y="19.5" width="2.2" height="2.6"/><rect x="7.5" y="21" width="9" height="1.7" rx="0.7"/></g>
+  <g id="part-back"><path d="M5.3 11.2h13.4l4 9.3H1.3Z"/></g>
+  <g id="part-panel"><path d="M5.9 12.2q.2-.5.7-.5h2.6l-.75 3.1H4.9Z"/><path d="M10.55 11.7h2.9l.75 3.1H9.8Z"/><path d="M14.8 11.7h2.6q.5 0 .7.5l1 2.6h-3.55Z"/><path d="M4.35 16.1h3.8l-.9 3.8H3.4q-.8 0-.5-.7Z"/><path d="M9.5 16.1h5l.9 3.8H8.6Z"/><path d="M15.85 16.1h3.8l1.45 3.1q.3.7-.5.7h-3.85Z"/></g>
+</svg>

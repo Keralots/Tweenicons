@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "energy",
+  "title": "Energy",
+  "ha": {"domain":"sensor","device_class":"energy"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "ring": {"symmetry":120,"pose":{"changed":{"r":120,"c":1}}},
+    "bolt": {"fill":{"from":"accent","to":"accent"},"pose":{"changed":{"sx":1.1,"sy":1.1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["bolt"],"preset":"snap","at":0,"ms":460},
+      {"parts":["ring"],"preset":"turn","at":60,"ms":760}
+    ],
+    "idle": [
+      {"parts":["bolt"],"preset":"cool","at":0,"ms":520},
+      {"parts":["ring"],"preset":"release","at":80,"ms":820}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "outdoor-light",
+  "title": "Outdoor light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "post": {},
+    "lantern": {},
+    "glass": {"fill":{"from":"ink"}},
+    "glow": {"pivot":[12,16.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "ray-1": {"pivot":[7,11],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[7,13],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[17,11],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "ray-4": {"pivot":[17,13],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["glow"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["ray-1","ray-3","ray-2","ray-4"],"preset":"shoot","at":300,"ms":420,"stagger":70}
+    ],
+    "off": [
+      {"parts":["ray-4","ray-2","ray-3","ray-1"],"preset":"retract","at":0,"ms":300,"stagger":45},
+      {"parts":["glow"],"preset":"dim","at":160,"ms":640}
+    ]
+  }
+}

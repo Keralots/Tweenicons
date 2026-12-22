@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "solar",
+  "title": "Solar panels",
+  "ha": {"domain":"binary_sensor","device_class":"power"},
+  "states": ["off","on"],
+  "labels": ["Idle","Producing"],
+  "accent": {"dark":"#ffc64f","light":"#a86200"},
+  "parts": {
+    "rays": {"pivot":[16.6,6.4],"pose":{"off":{"a":0,"sx":0.45,"sy":0.45,"r":-45}},"fill":{"from":"accent"}},
+    "sun": {"pivot":[16.6,6.4],"pose":{"off":{"y":1.6},"on":{"c":1}}},
+    "stand": {},
+    "back": {"fill":{"from":"ink"}},
+    "panel": {"pivot":[12,20],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sun"],"preset":"hoist","at":0,"ms":520},
+      {"parts":["rays"],"preset":"shoot","at":260,"ms":560},
+      {"parts":["panel"],"preset":"pour","at":300,"ms":760}
+    ],
+    "off": [
+      {"parts":["rays"],"preset":"retract","at":0,"ms":380},
+      {"parts":["panel"],"preset":"drain","at":80,"ms":760},
+      {"parts":["sun"],"preset":"lower","at":200,"ms":620}
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "roller-shutter",
+  "title": "Roller shutter",
+  "ha": {"domain":"cover","device_class":"shutter"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#8fc7ff","light":"#2b6cb5"},
+  "parts": {
+    "frame": {},
+    "glass": {"fill":{"from":"ink"}},
+    "pane-1": {"pivot":[8.7,19.8],"pose":{"closed":{"a":0}},"fill":{"from":"accent"}},
+    "pane-2": {"pivot":[15.2,19.8],"pose":{"closed":{"a":0}},"fill":{"from":"accent"}},
+    "cover": {"pivot":[12,7],"clip":[5,7,14,14],"pose":{"open":{"y":-10.8}},"fill":{"from":"ink"}},
+    "slats": {"pivot":[12,7],"clip":[5,7,14,14],"pose":{"open":{"y":-10.8}}},
+    "box": {"pivot":[12,4],"pose":{"open":{"c":1}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["slats","cover"],"preset":"hoist","at":0,"ms":900},
+      {"parts":["pane-1","pane-2"],"preset":"reveal","at":260,"ms":560,"stagger":60},
+      {"parts":["box"],"preset":"tint","at":200,"ms":600}
+    ],
+    "closed": [
+      {"parts":["slats","cover"],"preset":"lower","at":0,"ms":900},
+      {"parts":["box"],"preset":"drain","at":200,"ms":700},
+      {"parts":["pane-1","pane-2"],"preset":"shade","at":540,"ms":420}
+    ]
+  }
+}

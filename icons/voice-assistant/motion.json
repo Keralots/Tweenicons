@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "voice-assistant",
+  "title": "Voice assistant",
+  "ha": {"domain":"assist_satellite"},
+  "states": ["idle","listening"],
+  "accent": {"dark":"#a9a0ff","light":"#5b4fd0"},
+  "parts": {
+    "wave-1": {"pivot":[1.8,10.5],"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "wave-2": {"pivot":[22.2,10.5],"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "stand": {},
+    "mic": {"pivot":[12,14.2],"pose":{"listening":{"c":1}}},
+    "bar-1": {"pivot":[10.3,8.1],"parent":"mic","fill":{"from":"ink"}},
+    "bar-2": {"pivot":[12,8.1],"parent":"mic","fill":{"from":"ink"}},
+    "bar-3": {"pivot":[13.7,8.1],"parent":"mic","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "listening": [
+      {"parts":["mic"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"heat-up","at":120,"ms":520,"stagger":90},
+      {"parts":["wave-1","wave-2"],"preset":"unfold","at":360,"ms":520,"stagger":40}
+    ],
+    "idle": [
+      {"parts":["wave-2","wave-1"],"preset":"fold","at":0,"ms":340,"stagger":30},
+      {"parts":["mic"],"preset":"dim","at":120,"ms":560}
+    ]
+  },
+  "loop": {
+    "listening": [
+      {"parts":["wave-1","wave-2"],"preset":"heat-up","at":0,"ms":1600,"stagger":400},
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"heat-up","at":0,"ms":1600,"stagger":270}
+    ]
+  }
+}

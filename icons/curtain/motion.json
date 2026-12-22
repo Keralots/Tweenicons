@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "curtain",
+  "title": "Curtain",
+  "ha": {"domain":"cover","device_class":"curtain"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "sun": {"pivot":[12,12.6],"pose":{"closed":{"a":0,"sx":0.4,"sy":0.4,"y":3}},"fill":{"from":"#ffd05d","to":"#ffd05d"}},
+    "left": {"pivot":[1.9,5],"pose":{"open":{"sx":0.56,"c":1}}},
+    "left-folds": {"pivot":[1.9,5],"parent":"left","fill":{"from":"ink"}},
+    "right": {"pivot":[22.1,5],"pose":{"open":{"sx":0.56,"c":1}}},
+    "right-folds": {"pivot":[22.1,5],"parent":"right","fill":{"from":"ink"}},
+    "rod": {}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["left","right"],"preset":"split","at":0,"ms":820,"stagger":40},
+      {"parts":["sun"],"preset":"roll-up","at":380,"ms":620}
+    ],
+    "closed": [
+      {"parts":["sun"],"preset":"shade","at":0,"ms":360},
+      {"parts":["left","right"],"preset":"seal","at":60,"ms":900,"stagger":40}
+    ]
+  }
+}

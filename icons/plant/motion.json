@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "plant",
+  "title": "Plant",
+  "ha": {"domain":"plant"},
+  "states": ["ok","problem"],
+  "labels": ["Healthy","Needs care"],
+  "accent": {"dark":"#ffb14e","light":"#a85800"},
+  "parts": {
+    "stem": {"pivot":[12,15],"pose":{"problem":{"r":5,"c":1}}},
+    "leaf-1": {"pivot":[11.8,10.8],"pose":{"problem":{"r":-60,"sx":0.74,"sy":0.7,"y":-1.4,"c":1}}},
+    "leaf-2": {"pivot":[12.4,9.2],"pose":{"problem":{"r":62,"sx":0.78,"sy":0.74,"x":0.6,"c":1}}},
+    "pot": {}
+  },
+  "transitions": {
+    "problem": [
+      {"parts":["leaf-2","leaf-1"],"preset":"release","at":0,"ms":860,"stagger":120},
+      {"parts":["stem"],"preset":"dim","at":140,"ms":780}
+    ],
+    "ok": [
+      {"parts":["stem"],"preset":"tug","at":0,"ms":560},
+      {"parts":["leaf-1","leaf-2"],"preset":"swing","at":80,"ms":840,"stagger":130}
+    ]
+  }
+}

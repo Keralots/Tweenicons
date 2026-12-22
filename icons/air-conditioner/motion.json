@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "air-conditioner",
+  "title": "Air conditioner",
+  "ha": {"domain":"climate","state_from":"hvac_action"},
+  "states": ["idle","cooling"],
+  "accent": {"dark":"#69d6ff","light":"#0275b9"},
+  "parts": {
+    "air-1": {"pivot":[5.95,14],"pose":{"idle":{"a":0,"sy":0.15}},"fill":{"from":"accent"}},
+    "air-2": {"pivot":[11.95,14],"pose":{"idle":{"a":0,"sy":0.15}},"fill":{"from":"accent"}},
+    "air-3": {"pivot":[17.95,14],"pose":{"idle":{"a":0,"sy":0.15}},"fill":{"from":"accent"}},
+    "unit": {"pivot":[12,2.5],"pose":{"cooling":{"c":1}}},
+    "slot": {"parent":"unit","fill":{"from":"ink"}},
+    "flap": {"pivot":[12,8.4],"pose":{"cooling":{"c":1,"y":2.6,"sy":1.15}}},
+    "light": {"pivot":[19.2,5.2],"parent":"unit","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "cooling": [
+      {"parts":["light"],"preset":"ignite","at":0,"ms":300},
+      {"parts":["unit"],"preset":"tint","at":60,"ms":480},
+      {"parts":["flap"],"preset":"unfold","at":120,"ms":460},
+      {"parts":["air-1","air-2","air-3"],"preset":"unfold","at":400,"ms":560,"stagger":90}
+    ],
+    "idle": [
+      {"parts":["air-3","air-2","air-1"],"preset":"fold","at":0,"ms":380,"stagger":70},
+      {"parts":["flap"],"preset":"seal","at":300,"ms":480},
+      {"parts":["unit"],"preset":"drain","at":260,"ms":700}
+    ]
+  },
+  "loop": {
+    "cooling": [
+      {"parts":["air-1","air-2","air-3"],"preset":"breeze","at":0,"ms":3200,"stagger":240}
+    ]
+  }
+}

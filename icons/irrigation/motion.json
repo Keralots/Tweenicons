@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "irrigation",
+  "title": "Irrigation",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "drop-1": {"pivot":[1.7,10.9],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
+    "drop-2": {"pivot":[4.5,18.2],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
+    "drop-3": {"pivot":[1.7,16.9],"pose":{"off":{"a":0,"sy":0.15,"y":-1}},"fill":{"from":"accent"}},
+    "can": {"pivot":[16,13.5],"pose":{"on":{"r":-27,"sx":0.93,"sy":0.93,"y":-2.6,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["can"],"preset":"swing","at":0,"ms":680},
+      {"parts":["drop-1","drop-3","drop-2"],"preset":"shoot","at":440,"ms":480,"stagger":100}
+    ],
+    "off": [
+      {"parts":["drop-3","drop-1","drop-2"],"preset":"retract","at":0,"ms":340,"stagger":70},
+      {"parts":["can"],"preset":"slam","at":200,"ms":740}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["drop-1","drop-2","drop-3"],"preset":"heat-up","at":0,"ms":1500,"stagger":460}
+    ]
+  }
+}

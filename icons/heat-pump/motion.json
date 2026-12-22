@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "heat-pump",
+  "title": "Heat pump",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Idle","Running"],
+  "accent": {"dark":"#7ad9b8","light":"#0b7d5f"},
+  "parts": {
+    "feet": {},
+    "box": {"pivot":[12,20],"pose":{"on":{"c":1}}},
+    "well": {"parent":"box","fill":{"from":"ink"}},
+    "blades": {"pivot":[8.75,11.5],"symmetry":120,"pose":{"on":{"r":120,"c":1}}},
+    "vents": {"parent":"box","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["blades"],"preset":"spin-up","at":0,"ms":1100},
+      {"parts":["box"],"preset":"jiggle","at":240,"ms":560}
+    ],
+    "off": [
+      {"parts":["blades"],"preset":"spin-down","at":0,"ms":1150},
+      {"parts":["box"],"preset":"drain","at":240,"ms":800}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["blades"],"preset":"spin","at":0,"ms":1800,"ease":"linear"}
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "air-quality",
+  "title": "Air quality",
+  "ha": {"domain":"sensor","device_class":"aqi"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#7fe0b0","light":"#0a7d55"},
+  "parts": {
+    "wind-1": {"pivot":[2,9.8],"fill":{"from":"accent","to":"accent"},"pose":{"changed":{"x":0.5}}},
+    "wind-2": {"pivot":[5,13.6],"fill":{"from":"accent","to":"accent"},"pose":{"changed":{"x":0.4}}},
+    "dot-1": {"pivot":[4.6,4.6],"pose":{"changed":{"c":1,"sx":1.2,"sy":1.2}}},
+    "dot-2": {"pivot":[4,18.4],"pose":{"changed":{"c":1,"sx":1.2,"sy":1.2}}},
+    "dot-3": {"pivot":[9.2,19.4],"pose":{"changed":{"c":1,"sx":1.25,"sy":1.25}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["wind-1","wind-2"],"preset":"breeze","at":0,"ms":820,"stagger":120},
+      {"parts":["dot-1","dot-2","dot-3"],"preset":"expand","at":180,"ms":420,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["dot-3","dot-2","dot-1"],"preset":"shade","at":0,"ms":420,"stagger":100},
+      {"parts":["wind-2","wind-1"],"preset":"draft","at":60,"ms":760,"stagger":110}
+    ]
+  }
+}
