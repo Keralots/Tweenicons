@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Statecons motion.json",
+  "title": "Tweenicons motion.json",
   "description": "States, rest poses and choreography of one icon. See SPEC.md section 3. Cross-file rules (part names match icon.svg, preset names exist, timing limits) are checked by the validator.",
   "type": "object",
   "additionalProperties": false,

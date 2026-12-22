@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds dist/statecons.pack for microcontroller players: every icon's motion.json plus an
+// Builds dist/tweenicons.pack for microcontroller players: every icon's motion.json plus an
 // A8 coverage mask of each part at a few sizes. Usage: node tools/pack.js [id ...]
 //
 // Layout (little endian): "SCPK", u32 header length, header JSON, mask bytes.
@@ -63,6 +63,6 @@ const head = Buffer.alloc(8);
 head.write('SCPK', 0, 'ascii');
 head.writeUInt32LE(header.length, 4);
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-const out = path.join(root, 'dist/statecons.pack');
+const out = path.join(root, 'dist/tweenicons.pack');
 fs.writeFileSync(out, Buffer.concat([head, header, ...blobs]));
-console.log(`dist/statecons.pack: ${ids.length} icons, header ${header.length} B, masks ${offset} B, total ${8 + header.length + offset} B`);
+console.log(`dist/tweenicons.pack: ${ids.length} icons, header ${header.length} B, masks ${offset} B, total ${8 + header.length + offset} B`);

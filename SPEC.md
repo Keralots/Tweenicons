@@ -1,4 +1,4 @@
-# Statecons format, draft 0.1
+# Tweenicons format, draft 0.1
 
 This file defines what an icon is. The playback engine (`lib/engine.js`), used
 by the gallery and the tools, is the reference player for this draft; where

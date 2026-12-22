@@ -1,4 +1,4 @@
-# Statecons
+# Tweenicons
 
 Open animated icons for smart home states. Each icon plays a short
 choreography when its state changes: a bulb flickers to life, a lock's
@@ -32,18 +32,18 @@ npm run check     # validate every icon in icons/ (or: npm run check -- lock)
 npm run build     # rebuild gallery/icons.js from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
 npm test          # check, and fail if gallery/icons.js is out of date
-node tools/pack.js  # build dist/statecons.pack for devices (or: node tools/pack.js lock)
+node tools/pack.js  # build dist/tweenicons.pack for devices (or: node tools/pack.js lock)
 ```
 
 ## Device pack
 
-`dist/statecons.pack` is one file with everything a microcontroller player
+`dist/tweenicons.pack` is one file with everything a microcontroller player
 needs: the presets, each icon's `motion.json` and an 8-bit alpha (A8) mask of
 every part at 32, 64 and 128 px. All numbers are little endian:
 
 | Bytes | Content |
 | --- | --- |
-| 4 | `SCPK` |
+| 4 | `SCPK` (file signature, from the project's first name) |
 | 4 | header length, unsigned 32-bit |
 | header length | JSON: `format`, `levels`, `presets`, `icons` |
 | the rest | mask bytes, one per pixel, row by row |
