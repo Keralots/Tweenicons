@@ -28,7 +28,8 @@ order and do not skip the checks.
    vanishing by accident, no jump between the last frame and "rest", the
    state readable at 24 px. People can also open `gallery/index.html` (after
    `npm run build`) at 0.25x speed. `npm test` must pass before a pull
-   request.
+   request; it also builds the device pack, where one icon may unpack to at
+   most 64 KB.
 6. **Describe the pull request:** the icon, its states, one line per
    transition, and confirm the drawing is original.
 

@@ -36,7 +36,7 @@ npm run check     # validate every icon in icons/ (or: npm run check -- lock)
 npm run build     # rebuild gallery/icons.js from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
 npm run demo      # rebuild gallery/demo.gif, the animation at the top of this page
-npm test          # check, and fail if gallery/icons.js is out of date
+npm test          # check, fail if gallery/icons.js is out of date, test the device pack
 node tools/pack.js  # build dist/tweenicons.pack for devices (or: node tools/pack.js lock)
 ```
 
@@ -44,19 +44,9 @@ node tools/pack.js  # build dist/tweenicons.pack for devices (or: node tools/pac
 
 `dist/tweenicons.pack` is one file with everything a microcontroller player
 needs: the presets, each icon's `motion.json` and an 8-bit alpha (A8) mask of
-every part at 32, 64 and 128 px. All numbers are little endian:
-
-| Bytes | Content |
-| --- | --- |
-| 4 | `SCPK` (file signature, from the project's first name) |
-| 4 | header length, unsigned 32-bit |
-| header length | JSON: `format`, `levels`, `presets`, `icons` |
-| the rest | mask bytes, one per pixel, row by row |
-
-In the header, `icons.<id>` holds `motion` and `parts` in draw order. A part has
-a `name` and `masks`, one `[offset, x, y, w, h]` per level: `offset` counts from
-the first mask byte, and `x, y` is the top left corner in pixels from the icon
-origin, where 24 units equal the level's size.
+every part at 32, 64 and 128 px. Each icon is compressed on its own, so a
+device keeps the whole pack in flash (about 0.5 MB) and unpacks only the icons
+it shows. The byte layout is in [SPEC.md](SPEC.md), section 5.
 
 ## How an icon is made
 

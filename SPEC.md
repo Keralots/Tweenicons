@@ -192,7 +192,52 @@ icon can loop on one tile and stand still on another.
 - `lib/engine.js` has the table as `MODES` and the choice as
   `motion(own, fallback, reduced)`.
 
-## 5. Open questions for 0.2
+## 5. Device pack
+
+`node tools/pack.js` writes `dist/tweenicons.pack`, the icons in a form a
+microcontroller can read. All numbers are little endian. This is pack format 2;
+format 1 (signature `SCPK`) is no longer written.
+
+| Bytes | Content |
+|---|---|
+| 4 | `TWPK` |
+| 4 | header length, unsigned 32-bit |
+| header length | header, UTF-8 JSON |
+| the rest | one compressed block per icon, in header order, no gaps |
+
+Header:
+
+```json
+{ "format": 2, "levels": [32, 64, 128], "presets": {},
+  "icons": { "lock": { "title": "Lock", "at": 0, "size": 1200, "raw": 14000 } } }
+```
+
+| Key | Meaning |
+|---|---|
+| `levels` | mask sizes in pixels; 24 grid units equal one level's size |
+| `presets` | the content of `presets/presets.json` (section 3.4) |
+| `icons` | one entry per icon, sorted by id |
+| `at` | start of the icon's block, counted from the end of the header |
+| `size` | compressed bytes of the block |
+| `raw` | bytes after unpacking, at most 65536 |
+
+A block is a raw deflate stream (RFC 1951, no zlib or gzip wrapper). It
+unpacks to:
+
+| Bytes | Content |
+|---|---|
+| 4 | JSON length, unsigned 32-bit |
+| JSON length | `{"motion": {...}, "parts": [{"name", "masks"}]}`, UTF-8 |
+| the rest | mask bytes (A8), one per pixel, row by row |
+
+`motion` is the icon's `motion.json` without `$schema`. `parts` is in draw
+order; `masks` has one `[offset, x, y, w, h]` per level. `offset` counts from
+the first mask byte of this icon, and `x, y` is the top left corner in pixels
+from the icon origin. It can be negative when the art sticks out of the box.
+
+A player must refuse a file with another signature or `format`.
+
+## 6. Open questions for 0.2
 
 - `ink` on a non-flat background (glass, photos): a moving cut-out shows the
   wrong colour. Options: real holes only, or a player-side mask.

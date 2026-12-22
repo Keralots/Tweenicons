@@ -9,7 +9,7 @@
     "build": "node tools/build-gallery.js",
     "render": "node tools/render.js",
     "demo": "node tools/demo.js",
-    "test": "node tools/check.js && node tools/build-gallery.js --verify"
+    "test": "node tools/check.js && node tools/build-gallery.js --verify && node tools/test-pack.js"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
