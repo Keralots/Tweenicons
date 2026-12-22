@@ -137,18 +137,18 @@ footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:
 <section class="panel"><div class="inspect-title"><h3 class="mono">motion.json</h3><span>Times in ms</span></div><pre id="djson" tabindex="0" aria-label="Motion data"></pre></section>
 </div>
 <h2>How an icon is built</h2>
-<p class="sub">Statecons pairs a filled SVG with two short motion sequences. The same parts can be rendered as font glyphs on a microcontroller.</p>
+<p class="sub">Statecons pairs a filled SVG with two short motion sequences. The same parts can be drawn as alpha masks on a microcontroller.</p>
 <div class="cols">
 <section class="panel"><h3>1. Draw</h3><p>Work on a 24 x 24 grid. Give each moving shape its own named group and pivot. Number repeated pieces in the order they appear in the drawing.</p></section>
-<section class="panel"><h3>2. Choreograph</h3><p>Set a start time, duration and easing for each preset. A stagger offsets successive parts. The <code>while</code> list describes loops that start after the transition.</p></section>
-<section class="panel"><h3>3. Build</h3><p>The planned <code>statecons build</code> command will export SVG for the web and a font with motion tables for ESP32 displays running LVGL.</p></section>
+<section class="panel"><h3>2. Choreograph</h3><p>Set a start time, duration and easing for each preset. A stagger offsets successive parts. The <code>loop</code> list describes loops that start after the transition.</p></section>
+<section class="panel"><h3>3. Build</h3><p><code>npm run build</code> updates this gallery. <code>node tools/pack.js</code> writes one file with alpha masks and motion data for ESP32 displays running LVGL.</p></section>
 </div>
 <h3>Motion presets</h3>
 <div class="presets" id="presets"></div>
 <h2>Contributing with AI agents</h2>
-<p class="sub">The proposed workflow gives human and automated contributors the same drawing rules and review steps.</p>
+<p class="sub">The workflow gives human and automated contributors the same drawing rules and review steps.</p>
 <div class="cols">
-<section class="panel"><h3>Drawing guide</h3><p>Document grid spacing, part names and pivot placement in <code>AGENTS.md</code> and <code>llms.txt</code> with a complete example.</p></section>
+<section class="panel"><h3>Drawing guide</h3><p><code>AGENTS.md</code> lists the steps and <code>SPEC.md</code> the grid, part names and pivots. <code>icons/lock/</code> is a complete example.</p></section>
 <section class="panel"><h3>Strict schema</h3><p>Limit each motion step to known parts, presets, easing curves and timing values.</p></section>
 <section class="panel"><h3>Validation</h3><p>Check that both directions are present, that all parts exist and that the drawing fits the grid.</p></section>
 <section class="panel"><h3>Review frames</h3><p>Render both sequences at 24 and 96 pixels. Look for clipped edges, disappearing details and jumps between frames.</p></section>
@@ -158,115 +158,35 @@ footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:
 <footer><span>Statecons - MIT license</span><span>Gallery built from icons/</span></footer>
 </main>
 <script src="icons.js"></script>
+<script src="../lib/engine.js"></script>
 <script>
 'use strict';
-// Coordinates and translations are in grid units. Angles are in degrees.
-// Each intermediate key is [time, progress between poses, optional overrides].
-// Values outside 0..1 give a part anticipation or follow-through.
+// Poses, presets and easing live in lib/engine.js; this page only draws them.
 const PRESETS = window.STATECONS.presets;
-// A monotone cubic passes through a moving key without braking at every
-// waypoint. Only a change in direction brings that channel to rest.
-function flow(keys,j,u){
- const [a,from]=keys[j-1],[b,to]=keys[j],span=b-a;
- const value=mix(from,to,ease.smooth(u));
- function slope(i,key){
-   if(i===0||i===keys.length-1)return 0;
-   const [t,v]=keys[i],[l,prev]=keys[i-1],[r,next]=keys[i+1];
-   const v1=(v[key]-prev[key])/(t-l),v2=(next[key]-v[key])/(r-t);
-   return v1*v2>0?2*v1*v2/(v1+v2):0;
- }
- for(const key in defaults){
-   if(from[key]!==to[key])
-     value[key]+=span*u*(1-u)*((1-u)*slope(j-1,key)-u*slope(j,key));
- }
- return value;
-}
-const ease = {
-  flow,
-  linear:t=>t,
-  smooth:t=>t*t*(3-2*t),
-  in:t=>t*t,
-  out:t=>1-(1-t)**2
-};
+const Engine = window.StateconsEngine;
+const {sequence,sample} = Engine.create(PRESETS);
 const rect=(x,y,w,h,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
 // motion.json colour tokens to gallery CSS colours.
 const TONES={off:'var(--off)',accent:'var(--hue)',ink:'var(--inset)',surface:'var(--surface)',white:'#fff'};
-const tone=v=>v&&(TONES[v]||v);
-const steps=list=>(list||[]).map(s=>({part:s.parts,preset:s.preset,at:s.at,ms:s.ms,stagger:s.stagger||0,ease:s.ease||'flow'}));
+const tone=v=>TONES[v]||v;
 // icon.svg gives the art and draw order, motion.json everything else.
 const icons=window.STATECONS.icons.map(({svg,motion:m})=>{
  const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
- const [s0,s1]=m.states;
- const parts=[...doc.documentElement.children].map(g=>{
-   const name=g.id.slice(5),d=m.parts[name]||{},fill=d.fill||{};
-   return {name,art:g.innerHTML,pivot:d.pivot||[12,12],off:d.pose?.[s0]||{},on:d.pose?.[s1]||{},
-     parent:d.parent,clip:d.clip,wipe:d.wipe,symmetry:d.symmetry,from:tone(fill.from),to:tone(fill.to)};
- });
- return {id:m.id,name:m.title,states:m.states,labels:m.labels,colors:[m.accent.dark,m.accent.light],parts,
-   on:steps(m.transitions[s1]),off:steps(m.transitions[s0]),loop:m.loop?.[s1]&&steps(m.loop[s1]),motion:m};
+ const ic=Engine.icon(m,[...doc.documentElement.children].map(g=>({name:g.id.slice(5),art:g.innerHTML})));
+ for(const p of ic.parts){p.from=tone(p.from);p.to=tone(p.to)}
+ return ic;
 });
-// Bind each step to its actual glyphs. The inspector reads the same lists.
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let selected=icons[0],rate=1,request=0,lastTime=0;
-const defaults={x:0,y:0,sx:1,sy:1,r:0,h:0,k:0,a:1,c:0};
-const mix=(from,to,t)=>{
- const value={};
- for(const key in defaults)value[key]=from[key]+(to[key]-from[key])*t;
- return value;
-};
-function frames(preset,from,to,symmetry=360){
- if(preset==='spin')to={...from,r:from.r+360};
- if(preset==='spin-down'){
-   to={...to,r:symmetry*Math.round((from.r+305)/symmetry)};
- }
- if(preset==='coast')to={...to,r:symmetry*Math.ceil((from.r+20)/symmetry)};
- const keys=PRESETS[preset].map(([time,t,override])=>{
-   const pose=mix(from,to,t);
-   for(const key in override)if(key in defaults)pose[key]=override[key];
-   pose.y+=override?.yOffset||0;
-   pose.r+=override?.rOffset||0;
-   return [time,pose];
- });
- return [[0,from],...keys,[1,to]];
-}
-function sequence(ic,list,active,loop=false){
- const tracks=[];
- for(const s of list){
-   [s.part].flat().forEach((name,index)=>{
-     const p=ic.byName[name];
-     const start=s.at+index*s.stagger;
-     const keys=frames(s.preset,loop?p.on:p.pose,active?p.on:p.off,p.symmetry);
-     tracks.push({p,start,ms:s.ms,keys,curve:ease[s.ease]});
-   });
- }
- return {tracks,duration:Math.max(...tracks.map(t=>t.start+t.ms))};
-}
-function sample(seq,elapsed,loop=false){
- for(const {p,start,ms,keys,curve} of seq.tracks){
-   let t=(elapsed-start)/ms;
-   if(loop&&t>0)t%=1;
-   if(t<=0){p.pose=keys[0][1];continue}
-   if(t>=1){p.pose=keys.at(-1)[1];continue}
-   const j=keys.findIndex(([time])=>time>=t);
-   const [a,from]=keys[j-1],[b,to]=keys[j];
-   const u=(t-a)/(b-a);
-   p.pose=curve===flow?flow(keys,j,u):mix(from,to,curve(u));
- }
-}
-function transform(p){
- const [cx,cy]=p.pivot,{x,y,sx,sy,r,h,k}=p.pose;
- return `translate(${x+cx} ${y+cy}) rotate(${r}) skewX(${h}) skewY(${k}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`;
-}
 function paint(ic){
  for(const p of ic.parts){
    const parentPose=p.parent&&ic.byName[p.parent].pose;
    if(p.drawn===p.pose&&p.parentPose===parentPose)continue;
    const {a,c}=p.pose;
-   const matrix=(p.parent?transform(ic.byName[p.parent])+' ':'')+transform(p);
-   (p.mask||p.node).setAttribute('transform',matrix);
+   (p.mask||p.node).setAttribute('transform',Engine.matrix(ic,p));
    p.node.setAttribute('opacity',Math.max(0,Math.min(1,a)));
-   const from=p.from||'var(--off)',to=p.to||'var(--hue)';
+   const {from,to}=p;
    p.node.style.fill=c<=0?from:c>=1?to:`color-mix(in srgb, ${from}, ${to} ${(c*100).toFixed(2)}%)`;
    p.drawn=p.pose;
    p.parentPose=parentPose;
@@ -344,12 +264,9 @@ for(const ic of icons){
  card.innerHTML=`<span class="stage"><svg viewBox="0 0 24 24" aria-hidden="true">${ic.parts.map(p=>markup(ic,p)).join('')}</svg></span>
  <span class="row">${ic.name}<span class="state">${label(ic)}</span></span>`;
  $('.speed').before(card);
- ic.byName=Object.fromEntries(ic.parts.map(p=>[p.name,p]));
  for(const p of ic.parts){
    p.node=card.querySelector(`[data-part="${p.name}"]`);
    if(p.wipe)p.mask=card.querySelector('#'+p.node.id+'-clip rect');
-   p.off={...defaults,...p.off};
-   p.on={...defaults,...p.on};
  }
  rest(ic);
  if(ic.loop)ic.cycle=sequence(ic,ic.loop,true,true);
@@ -366,7 +283,7 @@ function select(ic){
  const states=ic.states;
  $('#dtree').innerHTML=`<b>icon.svg</b>${ic.parts.map(p=>'<code>part-'+p.name+'</code>').join(' ')}
  <b>motion.json</b>${states[0]} to ${states[1]} and back
- <b>preview.png</b>Frame strips at 24 and 96 px (planned)`;
+ <b>preview.png</b>Frame strips at 24 and 96 px`;
 }
 $('#presets').innerHTML=Object.keys(PRESETS).map(name=>`<code>${name}</code>`).join('');
 $('#toggle').onclick=()=>setState(selected,!selected.active);

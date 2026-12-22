@@ -9,13 +9,13 @@ turning off are animated separately.
   icons sit well next to Material Design Icons.
 - **Microcontroller friendly:** every moving piece is a separate part that only
   moves, rotates, scales, skews, fades or changes colour. The same data drives
-  a browser and an ESP32 + LVGL display where each part is a font glyph.
+  a browser and an ESP32 + LVGL display, where each part is a small alpha mask.
 - **Tied to Home Assistant:** icons name the HA domain, device class and the
   states they animate between.
 - **Easy to contribute, for people and AI agents:** a small, strict format, a
-  closed list of motion presets and a validator (planned).
+  closed list of motion presets and a validator.
 
-Status: early. The format is a draft; 11 icons so far.
+Status: early. The format is a draft; 31 icons so far.
 
 ## Try it
 
@@ -31,8 +31,27 @@ npm install
 npm run check     # validate every icon in icons/ (or: npm run check -- lock)
 npm run build     # rebuild gallery/icons.js from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
-npm test          # both, and fail if gallery/icons.js is out of date
+npm test          # check, and fail if gallery/icons.js is out of date
+node tools/pack.js  # build dist/statecons.pack for devices (or: node tools/pack.js lock)
 ```
+
+## Device pack
+
+`dist/statecons.pack` is one file with everything a microcontroller player
+needs: the presets, each icon's `motion.json` and an 8-bit alpha (A8) mask of
+every part at 32, 64 and 128 px. All numbers are little endian:
+
+| Bytes | Content |
+| --- | --- |
+| 4 | `SCPK` |
+| 4 | header length, unsigned 32-bit |
+| header length | JSON: `format`, `levels`, `presets`, `icons` |
+| the rest | mask bytes, one per pixel, row by row |
+
+In the header, `icons.<id>` holds `motion` and `parts` in draw order. A part has
+a `name` and `masks`, one `[offset, x, y, w, h]` per level: `offset` counts from
+the first mask byte, and `x, y` is the top left corner in pixels from the icon
+origin, where 24 units equal the level's size.
 
 ## How an icon is made
 

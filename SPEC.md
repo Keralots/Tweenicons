@@ -1,7 +1,8 @@
 # Statecons format, draft 0.1
 
-This file defines what an icon is. The gallery (`gallery/index.html`) is the
-reference player for this draft; where they disagree, fix one of them.
+This file defines what an icon is. The playback engine (`lib/engine.js`), used
+by the gallery and the tools, is the reference player for this draft; where
+they disagree, fix one of them.
 
 ## 1. Folder
 
@@ -165,7 +166,7 @@ its own pull request with a gallery example.
 - A state change starts the target state's transition from the current poses.
 - A second change during a transition reverses it from the current frame.
 - With reduced motion requested, parts jump to the rest pose; loops do not run.
-- A microcontroller player renders each part as a glyph with an affine
+- A microcontroller player renders each part as an alpha mask with an affine
   transform, opacity and a fill colour, and clips to `clip` / `wipe`
   rectangles. Nothing in this format needs more than that.
 
