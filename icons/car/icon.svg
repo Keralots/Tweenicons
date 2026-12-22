@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><path d="M3 18Q1.4 18 1.4 16.4V13Q1.4 11.4 3 11.1L5 10.7 7.4 6.2Q8.1 5 9.5 5h4q1.3 0 2.1 1l3.3 4.3 2.1.6q1.6.4 1.6 2v3.5Q22.6 18 21 18Z"/></g>
+  <g id="part-windows"><path d="M9.1 6.9q.2-.3.6-.3h2v4H7.2Z"/><path d="M13.2 6.6h.3q.5 0 .8.4l2.8 3.6h-3.9Z"/></g>
+  <g id="part-light"><rect x="20" y="12.3" width="2.6" height="1.8" rx="0.7"/></g>
+  <g id="part-arches"><circle cx="6.7" cy="17.7" r="3.5"/><circle cx="17.3" cy="17.7" r="3.5"/></g>
+  <g id="part-wheel-1"><circle cx="6.7" cy="17.7" r="2.4"/></g>
+  <g id="part-wheel-2"><circle cx="17.3" cy="17.7" r="2.4"/></g>
+  <g id="part-hub-1"><rect x="5.2" y="17.2" width="3" height="1" rx="0.4"/></g>
+  <g id="part-hub-2"><rect x="15.8" y="17.2" width="3" height="1" rx="0.4"/></g>
+</svg>

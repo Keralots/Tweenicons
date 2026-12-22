@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "day-night",
+  "title": "Day and night",
+  "ha": {"domain":"sun"},
+  "states": ["below_horizon","above_horizon"],
+  "labels": ["Night","Day"],
+  "accent": {"dark":"#ffcf5a","light":"#a96a00"},
+  "parts": {
+    "rays": {"pose":{"below_horizon":{"a":0,"sx":0.5,"sy":0.5,"r":-45}},"fill":{"from":"accent"}},
+    "disc": {"pose":{"above_horizon":{"sx":0.62,"sy":0.62,"c":1}}},
+    "bite": {"pivot":[16.6,8.6],"pose":{"above_horizon":{"x":7,"y":-7,"sx":0.2,"sy":0.2,"a":0}},"fill":{"from":"surface"}},
+    "star-1": {"pivot":[18,7],"pose":{"above_horizon":{"a":0,"sx":0.2,"sy":0.2}}},
+    "star-2": {"pivot":[16.4,13.7],"pose":{"above_horizon":{"a":0,"sx":0.2,"sy":0.2}}}
+  },
+  "transitions": {
+    "above_horizon": [
+      {"parts":["star-1","star-2"],"preset":"shade","at":0,"ms":260,"stagger":70},
+      {"parts":["bite"],"preset":"fold","at":60,"ms":520},
+      {"parts":["disc"],"preset":"snap","at":160,"ms":560},
+      {"parts":["rays"],"preset":"shoot","at":460,"ms":600}
+    ],
+    "below_horizon": [
+      {"parts":["rays"],"preset":"retract","at":0,"ms":380},
+      {"parts":["disc"],"preset":"cool","at":160,"ms":600},
+      {"parts":["bite"],"preset":"unfold","at":340,"ms":640},
+      {"parts":["star-1","star-2"],"preset":"flare","at":660,"ms":420,"stagger":90}
+    ]
+  }
+}

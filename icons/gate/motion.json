@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gate",
+  "title": "Gate",
+  "ha": {"domain":"cover","device_class":"gate"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ffb870","light":"#a85a10"},
+  "parts": {
+    "leaf": {"pivot":[12,14],"clip":[5.4,3,13.2,20],"pose":{"open":{"x":9.6,"c":1}}},
+    "pillars": {},
+    "lamp-1": {"pivot":[3.5,4.5],"pose":{"open":{"c":1,"sx":1.15,"sy":1.15}}},
+    "lamp-2": {"pivot":[20.5,4.5],"pose":{"open":{"c":1,"sx":1.15,"sy":1.15}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["lamp-1","lamp-2"],"preset":"ignite","at":0,"ms":380,"stagger":90},
+      {"parts":["leaf"],"preset":"split","at":120,"ms":1000}
+    ],
+    "closed": [
+      {"parts":["leaf"],"preset":"seal","at":0,"ms":980},
+      {"parts":["lamp-2","lamp-1"],"preset":"dim","at":640,"ms":440,"stagger":80}
+    ]
+  }
+}

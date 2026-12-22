@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "floor-lamp",
+  "title": "Floor lamp",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "pole": {},
+    "bulb": {"pivot":[12,8.3],"pose":{"off":{"sy":0.2,"a":0}},"fill":{"from":"accent"}},
+    "shade": {"pivot":[12,8.2],"pose":{"on":{"c":1}}},
+    "chain": {"pivot":[15.95,8.2]},
+    "ray-1": {"pivot":[8,8.6],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[16,8.6],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["chain"],"preset":"tug","at":0,"ms":360},
+      {"parts":["shade"],"preset":"ignite","at":160,"ms":520},
+      {"parts":["bulb"],"preset":"expand","at":200,"ms":380},
+      {"parts":["ray-1","ray-2"],"preset":"shoot","at":360,"ms":440,"stagger":80}
+    ],
+    "off": [
+      {"parts":["chain"],"preset":"tug","at":0,"ms":360},
+      {"parts":["ray-2","ray-1"],"preset":"retract","at":120,"ms":300,"stagger":50},
+      {"parts":["bulb"],"preset":"shade","at":200,"ms":320},
+      {"parts":["shade"],"preset":"dim","at":220,"ms":620}
+    ]
+  }
+}

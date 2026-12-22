@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "car",
+  "title": "Car",
+  "ha": {"domain":"device_tracker"},
+  "states": ["not_home","home"],
+  "labels": ["Away","Home"],
+  "accent": {"dark":"#7db4ff","light":"#2766c0"},
+  "parts": {
+    "body": {"pivot":[12,18],"pose":{"not_home":{"x":-0.8},"home":{"c":1}}},
+    "windows": {"parent":"body","fill":{"from":"ink"}},
+    "light": {"parent":"body","pivot":[22.6,13.2],"fill":{"from":"ink","to":"white"},"pose":{"home":{"c":1}}},
+    "arches": {"parent":"body","fill":{"from":"ink"}},
+    "wheel-1": {"pivot":[6.7,17.7],"pose":{"not_home":{"x":-0.8}}},
+    "wheel-2": {"pivot":[17.3,17.7],"pose":{"not_home":{"x":-0.8}}},
+    "hub-1": {"pivot":[6.7,17.7],"symmetry":180,"pose":{"not_home":{"x":-0.8},"home":{"r":180}},"fill":{"from":"ink"}},
+    "hub-2": {"pivot":[17.3,17.7],"symmetry":180,"pose":{"not_home":{"x":-0.8},"home":{"r":180}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "home": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":760},
+      {"parts":["wheel-1","wheel-2","hub-1","hub-2"],"preset":"thud","at":0,"ms":760},
+      {"parts":["light"],"preset":"flare","at":420,"ms":480}
+    ],
+    "not_home": [
+      {"parts":["light"],"preset":"shade","at":0,"ms":300},
+      {"parts":["body"],"preset":"reset","at":100,"ms":760},
+      {"parts":["wheel-1","wheel-2","hub-1","hub-2"],"preset":"reset","at":100,"ms":760}
+    ]
+  }
+}

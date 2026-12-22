@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "air-purifier",
+  "title": "Air purifier",
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "clean-1": {"pivot":[5.4,4.4],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2,"y":3}},"fill":{"from":"accent"}},
+    "clean-2": {"pivot":[12.2,3.6],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2,"y":3}},"fill":{"from":"accent"}},
+    "clean-3": {"pivot":[18.7,4.6],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2,"y":3}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "leaf": {"pivot":[9,17.8],"parent":"body","fill":{"from":"ink"}},
+    "grille": {"parent":"body","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["leaf"],"preset":"jiggle","at":160,"ms":520},
+      {"parts":["clean-1","clean-2","clean-3"],"preset":"shoot","at":340,"ms":520,"stagger":110}
+    ],
+    "off": [
+      {"parts":["clean-3","clean-2","clean-1"],"preset":"retract","at":0,"ms":340,"stagger":70},
+      {"parts":["body"],"preset":"dim","at":160,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["clean-1","clean-2","clean-3"],"preset":"blink","at":0,"ms":3600,"stagger":500}
+    ]
+  }
+}

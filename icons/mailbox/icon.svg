@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-flag"><rect x="15.4" y="1.4" width="1.9" height="9" rx="0.5"/><rect x="15.4" y="1.4" width="5.6" height="4" rx="0.7"/></g>
+  <g id="part-post"><rect x="10.4" y="17.6" width="3.2" height="5.2"/></g>
+  <g id="part-body"><path d="M1.5 13a5 5 0 0 1 5-5h13q3 0 3 3v6.4q0 1-1 1h-19q-1 0-1-1Z"/></g>
+  <g id="part-door"><path d="M3.2 16.8v-3.6a3.5 3.5 0 0 1 7 0v3.6Z"/></g>
+  <g id="part-letter"><rect x="4.1" y="12.9" width="5.2" height="3.9" rx="0.4"/></g>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "button",
+  "title": "Button",
+  "ha": {"domain":"input_button"},
+  "states": ["idle","pressed"],
+  "accent": {"dark":"#ff8c9b","light":"#c43550"},
+  "parts": {
+    "spark-1": {"pivot":[12,11],"pose":{"idle":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "spark-2": {"pivot":[12,11],"pose":{"idle":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "spark-3": {"pivot":[12,11],"pose":{"idle":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "cap": {"pivot":[12,17],"fill":{"from":"accent","to":"accent"},"pose":{"pressed":{"y":2.2,"sy":0.86}}},
+    "gap": {"fill":{"from":"ink"}},
+    "base": {"pivot":[12,22.2],"pose":{"pressed":{"c":1}}}
+  },
+  "transitions": {
+    "pressed": [
+      {"parts":["cap"],"preset":"slam","at":0,"ms":380},
+      {"parts":["base"],"preset":"tint","at":120,"ms":400},
+      {"parts":["spark-2","spark-1","spark-3"],"preset":"shoot","at":220,"ms":440,"stagger":50}
+    ],
+    "idle": [
+      {"parts":["spark-1","spark-3","spark-2"],"preset":"retract","at":0,"ms":280,"stagger":40},
+      {"parts":["cap"],"preset":"swing","at":60,"ms":560},
+      {"parts":["base"],"preset":"drain","at":160,"ms":560}
+    ]
+  }
+}

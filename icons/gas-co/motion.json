@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gas-co",
+  "title": "CO detector",
+  "ha": {"domain":"binary_sensor","device_class":"carbon_monoxide"},
+  "states": ["off","on"],
+  "labels": ["Clear","Alarm"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "arc-1": {"pivot":[6,12],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "arc-2": {"pivot":[18,12],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "box": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "letters": {"parent":"box","pivot":[12,14.4],"fill":{"from":"ink"}},
+    "vent": {"parent":"box","fill":{"from":"ink"}},
+    "led": {"parent":"box","pivot":[16.3,7.1],"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["led"],"preset":"flare","at":0,"ms":360},
+      {"parts":["box"],"preset":"jiggle","at":60,"ms":620},
+      {"parts":["arc-1","arc-2"],"preset":"shoot","at":340,"ms":480,"stagger":40}
+    ],
+    "off": [
+      {"parts":["arc-2","arc-1"],"preset":"retract","at":0,"ms":320,"stagger":40},
+      {"parts":["led"],"preset":"shade","at":120,"ms":360},
+      {"parts":["box"],"preset":"dim","at":220,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["led"],"preset":"blink","at":0,"ms":3600},
+      {"parts":["arc-1","arc-2"],"preset":"blink","at":200,"ms":3600}
+    ]
+  }
+}

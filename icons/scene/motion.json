@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "scene",
+  "title": "Scene",
+  "ha": {"domain":"scene"},
+  "states": ["idle","active"],
+  "accent": {"dark":"#d0b3ff","light":"#7a4bc4"},
+  "parts": {
+    "palette": {"pose":{"idle":{"r":-8},"active":{"c":1}}},
+    "wells": {"parent":"palette","fill":{"from":"ink"}},
+    "paint-1": {"pivot":[6.7,12.4],"parent":"palette","pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ff6f6f","to":"#ff6f6f"}},
+    "paint-2": {"pivot":[9,7.3],"parent":"palette","pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ffc94f","to":"#ffc94f"}},
+    "paint-3": {"pivot":[14.4,6.1],"parent":"palette","pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#62d98b","to":"#62d98b"}},
+    "paint-4": {"pivot":[18.2,10],"parent":"palette","pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#58b4ff","to":"#58b4ff"}}
+  },
+  "transitions": {
+    "active": [
+      {"parts":["palette"],"preset":"swing","at":0,"ms":720},
+      {"parts":["paint-1","paint-2","paint-3","paint-4"],"preset":"flare","at":160,"ms":460,"stagger":130}
+    ],
+    "idle": [
+      {"parts":["paint-4","paint-3","paint-2","paint-1"],"preset":"shade","at":0,"ms":320,"stagger":70},
+      {"parts":["palette"],"preset":"reset","at":120,"ms":700}
+    ]
+  }
+}

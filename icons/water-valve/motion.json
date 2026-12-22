@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-valve",
+  "title": "Water valve",
+  "ha": {"domain":"valve","device_class":"water"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#5fc4ff","light":"#0b72b6"},
+  "parts": {
+    "stream": {"pivot":[5.35,15.6],"pose":{"closed":{"a":0,"sy":0.1}},"fill":{"from":"accent"}},
+    "tap": {"pivot":[20,11.8],"pose":{"open":{"c":1}}},
+    "flange": {},
+    "stem": {},
+    "handle": {"pivot":[14,3.4],"pose":{"open":{"sx":0.45,"c":1}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["handle"],"preset":"turn","at":0,"ms":560},
+      {"parts":["tap"],"preset":"tint","at":160,"ms":480},
+      {"parts":["stream"],"preset":"pour","at":380,"ms":520}
+    ],
+    "closed": [
+      {"parts":["stream"],"preset":"retract","at":240,"ms":460},
+      {"parts":["handle"],"preset":"reset","at":0,"ms":560},
+      {"parts":["tap"],"preset":"drain","at":200,"ms":700}
+    ]
+  },
+  "loop": {
+    "open": [
+      {"parts":["stream"],"preset":"ignite","at":0,"ms":1400}
+    ]
+  }
+}

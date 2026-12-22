@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "home-away",
+  "title": "Home or away",
+  "ha": {"domain":"binary_sensor","device_class":"presence"},
+  "states": ["off","on"],
+  "labels": ["Away","Home"],
+  "accent": {"dark":"#8fd46a","light":"#3c7a1b"},
+  "parts": {
+    "house": {"pivot":[12,22.5],"pose":{"on":{"c":1}}},
+    "room": {"parent":"house","fill":{"from":"ink"}},
+    "person": {"pivot":[12,20.9],"clip":[6.4,7,11.2,13.9],"pose":{"off":{"x":-9.6},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["person"],"preset":"swing","at":0,"ms":760},
+      {"parts":["house"],"preset":"snap","at":340,"ms":560}
+    ],
+    "off": [
+      {"parts":["person"],"preset":"reset","at":0,"ms":680},
+      {"parts":["house"],"preset":"drain","at":240,"ms":760}
+    ]
+  }
+}

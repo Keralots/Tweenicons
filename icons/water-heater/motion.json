@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-heater",
+  "title": "Water heater",
+  "ha": {"domain":"water_heater"},
+  "states": ["off","electric"],
+  "labels": ["Off","Heating"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "pipe-1": {"pose":{"electric":{"c":1}},"fill":{"from":"off","to":"#ff5f45"}},
+    "pipe-2": {"pose":{"electric":{"c":1}},"fill":{"from":"off","to":"#4fb2ff"}},
+    "tank": {"pivot":[12,19.4],"pose":{"electric":{"c":1}}},
+    "window": {"parent":"tank","fill":{"from":"ink"}},
+    "flame": {"pivot":[12,13.8],"pose":{"off":{"sx":0.68,"sy":0.68,"y":-0.5},"electric":{"sx":0.86,"sy":0.86,"y":-0.2,"c":1}}},
+    "dial": {"parent":"tank","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "electric": [
+      {"parts":["flame"],"preset":"kindle","at":0,"ms":640},
+      {"parts":["tank"],"preset":"pour","at":160,"ms":680},
+      {"parts":["pipe-2","pipe-1"],"preset":"tint","at":260,"ms":560,"stagger":120}
+    ],
+    "off": [
+      {"parts":["flame"],"preset":"ember","at":0,"ms":700},
+      {"parts":["pipe-1","pipe-2"],"preset":"shade","at":140,"ms":560,"stagger":100},
+      {"parts":["tank"],"preset":"drain","at":260,"ms":860}
+    ]
+  },
+  "loop": {
+    "electric": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":2200}
+    ]
+  }
+}

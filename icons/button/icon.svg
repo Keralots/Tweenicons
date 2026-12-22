@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-spark-1"><g transform="rotate(42 5.6 4.95)"><rect x="3.6" y="4" width="4" height="1.9" rx="0.95"/></g></g>
+  <g id="part-spark-2"><rect x="11.05" y="1.2" width="1.9" height="4" rx="0.95"/></g>
+  <g id="part-spark-3"><g transform="rotate(-42 18.4 4.95)"><rect x="16.4" y="4" width="4" height="1.9" rx="0.95"/></g></g>
+  <g id="part-cap"><path d="M5.4 17V13.4a6.6 5.2 0 0 1 13.2 0V17Z"/></g>
+  <g id="part-gap"><rect x="2" y="15.4" width="20" height="1.4"/></g>
+  <g id="part-base"><rect x="2" y="16.6" width="20" height="5.6" rx="1.7"/></g>
+</svg>

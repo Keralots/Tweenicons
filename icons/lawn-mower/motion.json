@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "lawn-mower",
+  "title": "Lawn mower",
+  "ha": {"domain":"lawn_mower"},
+  "states": ["docked","mowing"],
+  "accent": {"dark":"#8cd65a","light":"#3f7d12"},
+  "parts": {
+    "grass-1": {"pivot":[18,20.2],"pose":{"docked":{},"mowing":{"sy":0.4,"c":1}}},
+    "grass-2": {"pivot":[20.2,20.2],"pose":{"mowing":{"c":1}}},
+    "grass-3": {"pivot":[22.2,20.2],"pose":{"mowing":{"c":1}}},
+    "ground": {},
+    "body": {"pivot":[9,17.6],"pose":{"docked":{"x":-0.2},"mowing":{"c":1}}},
+    "panel": {"parent":"body","fill":{"from":"ink"}},
+    "wheel-1": {"pivot":[5.4,17.2],"fill":{"from":"ink"}},
+    "wheel-2": {"pivot":[13.2,18.1],"fill":{"from":"ink"}},
+    "tires": {}
+  },
+  "transitions": {
+    "mowing": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":640},
+      {"parts":["grass-1"],"preset":"slam","at":240,"ms":460},
+      {"parts":["grass-2","grass-3"],"preset":"jiggle","at":320,"ms":520,"stagger":80}
+    ],
+    "docked": [
+      {"parts":["body"],"preset":"dock","at":0,"ms":760},
+      {"parts":["grass-1"],"preset":"unfold","at":240,"ms":640},
+      {"parts":["grass-3","grass-2"],"preset":"tint","at":160,"ms":500,"stagger":60}
+    ]
+  },
+  "loop": {
+    "mowing": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":1500},
+      {"parts":["grass-2","grass-3"],"preset":"jiggle","at":0,"ms":3000,"stagger":260}
+    ]
+  }
+}

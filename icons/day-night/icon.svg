@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-rays"><g transform="rotate(0 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(45 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(90 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(135 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(180 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(225 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(270 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g><g transform="rotate(315 12 12)"><rect x="11.05" y="0.8" width="1.9" height="3.7" rx="0.95"/></g></g>
+  <g id="part-disc"><circle cx="12" cy="12" r="8.6"/></g>
+  <g id="part-bite"><circle cx="16.6" cy="8.6" r="7.2"/></g>
+  <g id="part-star-1"><path d="M18 4.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></g>
+  <g id="part-star-2"><path d="M16.4 11.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z"/></g>
+</svg>

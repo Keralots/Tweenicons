@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "nas",
+  "title": "NAS",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#79c0ff","light":"#1f6db0"},
+  "parts": {
+    "case": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "bays": {"parent":"case","fill":{"from":"ink"}},
+    "drive-1": {"pivot":[6.2,6.1],"pose":{"off":{"sx":0.6},"on":{"c":1}}},
+    "led-1": {"pivot":[16.6,6.1],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}},
+    "drive-2": {"pivot":[6.2,11.950000000000001],"pose":{"off":{"sx":0.6},"on":{"c":1}}},
+    "led-2": {"pivot":[16.6,11.950000000000001],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}},
+    "drive-3": {"pivot":[6.2,17.8],"pose":{"off":{"sx":0.6},"on":{"c":1}}},
+    "led-3": {"pivot":[16.6,17.8],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"tint","at":0,"ms":480},
+      {"parts":["drive-1","drive-2","drive-3"],"preset":"unfold","at":80,"ms":480,"stagger":120},
+      {"parts":["led-1","led-2","led-3"],"preset":"flare","at":300,"ms":400,"stagger":140}
+    ],
+    "off": [
+      {"parts":["led-3","led-2","led-1"],"preset":"shade","at":0,"ms":300,"stagger":70},
+      {"parts":["drive-3","drive-2","drive-1"],"preset":"fold","at":140,"ms":420,"stagger":80},
+      {"parts":["case"],"preset":"drain","at":260,"ms":740}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["led-1"],"preset":"blink","at":0,"ms":2600},
+      {"parts":["led-2"],"preset":"blink","at":500,"ms":3400},
+      {"parts":["led-3"],"preset":"blink","at":200,"ms":4300}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pole"><rect x="11" y="8" width="2" height="13"/><rect x="6.8" y="20.6" width="10.4" height="2" rx="0.9"/></g>
+  <g id="part-bulb"><path d="M9.1 8.3h5.8a2.9 2.9 0 0 1-5.8 0Z"/></g>
+  <g id="part-shade"><path d="M9 1.2h6q.7 0 .9.7l2.3 5.3q.4 1-.6 1H6.4q-1 0-.6-1l2.3-5.3q.2-.7.9-.7Z"/></g>
+  <g id="part-chain"><rect x="15.4" y="8.2" width="1.1" height="3.6"/><circle cx="15.95" cy="12.6" r="1.15"/></g>
+  <g id="part-ray-1"><g transform="rotate(-45 4.9 12.25)"><rect x="2.7" y="11.3" width="4.4" height="1.9" rx="0.95"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(45 19.8 12.25)"><rect x="17.6" y="11.3" width="4.4" height="1.9" rx="0.95"/></g></g>
+</svg>

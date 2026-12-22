@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-palette"><path d="M12.2 1.7C6 1.7 1.4 6.4 1.4 12.2S6 22.4 11.6 22.4c1.8 0 2.9-1.1 2.9-2.6 0-1.6-1.2-2.1-1.2-3.4 0-1.2 1-1.9 2.4-1.9h2.5c2.7 0 4.4-1.8 4.4-4.5 0-4.8-4.5-8.3-10.4-8.3Z"/></g>
+  <g id="part-wells"><circle cx="6.7" cy="12.4" r="2.05"/><circle cx="9" cy="7.3" r="2.05"/><circle cx="14.4" cy="6.1" r="2.05"/><circle cx="18.2" cy="10" r="2.05"/></g>
+  <g id="part-paint-1"><circle cx="6.7" cy="12.4" r="1.75"/></g>
+  <g id="part-paint-2"><circle cx="9" cy="7.3" r="1.75"/></g>
+  <g id="part-paint-3"><circle cx="14.4" cy="6.1" r="1.75"/></g>
+  <g id="part-paint-4"><circle cx="18.2" cy="10" r="1.75"/></g>
+</svg>

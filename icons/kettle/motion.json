@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "kettle",
+  "title": "Kettle",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9f6e","light":"#bb4d17"},
+  "parts": {
+    "steam-1": {"pivot":[3.1,6.2],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "steam-2": {"pivot":[6.7,5],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,19.2],"pose":{"on":{"c":1}}},
+    "lid": {"pivot":[12,6.6],"pose":{"on":{"c":1}}},
+    "gauge": {"parent":"body","fill":{"from":"ink"}},
+    "level": {"pivot":[11.5,16.6],"parent":"body","pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"white","to":"white"}},
+    "base": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":680},
+      {"parts":["level"],"preset":"pour","at":160,"ms":640},
+      {"parts":["lid"],"preset":"hoist","at":120,"ms":560},
+      {"parts":["steam-1","steam-2"],"preset":"unfold","at":480,"ms":520,"stagger":110}
+    ],
+    "off": [
+      {"parts":["steam-2","steam-1"],"preset":"fold","at":0,"ms":340,"stagger":70},
+      {"parts":["level"],"preset":"drain","at":120,"ms":560},
+      {"parts":["lid"],"preset":"lower","at":160,"ms":480},
+      {"parts":["body"],"preset":"drain","at":240,"ms":800}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["steam-1","steam-2"],"preset":"flicker","at":0,"ms":2200,"stagger":400},
+      {"parts":["lid"],"preset":"jiggle","at":0,"ms":2200}
+    ]
+  }
+}

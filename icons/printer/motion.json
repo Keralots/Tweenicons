@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "printer",
+  "title": "Printer",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Idle","Printing"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "feed": {"pivot":[12,8],"pose":{"on":{"y":0.7}}},
+    "body": {"pivot":[12,17.8],"pose":{"on":{"c":1}}},
+    "led": {"parent":"body","pivot":[18.7,10.3],"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}}},
+    "tray": {"fill":{"from":"ink"}},
+    "paper": {"pivot":[12,14],"clip":[4.8,14.2,14.4,9.4],"pose":{"off":{"y":-5.6}}},
+    "text": {"pivot":[12,14],"clip":[4.8,14.2,14.4,8.4],"pose":{"off":{"y":-5.6}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["led"],"preset":"flare","at":0,"ms":320},
+      {"parts":["body"],"preset":"ignite","at":60,"ms":480},
+      {"parts":["feed"],"preset":"drop","at":160,"ms":600},
+      {"parts":["paper","text"],"preset":"pour","at":200,"ms":940}
+    ],
+    "off": [
+      {"parts":["paper","text"],"preset":"retract","at":0,"ms":620},
+      {"parts":["feed"],"preset":"swing","at":200,"ms":520},
+      {"parts":["led"],"preset":"shade","at":260,"ms":320},
+      {"parts":["body"],"preset":"drain","at":320,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["led"],"preset":"blink","at":0,"ms":3600}
+    ]
+  }
+}
