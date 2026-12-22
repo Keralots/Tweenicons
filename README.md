@@ -1,9 +1,13 @@
 # Tweenicons
 
+[![Test](https://github.com/Keralots/Tweenicons/actions/workflows/test.yml/badge.svg)](https://github.com/Keralots/Tweenicons/actions/workflows/test.yml)
+
 Open animated icons for smart home states. Each icon plays a short
 choreography when its state changes: a bulb flickers to life, a lock's
 shackle lifts and swings out, a blind rolls up slat by slat. Turning on and
 turning off are animated separately.
+
+![Eighteen icons changing state one after another, then changing back](gallery/demo.gif)
 
 - **MDI-like style:** 24 x 24 grid, filled shapes, readable at 24 px, so the
   icons sit well next to Material Design Icons.
@@ -31,6 +35,7 @@ npm install
 npm run check     # validate every icon in icons/ (or: npm run check -- lock)
 npm run build     # rebuild gallery/icons.js from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
+npm run demo      # rebuild gallery/demo.gif, the animation at the top of this page
 npm test          # check, and fail if gallery/icons.js is out of date
 node tools/pack.js  # build dist/tweenicons.pack for devices (or: node tools/pack.js lock)
 ```

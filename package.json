@@ -8,6 +8,7 @@
     "check": "node tools/check.js",
     "build": "node tools/build-gallery.js",
     "render": "node tools/render.js",
+    "demo": "node tools/demo.js",
     "test": "node tools/check.js && node tools/build-gallery.js --verify"
   },
   "devDependencies": {
