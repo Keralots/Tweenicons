@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "disco-ball",
+  "title": "Party",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "cord": {},
+    "ball": {"pivot":[12,13],"pose":{"on":{"c":1}}},
+    "tiles": {"parent":"ball","fill":{"from":"ink"}},
+    "spark-1": {"pivot":[3.6,5.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "spark-2": {"pivot":[20.4,5],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "spark-3": {"pivot":[20.8,20.4],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["ball"],"preset":"jiggle","at":0,"ms":720},
+      {"parts":["spark-1","spark-2","spark-3"],"preset":"flare","at":240,"ms":460,"stagger":120}
+    ],
+    "off": [
+      {"parts":["spark-3","spark-2","spark-1"],"preset":"shade","at":0,"ms":300,"stagger":60},
+      {"parts":["ball"],"preset":"drain","at":160,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["spark-1","spark-2","spark-3"],"preset":"blink","at":0,"ms":2400,"stagger":500}
+    ]
+  }
+}

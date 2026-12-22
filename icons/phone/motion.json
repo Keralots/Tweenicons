@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "phone",
+  "title": "Phone",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Silent","Ringing"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "buzz-1": {"pivot":[8,11],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "buzz-2": {"pivot":[16,11],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "screen": {"parent":"body","fill":{"from":"ink"}},
+    "home": {"parent":"body","fill":{"from":"ink"}},
+    "call": {"pivot":[12,11.2],"parent":"body","pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":760},
+      {"parts":["call"],"preset":"flare","at":160,"ms":460},
+      {"parts":["buzz-1","buzz-2"],"preset":"shoot","at":320,"ms":440}
+    ],
+    "off": [
+      {"parts":["buzz-1","buzz-2"],"preset":"retract","at":0,"ms":300},
+      {"parts":["call"],"preset":"shade","at":80,"ms":360},
+      {"parts":["body"],"preset":"drain","at":180,"ms":660}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":1400},
+      {"parts":["buzz-1","buzz-2"],"preset":"blink","at":0,"ms":1400}
+    ]
+  }
+}

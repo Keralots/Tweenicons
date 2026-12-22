@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bottle"><rect x="6.4" y="1" width="11.2" height="8" rx="2.8"/></g>
+  <g id="part-body"><rect x="4.4" y="9.8" width="15.2" height="12.6" rx="2"/></g>
+  <g id="part-bay"><rect x="7" y="12" width="10" height="7.6" rx="1"/></g>
+  <g id="part-tap"><rect x="10.8" y="12" width="2.4" height="2" rx="0.4"/></g>
+  <g id="part-drop"><path d="M12 15C12 15 13.5 16.95 13.5 18A1.5 1.5 0 0 1 10.5 18C10.5 16.95 12 15 12 15Z"/></g>
+</svg>

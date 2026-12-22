@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-page-1"><path d="M11.100 6.200Q7.600 3.400 2.200 3.600q-.8 0-.8.8v13.400q0 .8.8.8 5.200 0 8.900 2.800Z"/></g>
+  <g id="part-page-2"><path d="M12.900 6.200Q16.400 3.400 21.800 3.600q.8 0 .8.8v13.400q0 .8-.8.8-5.200 0-8.900 2.800Z"/></g>
+  <g id="part-lines-1"><g transform="rotate(16.699 4.4 8)"><rect x="3.6" y="7.2" width="5.776" height="1.6" rx="0.8"/></g><g transform="rotate(16.699 4.4 12.2)"><rect x="3.6" y="11.4" width="5.776" height="1.6" rx="0.8"/></g></g>
+  <g id="part-lines-2"><g transform="rotate(-16.699 15.6 9.2)"><rect x="14.8" y="8.4" width="5.776" height="1.6" rx="0.8"/></g><g transform="rotate(-16.699 15.6 13.4)"><rect x="14.8" y="12.6" width="5.776" height="1.6" rx="0.8"/></g></g>
+</svg>

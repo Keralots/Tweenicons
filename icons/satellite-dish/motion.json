@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "satellite-dish",
+  "title": "Satellite dish",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["No signal","Signal"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "stand": {},
+    "dish": {"pivot":[9.4,14],"pose":{"on":{"c":1},"off":{"r":-10}}},
+    "wave-1": {"pivot":[13.4,7.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "wave-2": {"pivot":[13.4,7.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dish"],"preset":"swing","at":0,"ms":700},
+      {"parts":["wave-1","wave-2"],"preset":"shoot","at":320,"ms":460,"stagger":140}
+    ],
+    "off": [
+      {"parts":["wave-2","wave-1"],"preset":"retract","at":0,"ms":320,"stagger":70},
+      {"parts":["dish"],"preset":"reset","at":160,"ms":700}
+    ]
+  }
+}

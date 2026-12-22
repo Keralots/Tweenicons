@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pet-door",
+  "title": "Pet door",
+  "ha": {"domain":"binary_sensor","device_class":"door"},
+  "states": ["off","on"],
+  "labels": ["Closed","Open"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "door": {},
+    "hole": {"fill":{"from":"ink"}},
+    "flap": {"pivot":[12,8.6],"pose":{"on":{"sy":0.32,"c":1}}},
+    "bar": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flap"],"preset":"swing","at":0,"ms":760}
+    ],
+    "off": [
+      {"parts":["flap"],"preset":"slam","at":0,"ms":620}
+    ]
+  }
+}

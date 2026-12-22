@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "book",
+  "title": "Reading",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "labels": ["Closed","Reading"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "page-1": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.3}}},
+    "page-2": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.8}}},
+    "lines-1": {"parent":"page-1","fill":{"from":"ink"}},
+    "lines-2": {"parent":"page-2","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["page-1","page-2"],"preset":"unfold","at":0,"ms":760,"stagger":90}
+    ],
+    "off": [
+      {"parts":["page-2","page-1"],"preset":"fold","at":0,"ms":700,"stagger":70}
+    ]
+  }
+}

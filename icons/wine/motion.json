@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wine",
+  "title": "Wine cooler",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff7f92","light":"#a82344"},
+  "parts": {
+    "glass": {},
+    "hole": {"fill":{"from":"ink"}},
+    "wine": {"pivot":[12,11.2],"pose":{"off":{"a":0,"sy":0.1,"sx":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["wine"],"preset":"pour","at":0,"ms":800}
+    ],
+    "off": [
+      {"parts":["wine"],"preset":"drain","at":0,"ms":760}
+    ]
+  }
+}

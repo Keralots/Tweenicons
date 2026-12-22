@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "candle",
+  "title": "Candle",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffc163","light":"#a85f06"},
+  "parts": {
+    "wick": {},
+    "flame": {"pivot":[12,9],"pose":{"off":{"a":0,"sx":0.3,"sy":0.2}},"fill":{"from":"accent"}},
+    "wax": {"pivot":[12,21],"pose":{"on":{"c":1}}},
+    "drip": {"parent":"wax","fill":{"from":"ink"}},
+    "plate": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flame"],"preset":"kindle","at":0,"ms":760},
+      {"parts":["wax"],"preset":"tint","at":200,"ms":600}
+    ],
+    "off": [
+      {"parts":["flame"],"preset":"ember","at":0,"ms":560},
+      {"parts":["wax"],"preset":"drain","at":160,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":2000}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "soap-dispenser",
+  "title": "Soap dispenser",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Idle","Dispensing"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "pump": {"pose":{"on":{"y":1.8}}},
+    "neck": {},
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "mark": {"parent":"body","fill":{"from":"ink"}},
+    "drop": {"pivot":[4,8.4],"pose":{"off":{"a":0,"y":-3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pump"],"preset":"slam","at":0,"ms":420},
+      {"parts":["drop"],"preset":"drop","at":220,"ms":520},
+      {"parts":["body"],"preset":"tint","at":160,"ms":480}
+    ],
+    "off": [
+      {"parts":["drop"],"preset":"shade","at":0,"ms":260},
+      {"parts":["pump"],"preset":"swing","at":60,"ms":560},
+      {"parts":["body"],"preset":"drain","at":160,"ms":640}
+    ]
+  }
+}

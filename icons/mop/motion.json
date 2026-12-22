@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "mop",
+  "title": "Mop",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "pole": {"pivot":[12,2],"pose":{"off":{"r":-8},"on":{"r":8}}},
+    "head": {"pivot":[12,2],"pose":{"off":{"r":-8},"on":{"r":8}}},
+    "strands": {"pivot":[12,2],"pose":{"on":{"r":8,"c":1},"off":{"r":-8}}},
+    "spark": {"pivot":[20,15.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pole","head","strands"],"preset":"swing","at":0,"ms":860},
+      {"parts":["spark"],"preset":"flare","at":460,"ms":460}
+    ],
+    "off": [
+      {"parts":["spark"],"preset":"shade","at":0,"ms":260},
+      {"parts":["pole","head","strands"],"preset":"reset","at":80,"ms":760}
+    ]
+  }
+}

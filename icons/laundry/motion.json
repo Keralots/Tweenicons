@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "laundry",
+  "title": "Laundry",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Empty","Full"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "cloth-1": {"pivot":[8,11],"pose":{"off":{"a":0,"y":4}},"fill":{"from":"accent"}},
+    "cloth-2": {"pivot":[15,11],"pose":{"off":{"a":0,"y":4}},"fill":{"from":"accent"}},
+    "rim": {},
+    "basket": {"pivot":[12,22.6]},
+    "slots": {"parent":"basket","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cloth-2","cloth-1"],"preset":"drop","at":0,"ms":620,"stagger":130},
+      {"parts":["basket"],"preset":"thud","at":260,"ms":560}
+    ],
+    "off": [
+      {"parts":["cloth-1","cloth-2"],"preset":"retract","at":0,"ms":460,"stagger":90},
+      {"parts":["basket"],"preset":"jiggle","at":160,"ms":560}
+    ]
+  }
+}

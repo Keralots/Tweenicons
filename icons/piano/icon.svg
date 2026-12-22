@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-case"><rect x="1.4" y="3.6" width="21.2" height="16.8" rx="2.6"/></g>
+  <g id="part-hole"><rect x="3.2" y="8.6" width="17.6" height="9.8" rx="0.8"/></g>
+  <g id="part-key-1"><rect x="3.7" y="9.2" width="2.8" height="8.4" rx="0.6"/></g>
+  <g id="part-key-2"><rect x="7.15" y="9.2" width="2.8" height="8.4" rx="0.6"/></g>
+  <g id="part-key-3"><rect x="10.6" y="9.2" width="2.8" height="8.4" rx="0.6"/></g>
+  <g id="part-key-4"><rect x="14.05" y="9.2" width="2.8" height="8.4" rx="0.6"/></g>
+  <g id="part-key-5"><rect x="17.5" y="9.2" width="2.8" height="8.4" rx="0.6"/></g>
+</svg>

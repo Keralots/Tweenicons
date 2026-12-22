@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "radio",
+  "title": "Radio",
+  "ha": {"domain":"media_player"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "antenna": {"pivot":[6,8],"pose":{"idle":{"r":22}}},
+    "body": {"pivot":[12,22],"pose":{"playing":{"c":1}}},
+    "grille": {"parent":"body","fill":{"from":"ink"}},
+    "cone": {"pivot":[7.8,15],"parent":"body","pose":{"playing":{"c":1}}},
+    "scale": {"parent":"body","fill":{"from":"ink"}},
+    "needle": {"parent":"body","pose":{"playing":{"x":3.4,"c":1}}},
+    "knobs": {"parent":"body","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["antenna"],"preset":"swing","at":0,"ms":640},
+      {"parts":["body"],"preset":"ignite","at":80,"ms":520},
+      {"parts":["needle"],"preset":"glide","at":200,"ms":800},
+      {"parts":["cone"],"preset":"flare","at":240,"ms":460}
+    ],
+    "idle": [
+      {"parts":["needle"],"preset":"return","at":0,"ms":700},
+      {"parts":["cone"],"preset":"drain","at":60,"ms":460},
+      {"parts":["antenna"],"preset":"lower","at":160,"ms":700},
+      {"parts":["body"],"preset":"dim","at":220,"ms":700}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["cone"],"preset":"heat-up","at":0,"ms":900}
+    ]
+  }
+}

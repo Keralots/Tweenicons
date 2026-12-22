@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "bus",
+  "title": "Bus",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Away","Arriving"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "body": {"pivot":[12,18],"pose":{"on":{"c":1}}},
+    "windows": {"parent":"body","fill":{"from":"ink"}},
+    "line": {"parent":"body","fill":{"from":"ink"}},
+    "arches": {"parent":"body","fill":{"from":"ink"}},
+    "wheel-1": {"pivot":[6.6,18.4]},
+    "wheel-2": {"pivot":[17.4,18.4]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":700}
+    ],
+    "off": [
+      {"parts":["body"],"preset":"drain","at":0,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":1500}
+    ]
+  }
+}

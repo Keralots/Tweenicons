@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="3.6" y="1.2" width="16.8" height="21.6" rx="3.4"/></g>
+  <g id="part-display"><rect x="6" y="3.6" width="12" height="4" rx="1"/></g>
+  <g id="part-keys"><circle cx="8" cy="11" r="1.45"/><circle cx="8" cy="15" r="1.45"/><circle cx="8" cy="19" r="1.45"/><circle cx="12" cy="11" r="1.45"/><circle cx="12" cy="15" r="1.45"/><circle cx="12" cy="19" r="1.45"/><circle cx="16" cy="11" r="1.45"/><circle cx="16" cy="15" r="1.45"/><circle cx="16" cy="19" r="1.45"/></g>
+  <g id="part-code-1"><circle cx="8.8" cy="5.6" r="1.1"/></g>
+  <g id="part-code-2"><circle cx="12" cy="5.6" r="1.1"/></g>
+  <g id="part-code-3"><circle cx="15.2" cy="5.6" r="1.1"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pole"><rect x="11" y="1.2" width="2" height="12"/></g>
+  <g id="part-head"><rect x="6" y="12.4" width="12" height="3" rx="1.2"/></g>
+  <g id="part-strands"><rect x="6.2" y="15" width="2.3" height="6.2" rx="1"/><rect x="9" y="15" width="2.3" height="6.2" rx="1"/><rect x="11.8" y="15" width="2.3" height="6.2" rx="1"/><rect x="14.6" y="15" width="2.3" height="6.2" rx="1"/></g>
+  <g id="part-spark"><path d="M20 12.6l0.84 2.16 2.16 0.84 -2.16 0.84 -0.84 2.16 -0.84 -2.16 -2.16 -0.84 2.16 -0.84Z"/></g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "range-hood",
+  "title": "Range hood",
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "hood": {"pivot":[12,15.5],"pose":{"on":{"c":1}}},
+    "keys": {"parent":"hood","fill":{"from":"ink"}},
+    "air-1": {"pivot":[6.4,22.8],"pose":{"off":{"a":0,"sy":0.2,"y":1}},"fill":{"from":"accent"}},
+    "air-2": {"pivot":[12,22.8],"pose":{"off":{"a":0,"sy":0.2,"y":1}},"fill":{"from":"accent"}},
+    "air-3": {"pivot":[17.6,22.8],"pose":{"off":{"a":0,"sy":0.2,"y":1}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["hood"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["air-1","air-2","air-3"],"preset":"unfold","at":240,"ms":540,"stagger":100}
+    ],
+    "off": [
+      {"parts":["air-3","air-2","air-1"],"preset":"retract","at":0,"ms":360,"stagger":70},
+      {"parts":["hood"],"preset":"dim","at":180,"ms":660}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["air-1","air-2","air-3"],"preset":"breeze","at":0,"ms":2800,"stagger":300}
+    ]
+  }
+}

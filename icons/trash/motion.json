@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "trash",
+  "title": "Trash bin",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Empty","Full"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "bag-1": {"pivot":[9.4,9.6],"pose":{"off":{"a":0,"y":3,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "bag-2": {"pivot":[14.8,9.6],"pose":{"off":{"a":0,"y":3,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "lid": {"pivot":[3.6,7.6],"pose":{"on":{"r":-14,"y":-0.4}}},
+    "can": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "ribs": {"parent":"can","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"swing","at":0,"ms":620},
+      {"parts":["can"],"preset":"thud","at":100,"ms":560},
+      {"parts":["bag-2","bag-1"],"preset":"shoot","at":180,"ms":520,"stagger":100}
+    ],
+    "off": [
+      {"parts":["bag-1","bag-2"],"preset":"retract","at":0,"ms":360,"stagger":60},
+      {"parts":["lid"],"preset":"slam","at":240,"ms":460},
+      {"parts":["can"],"preset":"drain","at":260,"ms":640}
+    ]
+  }
+}

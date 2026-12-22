@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "smartwatch",
+  "title": "Smartwatch",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Off wrist","Worn"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "strap": {},
+    "case": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "face": {"parent":"case","fill":{"from":"ink"}},
+    "hands": {"pivot":[12,12],"parent":"case","pose":{"on":{"c":1},"off":{"r":-60}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["hands"],"preset":"turn","at":120,"ms":800}
+    ],
+    "off": [
+      {"parts":["hands"],"preset":"reset","at":0,"ms":680},
+      {"parts":["case"],"preset":"drain","at":160,"ms":660}
+    ]
+  }
+}

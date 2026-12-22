@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "location",
+  "title": "Location",
+  "ha": {"domain":"device_tracker"},
+  "states": ["off","on"],
+  "labels": ["Unknown","Found"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "pin": {"pivot":[12,22.6],"pose":{"on":{"c":1},"off":{"sx":0.86,"sy":0.86}}},
+    "hole": {"parent":"pin","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pin"],"preset":"drop","at":0,"ms":760}
+    ],
+    "off": [
+      {"parts":["pin"],"preset":"drain","at":0,"ms":680}
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "aquarium",
+  "title": "Aquarium",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "tank": {"pose":{"on":{"c":1}}},
+    "hole": {"fill":{"from":"ink"}},
+    "fish": {"pivot":[12,12.6],"fill":{"from":"off","to":"#ffb054"},"pose":{"off":{"x":0.8},"on":{"x":-0.4,"c":1}}},
+    "eye": {"parent":"fish","fill":{"from":"ink"}},
+    "bubble-1": {"pivot":[6,8.6],"pose":{"off":{"a":0,"y":3}},"fill":{"from":"accent"}},
+    "bubble-2": {"pivot":[8.6,7.4],"pose":{"off":{"a":0,"y":3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tank"],"preset":"tint","at":0,"ms":480},
+      {"parts":["fish"],"preset":"swing","at":80,"ms":760},
+      {"parts":["bubble-1","bubble-2"],"preset":"shoot","at":400,"ms":480,"stagger":140}
+    ],
+    "off": [
+      {"parts":["bubble-2","bubble-1"],"preset":"retract","at":0,"ms":300,"stagger":60},
+      {"parts":["fish"],"preset":"reset","at":80,"ms":620},
+      {"parts":["tank"],"preset":"drain","at":240,"ms":720}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["fish"],"preset":"glide","at":0,"ms":3600},
+      {"parts":["bubble-1","bubble-2"],"preset":"blink","at":0,"ms":3600,"stagger":600}
+    ]
+  }
+}

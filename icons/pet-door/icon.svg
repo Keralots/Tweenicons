@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-door"><rect x="2.6" y="1.4" width="18.8" height="21.2" rx="2.4"/></g>
+  <g id="part-hole"><rect x="5.6" y="7.4" width="12.8" height="13" rx="4"/></g>
+  <g id="part-flap"><rect x="7" y="8.6" width="10" height="10.6" rx="3"/></g>
+  <g id="part-bar"><rect x="7" y="4" width="10" height="1.7" rx="0.8"/></g>
+</svg>

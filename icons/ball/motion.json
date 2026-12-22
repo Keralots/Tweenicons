@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ball",
+  "title": "Sport",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["No match","Live"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "ball": {"pivot":[12,12],"pose":{"on":{"r":72,"c":1},"off":{"y":1.4}}},
+    "seams": {"parent":"ball","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["ball"],"preset":"lift-swing","at":0,"ms":900}
+    ],
+    "off": [
+      {"parts":["ball"],"preset":"slam","at":0,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["ball"],"preset":"thud","at":0,"ms":1300}
+    ]
+  }
+}

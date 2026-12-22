@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wall-light",
+  "title": "Wall light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "plate": {},
+    "arm": {},
+    "shade": {"pivot":[13,14],"pose":{"on":{"c":1}}},
+    "ray-1": {"pivot":[13,9],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[13,9],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[13,9],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["shade"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["ray-2","ray-1","ray-3"],"preset":"shoot","at":260,"ms":460,"stagger":80}
+    ],
+    "off": [
+      {"parts":["ray-3","ray-1","ray-2"],"preset":"retract","at":0,"ms":320,"stagger":50},
+      {"parts":["shade"],"preset":"dim","at":160,"ms":620}
+    ]
+  }
+}

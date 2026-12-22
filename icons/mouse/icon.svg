@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="5.2" y="1.4" width="13.6" height="21.2" rx="6.8"/></g>
+  <g id="part-seam"><rect x="5.2" y="10.8" width="13.6" height="1.5"/><rect x="11.25" y="1.4" width="1.5" height="10"/></g>
+  <g id="part-wheel"><rect x="10.4" y="4.2" width="3.2" height="5.2" rx="1.6"/></g>
+  <g id="part-dot"><rect x="11.1" y="5" width="1.8" height="2.2" rx="0.9"/></g>
+</svg>

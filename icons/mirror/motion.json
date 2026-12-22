@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "mirror",
+  "title": "Mirror light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "frame": {"pivot":[12,10.6],"pose":{"on":{"c":1}}},
+    "stand": {},
+    "shine": {"pivot":[12,10.6]},
+    "ray-1": {"pivot":[12,10.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,10.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["frame"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["shine"],"preset":"glide","at":160,"ms":700},
+      {"parts":["ray-1","ray-2"],"preset":"shoot","at":300,"ms":440}
+    ],
+    "off": [
+      {"parts":["ray-1","ray-2"],"preset":"retract","at":0,"ms":300},
+      {"parts":["frame"],"preset":"dim","at":120,"ms":620}
+    ]
+  }
+}

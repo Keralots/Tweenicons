@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-mast"><rect x="11" y="1.4" width="1.9" height="13.6" rx="0.8"/></g>
+  <g id="part-sail-1"><path d="M14 3.200q0-1 .7-.2l6.700 9.600q.6 1-.5 1H14Z"/></g>
+  <g id="part-sail-2"><path d="M10 6q0-1-.7-.2L3.200 12.600q-.7 1 .4 1H10Z"/></g>
+  <g id="part-hull"><path d="M2 15.400h20q1 0 .5 1l-2.300 4.600q-.7 1.200-2 1.200H5.800q-1.300 0-2-1.200L1.500 16.400q-.5-1 .5-1Z"/></g>
+</svg>

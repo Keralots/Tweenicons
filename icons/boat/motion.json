@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "boat",
+  "title": "Boat",
+  "ha": {"domain":"binary_sensor","device_class":"moving"},
+  "states": ["off","on"],
+  "labels": ["Docked","Sailing"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "mast": {},
+    "sail-1": {"pivot":[14,13.6],"pose":{"on":{"c":1},"off":{"sx":0.25}}},
+    "sail-2": {"pivot":[10,13.6],"pose":{"on":{"c":1},"off":{"sx":0.25}}},
+    "hull": {"pivot":[12,22]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sail-1","sail-2"],"preset":"unfold","at":0,"ms":760,"stagger":120},
+      {"parts":["hull"],"preset":"jiggle","at":120,"ms":760}
+    ],
+    "off": [
+      {"parts":["sail-2","sail-1"],"preset":"fold","at":0,"ms":640,"stagger":90},
+      {"parts":["hull"],"preset":"thud","at":200,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["hull"],"preset":"jiggle","at":0,"ms":3000}
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="0.8" y="5.2" width="22.4" height="13.6" rx="2.8"/></g>
+  <g id="part-row-1"><rect x="3.6" y="7.4" width="3.2" height="2.5" rx="0.6"/><rect x="8" y="7.4" width="3.2" height="2.5" rx="0.6"/><rect x="12.4" y="7.4" width="3.2" height="2.5" rx="0.6"/><rect x="16.8" y="7.4" width="3.2" height="2.5" rx="0.6"/></g>
+  <g id="part-row-2"><rect x="3.6" y="10.9" width="3.2" height="2.5" rx="0.6"/><rect x="8" y="10.9" width="3.2" height="2.5" rx="0.6"/><rect x="12.4" y="10.9" width="3.2" height="2.5" rx="0.6"/><rect x="16.8" y="10.9" width="3.2" height="2.5" rx="0.6"/></g>
+  <g id="part-space"><rect x="6.8" y="14.4" width="10.4" height="2.3" rx="0.8"/></g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "meter",
+  "title": "Power meter",
+  "ha": {"domain":"sensor","device_class":"power"},
+  "states": ["off","on"],
+  "labels": ["Low","High"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "zone-1": {"fill":{"from":"off","to":"#6fd58a"},"pose":{"on":{"c":1}},"pivot":[12,14.6]},
+    "zone-2": {"fill":{"from":"off","to":"#ffd05d"},"pose":{"on":{"c":1}},"pivot":[12,14.6]},
+    "zone-3": {"fill":{"from":"off","to":"#ff7a66"},"pose":{"on":{"c":1}},"pivot":[12,14.6]},
+    "needle": {"pivot":[12,14.6],"pose":{"off":{"r":-68},"on":{"r":58}}},
+    "hub": {},
+    "base": {"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["needle"],"preset":"swing","at":0,"ms":900},
+      {"parts":["zone-1","zone-2","zone-3"],"preset":"tint","at":0,"ms":340,"stagger":170},
+      {"parts":["base"],"preset":"tint","at":300,"ms":400}
+    ],
+    "off": [
+      {"parts":["needle"],"preset":"reset","at":0,"ms":900},
+      {"parts":["zone-3","zone-2","zone-1"],"preset":"drain","at":0,"ms":420,"stagger":150},
+      {"parts":["base"],"preset":"drain","at":240,"ms":500}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["zone-3"],"preset":"blink","at":0,"ms":2800}
+    ]
+  }
+}

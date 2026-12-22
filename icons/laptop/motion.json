@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "laptop",
+  "title": "Laptop",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Asleep","On"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "lid": {"pivot":[12,16.4],"pose":{"on":{"c":1},"off":{"sy":0.2}}},
+    "screen": {"parent":"lid","fill":{"from":"ink"}},
+    "text": {"parent":"lid","pivot":[7,9],"pose":{"off":{"a":0,"sx":0.2}},"fill":{"from":"accent"}},
+    "base": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"unfold","at":0,"ms":720},
+      {"parts":["text"],"preset":"expand","at":360,"ms":480}
+    ],
+    "off": [
+      {"parts":["text"],"preset":"shade","at":0,"ms":260},
+      {"parts":["lid"],"preset":"slam","at":120,"ms":560}
+    ]
+  }
+}

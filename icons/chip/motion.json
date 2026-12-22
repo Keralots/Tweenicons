@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "chip",
+  "title": "Controller",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Offline","Online"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "pins": {},
+    "body": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "well": {"parent":"body","fill":{"from":"ink"}},
+    "core": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.6,"sy":0.6}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["core"],"preset":"flare","at":200,"ms":480}
+    ],
+    "off": [
+      {"parts":["core"],"preset":"drain","at":0,"ms":420},
+      {"parts":["body"],"preset":"drain","at":120,"ms":640}
+    ]
+  }
+}

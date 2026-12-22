@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "string-lights",
+  "title": "String lights",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "wire": {},
+    "bulb-1": {"pivot":[4,7.4],"fill":{"from":"off","to":"#ff6f6f"},"pose":{"on":{"c":1}}},
+    "bulb-2": {"pivot":[9.4,9.7],"fill":{"from":"off","to":"#ffc94f"},"pose":{"on":{"c":1}}},
+    "bulb-3": {"pivot":[14.6,9.7],"fill":{"from":"off","to":"#62d98b"},"pose":{"on":{"c":1}}},
+    "bulb-4": {"pivot":[20,7.4],"fill":{"from":"off","to":"#58b4ff"},"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bulb-1","bulb-2","bulb-3","bulb-4"],"preset":"swing","at":0,"ms":640,"stagger":120}
+    ],
+    "off": [
+      {"parts":["bulb-4","bulb-3","bulb-2","bulb-1"],"preset":"drain","at":0,"ms":620,"stagger":90}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bulb-1","bulb-3"],"preset":"blink","at":0,"ms":3200},
+      {"parts":["bulb-2","bulb-4"],"preset":"blink","at":800,"ms":3200}
+    ]
+  }
+}

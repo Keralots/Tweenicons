@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "rainbow",
+  "title": "Rainbow",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["No","Yes"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "band-1": {"pivot":[12,17],"pose":{"off":{"a":0.4},"on":{"c":1}},"fill":{"from":"off","to":"#ff7a7a"}},
+    "band-2": {"pivot":[12,17],"pose":{"off":{"a":0.4},"on":{"c":1}},"fill":{"from":"off","to":"#ffd05d"}},
+    "band-3": {"pivot":[12,17],"pose":{"off":{"a":0.4},"on":{"c":1}},"fill":{"from":"off","to":"#63c9ff"}},
+    "clouds": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["band-3","band-2","band-1"],"preset":"expand","at":0,"ms":620,"stagger":150}
+    ],
+    "off": [
+      {"parts":["band-1","band-2","band-3"],"preset":"drain","at":0,"ms":620,"stagger":110}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><path fill-rule="evenodd" d="M12 1.200a8.200 9.400 0 0 1 0 18.800 8.200 9.400 0 0 1 0-18.800ZM12 3.400a6 7.200 0 0 0 0 14.400 6 7.200 0 0 0 0-14.400Z"/></g>
+  <g id="part-stand"><rect x="11" y="19.4" width="2" height="2"/><rect x="7" y="20.8" width="10" height="2" rx="1"/></g>
+  <g id="part-shine"><g transform="rotate(-50.711 9.6 11.4)"><rect x="8.7" y="10.5" width="7.485" height="1.8" rx="0.9"/></g><g transform="rotate(-50.528 11.8 13.4)"><rect x="10.9" y="12.5" width="6.205" height="1.8" rx="0.9"/></g></g>
+  <g id="part-ray-1"><rect x="1" y="9.6" width="2.2" height="2" rx="0.9"/></g>
+  <g id="part-ray-2"><rect x="20.8" y="9.6" width="2.2" height="2" rx="0.9"/></g>
+</svg>

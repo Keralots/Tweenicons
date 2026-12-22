@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "piano",
+  "title": "Piano",
+  "ha": {"domain":"media_player"},
+  "states": ["off","on"],
+  "labels": ["Idle","Playing"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "case": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "hole": {"parent":"case","fill":{"from":"ink"}},
+    "key-1": {"pivot":[5.1,9.2],"pose":{"on":{"c":1}}},
+    "key-2": {"pivot":[8.55,9.2],"pose":{"on":{"c":1}}},
+    "key-3": {"pivot":[12,9.2],"pose":{"on":{"c":1}}},
+    "key-4": {"pivot":[15.450000000000001,9.2],"pose":{"on":{"c":1}}},
+    "key-5": {"pivot":[18.9,9.2],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["key-1","key-3","key-5","key-2","key-4"],"preset":"thud","at":120,"ms":420,"stagger":110}
+    ],
+    "off": [
+      {"parts":["key-5","key-4","key-3","key-2","key-1"],"preset":"drain","at":0,"ms":460,"stagger":60},
+      {"parts":["case"],"preset":"drain","at":200,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["key-1","key-4","key-2","key-5","key-3"],"preset":"heat-up","at":0,"ms":1800,"stagger":360}
+    ]
+  }
+}

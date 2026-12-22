@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "database",
+  "title": "Database",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Idle","Writing"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "disk-1": {"pivot":[12,4.6],"pose":{"on":{"c":1}}},
+    "disk-2": {"pivot":[12,10],"pose":{"on":{"c":1}}},
+    "disk-3": {"pivot":[12,16],"pose":{"on":{"c":1}}},
+    "disk-4": {"pivot":[12,20],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["disk-4","disk-3","disk-2","disk-1"],"preset":"snap","at":0,"ms":520,"stagger":120}
+    ],
+    "off": [
+      {"parts":["disk-1","disk-2","disk-3","disk-4"],"preset":"drain","at":0,"ms":560,"stagger":90}
+    ]
+  }
+}

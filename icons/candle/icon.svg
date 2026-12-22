@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-wick"><rect x="11.25" y="8.4" width="1.5" height="3.6" rx="0.5"/></g>
+  <g id="part-flame"><path d="M12 0.6C12 0.6 14.7 4.11 14.7 6A2.7 2.7 0 0 1 9.3 6C9.3 4.11 12 0.6 12 0.6Z"/></g>
+  <g id="part-wax"><path d="M7.6 12.6q0-1.4 1.4-1.4h6q1.4 0 1.4 1.4v8.6H7.6Z"/></g>
+  <g id="part-drip"><rect x="9.6" y="11.2" width="1.8" height="5.4" rx="0.9"/></g>
+  <g id="part-plate"><path d="M3.4 19.6h17.2q.8 0 .6.8-.6 2.2-2.8 2.2H5.6q-2.2 0-2.8-2.2-.2-.8.6-.8Z"/></g>
+</svg>

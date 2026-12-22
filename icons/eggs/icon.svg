@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-egg-1"><ellipse cx="7.2" cy="10.6" rx="3.7" ry="5.2"/></g>
+  <g id="part-egg-2"><ellipse cx="16.8" cy="10.6" rx="3.7" ry="5.2"/></g>
+  <g id="part-nest"><path d="M1.800 14h20.400q.8 0 .8.8-.8 7.600-7.600 7.600H8.600Q1.800 22.400 1 14.800q0-.8.8-.8Z"/></g>
+  <g id="part-straw"><g transform="rotate(-9.09 5 17.6)"><rect x="4.25" y="16.85" width="6.564" height="1.5" rx="0.75"/></g><g transform="rotate(-15.422 13 19)"><rect x="12.25" y="18.25" width="7.517" height="1.5" rx="0.75"/></g></g>
+</svg>

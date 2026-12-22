@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-track"><rect x="3" y="1.2" width="18" height="2.4" rx="1"/></g>
+  <g id="part-stem"><rect x="11" y="3" width="2" height="4"/></g>
+  <g id="part-beam"><path d="M8.2 14.4h7.6l4.3 7.3q.4.9-.6.9h-15q-1 0-.6-.9Z"/></g>
+  <g id="part-head"><path d="M9.2 5.6h5.6q.8 0 .9.8l.9 6.2q.1.9-.8.9H8.2q-.9 0-.8-.9l.9-6.2q.1-.8.9-.8Z"/></g>
+</svg>

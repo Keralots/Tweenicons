@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "christmas-tree",
+  "title": "Christmas tree",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#5fcf7d","light":"#1b7a3c"},
+  "parts": {
+    "trunk": {},
+    "tree": {"pivot":[12,20.2],"pose":{"on":{"c":1}}},
+    "star": {"pivot":[12,3.2],"fill":{"from":"off","to":"#ffd24f"},"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}},
+    "light-1": {"fill":{"from":"ink","to":"#ff6f6f"},"pose":{"on":{"c":1}},"pivot":[10.6,8.4]},
+    "light-2": {"fill":{"from":"ink","to":"#ffd24f"},"pose":{"on":{"c":1}},"pivot":[13.4,12]},
+    "light-3": {"fill":{"from":"ink","to":"#58b4ff"},"pose":{"on":{"c":1}},"pivot":[8.8,14.2]},
+    "light-4": {"fill":{"from":"ink","to":"#ff8fd0"},"pose":{"on":{"c":1}},"pivot":[15.4,17.2]},
+    "light-5": {"fill":{"from":"ink","to":"#ffd24f"},"pose":{"on":{"c":1}},"pivot":[10.2,18.2]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tree"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["light-1","light-2","light-3","light-4","light-5"],"preset":"flare","at":160,"ms":380,"stagger":90},
+      {"parts":["star"],"preset":"flare","at":480,"ms":520}
+    ],
+    "off": [
+      {"parts":["star"],"preset":"drain","at":0,"ms":400},
+      {"parts":["light-5","light-4","light-3","light-2","light-1"],"preset":"shade","at":40,"ms":300,"stagger":60},
+      {"parts":["tree"],"preset":"dim","at":220,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["light-1","light-4"],"preset":"blink","at":0,"ms":3000},
+      {"parts":["light-2","light-3","light-5"],"preset":"blink","at":500,"ms":3000,"stagger":250}
+    ]
+  }
+}

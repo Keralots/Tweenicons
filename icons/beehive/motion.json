@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "beehive",
+  "title": "Beehive",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Quiet","Active"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "hive": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "door": {"parent":"hive","fill":{"from":"ink"}},
+    "bee-1": {"pivot":[20,5.4],"pose":{"off":{"a":0,"x":-5,"y":4}},"fill":{"from":"accent"}},
+    "bee-2": {"pivot":[3.8,6.8],"pose":{"off":{"a":0,"x":5,"y":4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["hive"],"preset":"jiggle","at":0,"ms":640},
+      {"parts":["bee-1","bee-2"],"preset":"shoot","at":260,"ms":560,"stagger":140}
+    ],
+    "off": [
+      {"parts":["bee-2","bee-1"],"preset":"retract","at":0,"ms":420,"stagger":80},
+      {"parts":["hive"],"preset":"drain","at":200,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bee-1","bee-2"],"preset":"glide","at":0,"ms":2400,"stagger":400}
+    ]
+  }
+}

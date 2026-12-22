@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-box"><rect x="1.8" y="2" width="20.4" height="18.4" rx="2.8"/><rect x="4.4" y="19.6" width="3.6" height="3" rx="0.8"/><rect x="16" y="19.6" width="3.6" height="3" rx="0.8"/></g>
+  <g id="part-door"><path fill-rule="evenodd" d="M6 4.8h12q1.4 0 1.4 1.4v10q0 1.4-1.4 1.4H6q-1.4 0-1.4-1.4v-10Q4.600 4.800 6 4.800ZM6.200 6.400v9.600h11.600V6.400Z"/></g>
+  <g id="part-dial"><circle cx="10.4" cy="11.2" r="3.5"/></g>
+  <g id="part-knob"><rect x="9.5" y="8.4" width="1.8" height="5.6" rx="0.8"/></g>
+  <g id="part-grip"><rect x="15.2" y="8.6" width="1.6" height="5.2" rx="0.7"/></g>
+</svg>

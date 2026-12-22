@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "compass",
+  "title": "Wind direction",
+  "ha": {"domain":"sensor"},
+  "states": ["off","on"],
+  "labels": ["Calm","Windy"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "ring": {},
+    "half-1": {"pivot":[12,12],"pose":{"off":{"r":-130},"on":{"r":38,"c":1}}},
+    "half-2": {"pivot":[12,12],"pose":{"off":{"r":-130},"on":{"r":38}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["half-1","half-2"],"preset":"swing","at":0,"ms":1000}
+    ],
+    "off": [
+      {"parts":["half-1","half-2"],"preset":"reset","at":0,"ms":900}
+    ]
+  }
+}

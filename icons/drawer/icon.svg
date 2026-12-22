@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-case"><rect x="2.6" y="1.6" width="18.8" height="19.6" rx="2.2"/><rect x="4.4" y="20.4" width="3.2" height="2.4" rx="0.7"/><rect x="16.4" y="20.4" width="3.2" height="2.4" rx="0.7"/></g>
+  <g id="part-wells"><rect x="4.4" y="3.6" width="15.2" height="15.6" rx="0.8"/></g>
+  <g id="part-front-1"><rect x="5" y="4.2" width="14" height="4" rx="0.6"/></g>
+  <g id="part-front-3"><rect x="5" y="14.6" width="14" height="4" rx="0.6"/></g>
+  <g id="part-front-2"><rect x="5" y="9.4" width="14" height="4" rx="0.6"/></g>
+  <g id="part-knobs"><rect x="10.4" y="5.4" width="3.2" height="1.6" rx="0.7"/><rect x="10.4" y="15.8" width="3.2" height="1.6" rx="0.7"/></g>
+  <g id="part-knob"><rect x="10.4" y="10.6" width="3.2" height="1.6" rx="0.7"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cap"><path d="M9 6.400q.3-2 1.500-2.500V2.600a1.500 1.500 0 0 1 3 0v1.300q1.200.5 1.500 2.500Z"/><rect x="6" y="6.8" width="12" height="2.6" rx="1"/></g>
+  <g id="part-body"><rect x="6.4" y="10" width="11.2" height="12.6" rx="3"/></g>
+  <g id="part-hole"><rect x="8.2" y="11.6" width="7.6" height="9.2" rx="1.6"/></g>
+  <g id="part-milk"><rect x="8.2" y="11.6" width="7.6" height="9.2" rx="1.2"/></g>
+  <g id="part-marks"><rect x="12.6" y="13.6" width="3.2" height="1.5" rx="0.5"/><rect x="12.6" y="16.8" width="3.2" height="1.5" rx="0.5"/></g>
+</svg>

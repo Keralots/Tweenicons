@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "grill",
+  "title": "Grill",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "flame-1": {"pivot":[10.6,12.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"#ffcf5a","to":"#ffcf5a"}},
+    "flame-2": {"pivot":[16.3,12.6],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"#ffcf5a","to":"#ffcf5a"}},
+    "lid": {"pivot":[3.6,11.2],"pose":{"on":{"r":-27}}},
+    "legs": {},
+    "bowl": {"pivot":[12,19],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"swing","at":0,"ms":680},
+      {"parts":["bowl"],"preset":"tint","at":160,"ms":560},
+      {"parts":["flame-2","flame-1"],"preset":"kindle","at":280,"ms":640,"stagger":100}
+    ],
+    "off": [
+      {"parts":["flame-1","flame-2"],"preset":"ember","at":0,"ms":440,"stagger":60},
+      {"parts":["lid"],"preset":"slam","at":260,"ms":600},
+      {"parts":["bowl"],"preset":"drain","at":300,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame-1","flame-2"],"preset":"flicker","at":0,"ms":2000,"stagger":300}
+    ]
+  }
+}

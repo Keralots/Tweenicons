@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "blender",
+  "title": "Blender",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "base": {},
+    "jar": {"pivot":[12,14],"pose":{"on":{"c":1}}},
+    "hole": {"parent":"jar","fill":{"from":"ink"}},
+    "juice": {"pivot":[12,11.6],"parent":"jar","pose":{"off":{"sy":0.35},"on":{"c":1}}},
+    "key": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["jar"],"preset":"jiggle","at":0,"ms":720},
+      {"parts":["juice"],"preset":"pour","at":160,"ms":640}
+    ],
+    "off": [
+      {"parts":["juice"],"preset":"drain","at":0,"ms":560},
+      {"parts":["jar"],"preset":"drain","at":160,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["jar"],"preset":"jiggle","at":0,"ms":900}
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "air-fryer",
+  "title": "Air fryer",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "gap": {"parent":"body","fill":{"from":"ink"}},
+    "handle": {"parent":"body","fill":{"from":"ink"}},
+    "dial": {"parent":"body","fill":{"from":"ink"}},
+    "rotor": {"pivot":[12,7.2],"parent":"body","symmetry":120,"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["rotor"],"preset":"spin-up","at":100,"ms":900}
+    ],
+    "off": [
+      {"parts":["rotor"],"preset":"spin-down","at":0,"ms":900},
+      {"parts":["body"],"preset":"drain","at":240,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["rotor"],"preset":"spin","at":0,"ms":1800,"ease":"linear"}
+    ]
+  }
+}

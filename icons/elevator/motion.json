@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "elevator",
+  "title": "Elevator",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Idle","Arrived"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "frame": {},
+    "hole": {"fill":{"from":"ink"}},
+    "glow": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.1}},"fill":{"from":"#ffd05d"}},
+    "door-1": {"pivot":[4.6,13],"pose":{"on":{"sx":0.3,"c":1}}},
+    "door-2": {"pivot":[19.4,13],"pose":{"on":{"sx":0.3,"c":1}}},
+    "arrow": {"fill":{"from":"ink","to":"accent"},"pose":{"on":{"c":1}},"pivot":[12,4]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["arrow"],"preset":"flare","at":0,"ms":360},
+      {"parts":["door-1","door-2"],"preset":"split","at":160,"ms":760},
+      {"parts":["glow"],"preset":"expand","at":200,"ms":620}
+    ],
+    "off": [
+      {"parts":["glow"],"preset":"fold","at":0,"ms":520},
+      {"parts":["door-1","door-2"],"preset":"seal","at":0,"ms":720},
+      {"parts":["arrow"],"preset":"shade","at":200,"ms":360}
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-band-1"><path d="M3.2 17A1.2 1.2 0 0 1 0.8 17A11.2 11.2 0 0 1 23.2 17A1.2 1.2 0 0 1 20.8 17A8.8 8.8 0 0 0 3.2 17Z"/></g>
+  <g id="part-band-2"><path d="M6.1 17A1.2 1.2 0 0 1 3.7 17A8.3 8.3 0 0 1 20.3 17A1.2 1.2 0 0 1 17.9 17A5.9 5.9 0 0 0 6.1 17Z"/></g>
+  <g id="part-band-3"><path d="M9 17A1.2 1.2 0 0 1 6.6 17A5.4 5.4 0 0 1 17.4 17A1.2 1.2 0 0 1 15 17A3 3 0 0 0 9 17Z"/></g>
+  <g id="part-clouds"><circle cx="3.8" cy="19" r="2.8"/><circle cx="7.4" cy="19.6" r="2.4"/><rect x="2.6" y="19" width="6" height="3" rx="1.4"/><circle cx="20.2" cy="19" r="2.8"/><circle cx="16.6" cy="19.6" r="2.4"/><rect x="15.4" y="19" width="6" height="3" rx="1.4"/></g>
+</svg>

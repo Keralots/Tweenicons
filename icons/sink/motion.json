@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sink",
+  "title": "Sink",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Off","Running"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "tap": {},
+    "stream": {"pivot":[12,6.4],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"accent"}},
+    "basin": {"pivot":[12,22],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["stream"],"preset":"pour","at":0,"ms":560},
+      {"parts":["basin"],"preset":"ignite","at":240,"ms":560}
+    ],
+    "off": [
+      {"parts":["stream"],"preset":"retract","at":0,"ms":420},
+      {"parts":["basin"],"preset":"drain","at":160,"ms":700}
+    ]
+  }
+}

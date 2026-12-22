@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "safe",
+  "title": "Safe",
+  "ha": {"domain":"lock"},
+  "states": ["locked","unlocked"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "box": {"pivot":[12,20.4],"pose":{"unlocked":{"c":1}}},
+    "door": {"parent":"box","fill":{"from":"ink"}},
+    "dial": {"parent":"box","fill":{"from":"ink"}},
+    "knob": {"pivot":[10.4,11.2],"parent":"box","pose":{"unlocked":{"r":90,"c":1}}},
+    "grip": {"parent":"box","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "unlocked": [
+      {"parts":["knob"],"preset":"turn","at":0,"ms":700},
+      {"parts":["box"],"preset":"jiggle","at":340,"ms":600}
+    ],
+    "locked": [
+      {"parts":["knob"],"preset":"reset","at":0,"ms":640},
+      {"parts":["box"],"preset":"drain","at":260,"ms":700}
+    ]
+  }
+}

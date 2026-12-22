@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "bed",
+  "title": "Bed",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Free","Occupied"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "frame": {},
+    "head": {"pivot":[7.4,13.6],"pose":{"off":{"a":0,"y":-5}},"fill":{"from":"accent"}},
+    "blanket": {"pivot":[17,13.8],"pose":{"off":{"sy":0.35},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["head"],"preset":"drop","at":0,"ms":560},
+      {"parts":["blanket"],"preset":"unfold","at":200,"ms":640}
+    ],
+    "off": [
+      {"parts":["blanket"],"preset":"fold","at":0,"ms":560},
+      {"parts":["head"],"preset":"retract","at":140,"ms":460}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["blanket"],"preset":"heat-up","at":0,"ms":4000}
+    ]
+  }
+}

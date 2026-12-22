@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-house"><path d="M10.9 2q1.1-.9 2.2 0l7.800 6.6q.7.9-.4.9H18.800V17H5.200V9.500H3.500q-1.100 0-.4-.9Z"/></g>
+  <g id="part-door"><rect x="10" y="10.6" width="4" height="6.4" rx="0.6"/></g>
+  <g id="part-wave-1"><path d="M2 14.8q2.5-2.4 5 0t5 0 5 0 5 0v2.4q-2.5 2.4-5 0t-5 0-5 0-5 0Z"/></g>
+  <g id="part-wave-2"><path d="M2 19q2.5-2.4 5 0t5 0 5 0 5 0v2.4q-2.5 2.4-5 0t-5 0-5 0-5 0Z"/></g>
+</svg>

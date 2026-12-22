@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tablet",
+  "title": "Wall panel",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Asleep","On"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "screen": {"parent":"body","fill":{"from":"ink"}},
+    "home": {"parent":"body","fill":{"from":"ink"}},
+    "tile-1": {"pivot":[8.8,7.6],"pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}},
+    "tile-2": {"pivot":[15.2,7.6],"pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}},
+    "tile-3": {"pivot":[8.8,14.5],"pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}},
+    "tile-4": {"pivot":[15.2,14.5],"pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"tint","at":0,"ms":420},
+      {"parts":["tile-1","tile-2","tile-4","tile-3"],"preset":"flare","at":120,"ms":440,"stagger":110}
+    ],
+    "off": [
+      {"parts":["tile-3","tile-4","tile-2","tile-1"],"preset":"drain","at":0,"ms":440,"stagger":70},
+      {"parts":["body"],"preset":"drain","at":200,"ms":640}
+    ]
+  }
+}

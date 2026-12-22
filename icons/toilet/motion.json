@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "toilet",
+  "title": "Toilet",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Free","Occupied"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "tank": {"pose":{"on":{"c":1}}},
+    "lid": {"pivot":[10.4,11],"pose":{"on":{"r":-78,"c":1}}},
+    "bowl": {"pivot":[12,22.6],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"swing","at":0,"ms":760},
+      {"parts":["tank","bowl"],"preset":"tint","at":160,"ms":520}
+    ],
+    "off": [
+      {"parts":["lid"],"preset":"slam","at":0,"ms":560},
+      {"parts":["bowl"],"preset":"snap","at":260,"ms":460},
+      {"parts":["tank"],"preset":"drain","at":200,"ms":560}
+    ]
+  }
+}

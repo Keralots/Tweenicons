@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-tank",
+  "title": "Water tank",
+  "ha": {"domain":"sensor","device_class":"volume_storage"},
+  "states": ["off","on"],
+  "labels": ["Low","Full"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "shell": {},
+    "hole": {"fill":{"from":"ink"}},
+    "water": {"clip":[5.2,5,13.6,15.4],"pose":{"off":{"y":9.4},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["water"],"preset":"pour","at":0,"ms":1000}
+    ],
+    "off": [
+      {"parts":["water"],"preset":"drain","at":0,"ms":1000}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["water"],"preset":"breeze","at":0,"ms":3600}
+    ]
+  }
+}

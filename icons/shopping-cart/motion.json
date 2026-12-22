@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "shopping-cart",
+  "title": "Shopping",
+  "ha": {"domain":"todo"},
+  "states": ["off","on"],
+  "labels": ["Done","To buy"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "item-1": {"pivot":[10.9,6],"pose":{"off":{"a":0,"y":-3,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "item-2": {"pivot":[17,6],"pose":{"off":{"a":0,"y":-3}},"fill":{"from":"accent"}},
+    "cart": {},
+    "basket": {"pivot":[13,18],"pose":{"on":{"c":1}}},
+    "wheels": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["item-1","item-2"],"preset":"drop","at":0,"ms":520,"stagger":140},
+      {"parts":["basket"],"preset":"thud","at":260,"ms":540}
+    ],
+    "off": [
+      {"parts":["item-2","item-1"],"preset":"shade","at":0,"ms":300,"stagger":60},
+      {"parts":["basket"],"preset":"drain","at":120,"ms":640}
+    ]
+  }
+}

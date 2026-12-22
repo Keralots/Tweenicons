@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="2" y="2.4" width="20" height="19.6" rx="4.4"/></g>
+  <g id="part-window"><path d="M5.6 12.4a6.4 6.4 0 0 1 12.8 0q0 .8-.8.8H6.4q-.8 0-.8-.8Z"/></g>
+  <g id="part-needle"><rect x="11.1" y="7.2" width="1.8" height="5.4" rx="0.9"/></g>
+</svg>

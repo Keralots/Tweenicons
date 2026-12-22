@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "headphones",
+  "title": "Headphones",
+  "ha": {"domain":"media_player"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "band": {},
+    "cups": {"pivot":[12,17],"pose":{"playing":{"c":1}}},
+    "bar-1": {"pivot":[9,16.4],"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "bar-2": {"pivot":[12,16.4],"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "bar-3": {"pivot":[15,16.4],"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["cups"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"expand","at":240,"ms":420,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["bar-3","bar-2","bar-1"],"preset":"shade","at":0,"ms":280,"stagger":60},
+      {"parts":["cups"],"preset":"dim","at":160,"ms":620}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["bar-1","bar-3"],"preset":"heat-up","at":0,"ms":1100},
+      {"parts":["bar-2"],"preset":"heat-up","at":250,"ms":1100}
+    ]
+  }
+}

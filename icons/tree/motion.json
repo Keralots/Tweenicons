@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tree",
+  "title": "Fruit tree",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Growing","Ripe"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "trunk": {},
+    "crown": {"pivot":[12,16],"pose":{"on":{"c":1}}},
+    "fruit-1": {"pivot":[8,10.4],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ff6f5f"}},
+    "fruit-2": {"pivot":[13,6.2],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ff6f5f"}},
+    "fruit-3": {"pivot":[16.4,11.6],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ff6f5f"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["crown"],"preset":"ignite","at":0,"ms":620},
+      {"parts":["fruit-1","fruit-2","fruit-3"],"preset":"flare","at":300,"ms":440,"stagger":120}
+    ],
+    "off": [
+      {"parts":["fruit-3","fruit-2","fruit-1"],"preset":"drop","at":0,"ms":340,"stagger":70},
+      {"parts":["crown"],"preset":"drain","at":200,"ms":760}
+    ]
+  }
+}

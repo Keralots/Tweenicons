@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "campfire",
+  "title": "Campfire",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Out","Burning"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "flame": {"pivot":[12,17],"pose":{"off":{"a":0,"sy":0.1,"sx":0.4}},"fill":{"from":"accent"}},
+    "logs": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flame"],"preset":"kindle","at":0,"ms":900}
+    ],
+    "off": [
+      {"parts":["flame"],"preset":"ember","at":0,"ms":860}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":2200}
+    ]
+  }
+}

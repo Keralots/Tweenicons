@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cost",
+  "title": "Energy price",
+  "ha": {"domain":"sensor","device_class":"monetary"},
+  "states": ["off","on"],
+  "labels": ["Low","High"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "coin": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.9,"sy":0.9}}},
+    "sign": {"parent":"coin","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["coin"],"preset":"ignite","at":0,"ms":640}
+    ],
+    "off": [
+      {"parts":["coin"],"preset":"drain","at":0,"ms":660}
+    ]
+  }
+}

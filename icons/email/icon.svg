@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="1.4" y="4.8" width="20" height="15" rx="2.6"/></g>
+  <g id="part-flap"><g transform="rotate(38.48 3.6 7.6)"><rect x="2.6" y="6.6" width="11.964" height="2" rx="1"/></g><g transform="rotate(-38.48 11.4 13.8)"><rect x="10.4" y="12.8" width="11.964" height="2" rx="1"/></g></g>
+  <g id="part-halo"><circle cx="19.6" cy="5.2" r="4.2"/></g>
+  <g id="part-badge"><circle cx="19.6" cy="5.2" r="3"/></g>
+</svg>

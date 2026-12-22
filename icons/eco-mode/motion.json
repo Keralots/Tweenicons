@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "eco-mode",
+  "title": "Eco mode",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "leaf": {"pivot":[4,21],"pose":{"on":{"c":1},"off":{"r":16,"sx":0.86,"sy":0.86}}},
+    "vein": {"parent":"leaf","fill":{"from":"ink"}},
+    "stem": {"pivot":[4,21],"pose":{"on":{"c":1},"off":{"r":16,"sx":0.86,"sy":0.86}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["leaf","stem"],"preset":"swing","at":0,"ms":800}
+    ],
+    "off": [
+      {"parts":["leaf","stem"],"preset":"drain","at":0,"ms":760}
+    ]
+  }
+}

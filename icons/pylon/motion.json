@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pylon",
+  "title": "Power grid",
+  "ha": {"domain":"binary_sensor","device_class":"power"},
+  "states": ["off","on"],
+  "labels": ["Outage","Powered"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "tower": {},
+    "node-1": {"pivot":[3.6,9.6],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}},
+    "node-2": {"pivot":[20.4,9.6],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}},
+    "node-3": {"pivot":[4.2,15],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}},
+    "node-4": {"pivot":[19.8,15],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["node-1","node-2","node-3","node-4"],"preset":"flare","at":0,"ms":480,"stagger":120}
+    ],
+    "off": [
+      {"parts":["node-4","node-3","node-2","node-1"],"preset":"drain","at":0,"ms":460,"stagger":70}
+    ]
+  }
+}

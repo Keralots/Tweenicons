@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-sockets"><rect x="4.9" y="16.9" width="4" height="1.8" rx="0.6"/><rect x="5.7" y="19.3" width="2.4" height="1.6" rx="0.6"/><rect x="15.100000000000001" y="16.9" width="4" height="1.8" rx="0.6"/><rect x="15.900000000000002" y="19.3" width="2.4" height="1.6" rx="0.6"/></g>
+  <g id="part-bulb-1"><circle cx="6.9" cy="9.2" r="4.6"/><rect x="4.9" y="12.4" width="4" height="3.6" rx="0.4"/></g>
+  <g id="part-bulb-2"><circle cx="17.1" cy="9.2" r="4.6"/><rect x="15.100000000000001" y="12.4" width="4" height="3.6" rx="0.4"/></g>
+  <g id="part-ray-1"><g transform="rotate(-32 6.9 9.2)"><rect x="5.95" y="0.7" width="1.9" height="2.6" rx="0.95"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(0 12 9.2)"><rect x="11.05" y="1.4" width="1.9" height="3.4" rx="0.95"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(32 17.1 9.2)"><rect x="16.15" y="0.7" width="1.9" height="2.6" rx="0.95"/></g></g>
+</svg>

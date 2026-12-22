@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "backpack",
+  "title": "School",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Home","At school"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "strap": {},
+    "bag": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "pocket": {"parent":"bag","fill":{"from":"ink"}},
+    "line": {"parent":"bag","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bag"],"preset":"lift-swing","at":0,"ms":720}
+    ],
+    "off": [
+      {"parts":["bag"],"preset":"drain","at":0,"ms":700}
+    ]
+  }
+}

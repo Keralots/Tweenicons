@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pet",
+  "title": "Pet",
+  "ha": {"domain":"binary_sensor","device_class":"motion"},
+  "states": ["off","on"],
+  "labels": ["Resting","Moving"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "pad": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "toe-1": {"pivot":[4.2,14],"pose":{"on":{"c":1}}},
+    "toe-2": {"pivot":[8.8,8.6],"pose":{"on":{"c":1}}},
+    "toe-3": {"pivot":[15.2,8.6],"pose":{"on":{"c":1}}},
+    "toe-4": {"pivot":[19.8,14],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pad"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["toe-1","toe-2","toe-3","toe-4"],"preset":"snap","at":120,"ms":460,"stagger":90}
+    ],
+    "off": [
+      {"parts":["toe-4","toe-3","toe-2","toe-1"],"preset":"drain","at":0,"ms":500,"stagger":60},
+      {"parts":["pad"],"preset":"drain","at":160,"ms":620}
+    ]
+  }
+}

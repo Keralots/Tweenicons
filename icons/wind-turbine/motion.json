@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wind-turbine",
+  "title": "Wind turbine",
+  "ha": {"domain":"sensor","device_class":"power"},
+  "states": ["off","on"],
+  "labels": ["Still","Producing"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "tower": {},
+    "rotor": {"pivot":[12,9.6],"symmetry":120,"pose":{"on":{"c":1}}},
+    "hub": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["rotor"],"preset":"spin-up","at":0,"ms":1000}
+    ],
+    "off": [
+      {"parts":["rotor"],"preset":"spin-down","at":0,"ms":1100}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["rotor"],"preset":"spin","at":0,"ms":3600,"ease":"linear"}
+    ]
+  }
+}

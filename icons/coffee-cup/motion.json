@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "coffee-cup",
+  "title": "Coffee break",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "labels": ["Off","On"],
+  "accent": {"dark":"#e8a874","light":"#8f4f1f"},
+  "parts": {
+    "steam-1": {"pivot":[6,7.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "steam-2": {"pivot":[10.4,7.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "steam-3": {"pivot":[14.8,7.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "cup": {"pivot":[10,19.6],"pose":{"on":{"c":1}}},
+    "plate": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cup"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["steam-1","steam-2","steam-3"],"preset":"unfold","at":260,"ms":520,"stagger":90}
+    ],
+    "off": [
+      {"parts":["steam-3","steam-2","steam-1"],"preset":"fold","at":0,"ms":340,"stagger":60},
+      {"parts":["cup"],"preset":"drain","at":160,"ms":660}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["steam-1","steam-2","steam-3"],"preset":"flicker","at":0,"ms":2800,"stagger":300}
+    ]
+  }
+}

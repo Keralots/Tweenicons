@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "dice",
+  "title": "Random",
+  "ha": {"domain":"input_button"},
+  "states": ["off","on"],
+  "labels": ["Ready","Rolled"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "body": {"pivot":[12,12],"symmetry":90,"pose":{"on":{"r":180,"c":1},"off":{"sx":0.92,"sy":0.92}}},
+    "pips": {"parent":"body","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"turn","at":0,"ms":900}
+    ],
+    "off": [
+      {"parts":["body"],"preset":"reset","at":0,"ms":860}
+    ]
+  }
+}

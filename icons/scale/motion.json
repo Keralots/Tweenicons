@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "scale",
+  "title": "Scale",
+  "ha": {"domain":"sensor","device_class":"weight"},
+  "states": ["off","on"],
+  "labels": ["Idle","Weighing"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "window": {"parent":"body","fill":{"from":"ink"}},
+    "needle": {"parent":"body","pivot":[12,12.2],"pose":{"off":{"r":-58},"on":{"r":34,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":560},
+      {"parts":["needle"],"preset":"swing","at":120,"ms":980}
+    ],
+    "off": [
+      {"parts":["needle"],"preset":"reset","at":0,"ms":760},
+      {"parts":["body"],"preset":"drain","at":160,"ms":700}
+    ]
+  }
+}

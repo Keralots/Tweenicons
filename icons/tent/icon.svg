@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-tent"><path d="M11.100 3.200q.9-1.200 1.800 0l9.700 15.900q.8 1.500-.9 1.500H2.300q-1.700 0-.9-1.500Z"/></g>
+  <g id="part-door"><path d="M12 9.600l5.200 11H6.800Z"/></g>
+  <g id="part-lamp"><circle cx="12" cy="17.2" r="2"/></g>
+</svg>

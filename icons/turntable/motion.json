@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "turntable",
+  "title": "Turntable",
+  "ha": {"domain":"media_player"},
+  "states": ["off","on"],
+  "labels": ["Idle","Playing"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "case": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "well": {"parent":"case","fill":{"from":"ink"}},
+    "record": {"pivot":[9.8,12],"symmetry":180,"pose":{"on":{"c":1}}},
+    "arm": {"pivot":[19.4,5.8],"pose":{"off":{"r":-16}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["arm"],"preset":"swing","at":100,"ms":640},
+      {"parts":["record"],"preset":"spin-up","at":160,"ms":960}
+    ],
+    "off": [
+      {"parts":["arm"],"preset":"reset","at":0,"ms":560},
+      {"parts":["record"],"preset":"spin-down","at":0,"ms":1000},
+      {"parts":["case"],"preset":"drain","at":260,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["record"],"preset":"spin","at":0,"ms":2600,"ease":"linear"}
+    ]
+  }
+}

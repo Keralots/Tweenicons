@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "drawer",
+  "title": "Drawer",
+  "ha": {"domain":"binary_sensor","device_class":"opening"},
+  "states": ["off","on"],
+  "labels": ["Closed","Open"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "case": {},
+    "wells": {"fill":{"from":"ink"}},
+    "front-1": {},
+    "front-3": {},
+    "front-2": {"pivot":[12,11.4],"pose":{"on":{"sx":1.26,"sy":1.35,"y":0.4,"c":1}}},
+    "knobs": {"fill":{"from":"ink"}},
+    "knob": {"parent":"front-2","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["front-2"],"preset":"expand","at":0,"ms":700}
+    ],
+    "off": [
+      {"parts":["front-2"],"preset":"slam","at":0,"ms":520}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-handle"><path d="M4.600 7.400V5q0-2.600 2.600-2.600h6.600q2.600 0 2.600 2.600v2.400h-2.200V5.400q0-.8-.8-.8H7.600q-.8 0-.8.8v2Z"/></g>
+  <g id="part-body"><rect x="1.4" y="7" width="19.2" height="12.8" rx="2.6"/><rect x="4" y="19" width="3.4" height="3.2" rx="0.9"/><rect x="14.6" y="19" width="3.4" height="3.2" rx="0.9"/></g>
+  <g id="part-bolt"><path d="M11.800 8.600 7 14q-.4.6.300.6h2.900l-1 3.400q-.1.600.4.200l5.200-5.400q.4-.6-.3-.6h-2.800l1-3.400q0-.6-.9-.2Z"/></g>
+  <g id="part-pipe"><rect x="20" y="9.4" width="2.8" height="2.4" rx="0.6"/></g>
+  <g id="part-puff-1"><circle cx="20.6" cy="6.2" r="1.4"/></g>
+  <g id="part-puff-2"><circle cx="19.4" cy="2.8" r="1.8"/></g>
+</svg>

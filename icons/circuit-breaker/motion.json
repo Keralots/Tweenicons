@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "circuit-breaker",
+  "title": "Circuit breaker",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "panel": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "slots": {"parent":"panel","fill":{"from":"ink"}},
+    "switch-1": {"pivot":[7,12],"pose":{"on":{"c":1},"off":{"y":6.4}}},
+    "switch-2": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"y":6.4}}},
+    "switch-3": {"pivot":[17,12],"pose":{"on":{"c":1},"off":{"y":6.4}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["switch-1","switch-2","switch-3"],"preset":"snap","at":0,"ms":420,"stagger":150},
+      {"parts":["panel"],"preset":"tint","at":300,"ms":560}
+    ],
+    "off": [
+      {"parts":["switch-3","switch-2","switch-1"],"preset":"slam","at":0,"ms":380,"stagger":90},
+      {"parts":["panel"],"preset":"drain","at":220,"ms":640}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-top"><g transform="rotate(45 12 12)"><path d="M7.200 11.400V5.800a4.800 4.800 0 0 1 9.600 0v5.600Z"/></g></g>
+  <g id="part-bottom"><g transform="rotate(45 12 12)"><path d="M7.200 12.600v5.600a4.800 4.800 0 0 0 9.600 0v-5.600Z"/></g></g>
+  <g id="part-grain-1"><circle cx="9.7" cy="9.7" r="1.05"/></g>
+  <g id="part-grain-2"><circle cx="12" cy="12" r="1.05"/></g>
+  <g id="part-grain-3"><circle cx="14.3" cy="14.3" r="1.05"/></g>
+</svg>

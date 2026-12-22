@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "storm",
+  "title": "Storm",
+  "ha": {"domain":"binary_sensor","device_class":"safety"},
+  "states": ["off","on"],
+  "labels": ["Clear","Storm"],
+  "accent": {"dark":"#ffd84f","light":"#a86f00"},
+  "parts": {
+    "bolt": {"pivot":[12.4,12],"pose":{"off":{"a":0,"sy":0.2,"y":-2}},"fill":{"from":"accent"}},
+    "cloud": {"pivot":[12,14],"fill":{"from":"off","to":"#8ea6dd"},"pose":{"off":{"y":4},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cloud"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["bolt"],"preset":"slam","at":360,"ms":420}
+    ],
+    "off": [
+      {"parts":["bolt"],"preset":"shade","at":0,"ms":260},
+      {"parts":["cloud"],"preset":"lower","at":160,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bolt"],"preset":"blink","at":0,"ms":2600}
+    ]
+  }
+}

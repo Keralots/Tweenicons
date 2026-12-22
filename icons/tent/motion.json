@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tent",
+  "title": "Camping",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Empty","Occupied"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "tent": {"pivot":[12,20.6],"pose":{"on":{"c":1}}},
+    "door": {"parent":"tent","fill":{"from":"ink"}},
+    "lamp": {"pivot":[12,17.2],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ffd05d"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tent"],"preset":"ignite","at":0,"ms":620},
+      {"parts":["lamp"],"preset":"flare","at":320,"ms":520}
+    ],
+    "off": [
+      {"parts":["lamp"],"preset":"shade","at":0,"ms":320},
+      {"parts":["tent"],"preset":"drain","at":120,"ms":700}
+    ]
+  }
+}

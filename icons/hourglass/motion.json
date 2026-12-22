@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "hourglass",
+  "title": "Waiting",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Ready","Waiting"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "caps": {},
+    "glass": {},
+    "hole": {"fill":{"from":"ink"}},
+    "sand-1": {"pivot":[12,10.6],"pose":{"on":{"sx":0.5,"sy":0.5,"c":1}}},
+    "sand-2": {"pivot":[12,18],"pose":{"on":{"c":1},"off":{"sy":0.25}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sand-1"],"preset":"fold","at":0,"ms":900},
+      {"parts":["sand-2"],"preset":"pour","at":160,"ms":940}
+    ],
+    "off": [
+      {"parts":["sand-2"],"preset":"drain","at":0,"ms":760},
+      {"parts":["sand-1"],"preset":"unfold","at":120,"ms":760}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "earthquake",
+  "title": "Earthquake",
+  "ha": {"domain":"binary_sensor","device_class":"vibration"},
+  "states": ["off","on"],
+  "labels": ["Calm","Shaking"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "left": {"pivot":[8,21.6],"pose":{"on":{"r":-5,"x":-0.4,"c":1},"off":{"x":0.4}}},
+    "right": {"pivot":[16,21.6],"pose":{"on":{"r":5,"x":0.4,"c":1},"off":{"x":-0.4}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["left","right"],"preset":"jiggle","at":0,"ms":760}
+    ],
+    "off": [
+      {"parts":["left","right"],"preset":"join","at":0,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["left","right"],"preset":"jiggle","at":0,"ms":1100}
+    ]
+  }
+}

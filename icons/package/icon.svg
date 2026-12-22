@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-flap-1"><rect x="1.8" y="5.4" width="10" height="2.7" rx="0.6"/></g>
+  <g id="part-flap-2"><rect x="12.2" y="5.4" width="10" height="2.7" rx="0.6"/></g>
+  <g id="part-box"><path d="M3 9h18v11q0 2-2 2H5q-2 0-2-2Z"/></g>
+  <g id="part-tick"><g transform="rotate(45 8.6 15.4)"><rect x="7.6" y="14.4" width="5.394" height="2" rx="1"/></g><g transform="rotate(-47.386 11 17.8)"><rect x="10" y="16.8" width="8.794" height="2" rx="1"/></g></g>
+</svg>

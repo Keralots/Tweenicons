@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "generator",
+  "title": "Generator",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "handle": {},
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "bolt": {"parent":"body","fill":{"from":"ink"}},
+    "pipe": {},
+    "puff-1": {"pivot":[21,9],"pose":{"off":{"a":0,"y":2}},"fill":{"from":"accent"}},
+    "puff-2": {"pivot":[21,9],"pose":{"off":{"a":0,"y":4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":700},
+      {"parts":["puff-1","puff-2"],"preset":"shoot","at":280,"ms":480,"stagger":140}
+    ],
+    "off": [
+      {"parts":["puff-2","puff-1"],"preset":"retract","at":0,"ms":320,"stagger":70},
+      {"parts":["body"],"preset":"drain","at":160,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":900},
+      {"parts":["puff-1","puff-2"],"preset":"blink","at":0,"ms":1800,"stagger":400}
+    ]
+  }
+}

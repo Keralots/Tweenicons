@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "statistics",
+  "title": "Statistics",
+  "ha": {"domain":"sensor"},
+  "states": ["off","on"],
+  "labels": ["Idle","Updated"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "axis": {},
+    "bar-1": {"pivot":[4.7,18.6],"pose":{"on":{"c":1},"off":{"sy":0.45}}},
+    "bar-2": {"pivot":[9.6,18.6],"pose":{"on":{"c":1},"off":{"sy":0.45}}},
+    "bar-3": {"pivot":[14.5,18.6],"pose":{"on":{"c":1},"off":{"sy":0.45}}},
+    "bar-4": {"pivot":[19.4,18.6],"pose":{"on":{"c":1},"off":{"sy":0.45}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bar-1","bar-2","bar-3","bar-4"],"preset":"pour","at":0,"ms":620,"stagger":110}
+    ],
+    "off": [
+      {"parts":["bar-4","bar-3","bar-2","bar-1"],"preset":"drain","at":0,"ms":600,"stagger":80}
+    ]
+  }
+}

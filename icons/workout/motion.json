@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "workout",
+  "title": "Workout",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Resting","Training"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "bell": {"pivot":[12,12],"pose":{"off":{"y":3},"on":{"r":-28,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bell"],"preset":"lift-swing","at":0,"ms":860}
+    ],
+    "off": [
+      {"parts":["bell"],"preset":"slam","at":0,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bell"],"preset":"jiggle","at":0,"ms":2200}
+    ]
+  }
+}

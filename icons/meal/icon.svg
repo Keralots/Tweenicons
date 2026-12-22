@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-food"><rect x="6" y="12.8" width="12" height="4" rx="2"/></g>
+  <g id="part-dome"><path d="M3 16.400a9 9 0 0 1 18 0Z"/><circle cx="12" cy="6.2" r="1.8"/></g>
+  <g id="part-plate"><rect x="1.2" y="17.8" width="21.6" height="2.6" rx="1.3"/></g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "eggs",
+  "title": "Eggs",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["None","Collect"],
+  "accent": {"dark":"#f4c98f","light":"#c47f35"},
+  "parts": {
+    "egg-1": {"pivot":[7.2,16],"pose":{"off":{"a":0,"y":5}},"fill":{"from":"accent"}},
+    "egg-2": {"pivot":[16.8,16],"pose":{"off":{"a":0,"y":5}},"fill":{"from":"accent"}},
+    "nest": {"pivot":[12,22.4]},
+    "straw": {"parent":"nest","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["egg-1","egg-2"],"preset":"lift-swing","at":0,"ms":660,"stagger":160},
+      {"parts":["nest"],"preset":"jiggle","at":200,"ms":600}
+    ],
+    "off": [
+      {"parts":["egg-2","egg-1"],"preset":"lower","at":0,"ms":540,"stagger":100},
+      {"parts":["nest"],"preset":"thud","at":160,"ms":520}
+    ]
+  }
+}

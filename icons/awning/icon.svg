@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-posts"><rect x="3.4" y="4" width="2" height="18.6" rx="0.8"/><rect x="18.6" y="4" width="2" height="18.6" rx="0.8"/></g>
+  <g id="part-canopy"><path d="M3.400 5.200h17.200l2 7.800q-2.120 3-4.240 0q-2.120 3-4.240 0q-2.120 3-4.240 0q-2.120 3-4.240 0q-2.120 3-4.240 0Z"/></g>
+  <g id="part-stripes"><path d="M8.200 5.200h1.700l-.5 8H7.200ZM14.100 5.200h1.700l1 8h-2.200Z"/></g>
+  <g id="part-bar"><rect x="1.4" y="2" width="21.2" height="3.2" rx="1.4"/></g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "heart-rate",
+  "title": "Heart rate",
+  "ha": {"domain":"sensor"},
+  "states": ["off","on"],
+  "labels": ["Resting","Active"],
+  "accent": {"dark":"#ff7f92","light":"#c92f4c"},
+  "parts": {
+    "heart": {"pivot":[12,12.5],"pose":{"off":{"sx":0.9,"sy":0.9},"on":{"c":1}}},
+    "pulse": {"parent":"heart","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["heart"],"preset":"heat-up","at":0,"ms":760}
+    ],
+    "off": [
+      {"parts":["heart"],"preset":"cool","at":0,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["heart"],"preset":"thud","at":0,"ms":1100}
+    ]
+  }
+}

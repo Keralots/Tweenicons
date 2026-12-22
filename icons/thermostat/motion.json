@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "thermostat",
+  "title": "Thermostat",
+  "ha": {"domain":"climate"},
+  "states": ["off","heat"],
+  "labels": ["Off","Heating"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "dial": {"pivot":[12,12],"pose":{"heat":{"c":1}}},
+    "face": {"parent":"dial","fill":{"from":"ink"}},
+    "mark": {"pivot":[12,12],"pose":{"off":{"r":-125},"heat":{"r":50,"c":1}}},
+    "flame": {"pivot":[12,16.6],"pose":{"off":{"sx":0.7,"sy":0.7},"heat":{"c":1}}}
+  },
+  "transitions": {
+    "heat": [
+      {"parts":["mark"],"preset":"turn","at":0,"ms":720},
+      {"parts":["dial"],"preset":"tint","at":160,"ms":560},
+      {"parts":["flame"],"preset":"kindle","at":300,"ms":640}
+    ],
+    "off": [
+      {"parts":["flame"],"preset":"ember","at":0,"ms":560},
+      {"parts":["mark"],"preset":"reset","at":100,"ms":760},
+      {"parts":["dial"],"preset":"drain","at":240,"ms":700}
+    ]
+  },
+  "loop": {
+    "heat": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":2400}
+    ]
+  }
+}

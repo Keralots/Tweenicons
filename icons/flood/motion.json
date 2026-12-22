@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "flood",
+  "title": "Flood",
+  "ha": {"domain":"binary_sensor","device_class":"moisture"},
+  "states": ["off","on"],
+  "labels": ["Dry","Flooding"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "house": {},
+    "door": {"fill":{"from":"ink"}},
+    "wave-1": {"pose":{"off":{"a":0,"y":6}},"fill":{"from":"accent"}},
+    "wave-2": {"pose":{"off":{"a":0,"y":5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["wave-2","wave-1"],"preset":"pour","at":0,"ms":760,"stagger":180}
+    ],
+    "off": [
+      {"parts":["wave-1","wave-2"],"preset":"drain","at":0,"ms":700,"stagger":120}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["wave-1","wave-2"],"preset":"breeze","at":0,"ms":3000,"stagger":500}
+    ]
+  }
+}

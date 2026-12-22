@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cell-tower",
+  "title": "Mobile signal",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["No signal","Signal"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "mast": {},
+    "tip": {"pivot":[12,7.6],"pose":{"on":{"c":1}}},
+    "wave-1": {"pivot":[12,7.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "wave-2": {"pivot":[12,7.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tip"],"preset":"flare","at":0,"ms":440},
+      {"parts":["wave-1","wave-2"],"preset":"shoot","at":200,"ms":480,"stagger":160}
+    ],
+    "off": [
+      {"parts":["wave-2","wave-1"],"preset":"retract","at":0,"ms":340,"stagger":80},
+      {"parts":["tip"],"preset":"drain","at":200,"ms":520}
+    ]
+  }
+}

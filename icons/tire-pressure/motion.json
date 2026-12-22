@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tire-pressure",
+  "title": "Tire pressure",
+  "ha": {"domain":"binary_sensor","device_class":"problem"},
+  "states": ["off","on"],
+  "labels": ["OK","Low"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "tire": {"pivot":[12,22.4],"pose":{"on":{"sy":0.93,"c":1}}},
+    "mark": {"pivot":[12,14],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tire"],"preset":"slam","at":0,"ms":620},
+      {"parts":["mark"],"preset":"flare","at":220,"ms":480}
+    ],
+    "off": [
+      {"parts":["mark"],"preset":"drain","at":0,"ms":480},
+      {"parts":["tire"],"preset":"snap","at":60,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["mark"],"preset":"blink","at":0,"ms":2400}
+    ]
+  }
+}

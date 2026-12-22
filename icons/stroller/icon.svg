@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-baby"><circle cx="14.6" cy="8.6" r="2.7"/></g>
+  <g id="part-hood"><path d="M11 11.400V2.800q0-.8-.8-.7A9 9 0 0 0 2 10.600q0 .8.8.8Z"/></g>
+  <g id="part-basket"><path d="M2.800 12.600h16q.8 0 .7.800-.9 5.400-6.300 5.400H8.400Q3 18.800 2.100 13.400q-.1-.8.7-.8Z"/><g transform="rotate(-69.444 18.4 12.8)"><rect x="17.35" y="11.75" width="8.935" height="2.1" rx="1.05"/></g><g transform="rotate(0 20.8 6.4)"><rect x="19.75" y="5.35" width="3.3" height="2.1" rx="1.05"/></g></g>
+  <g id="part-wheels"><circle cx="6.8" cy="20.9" r="2"/><circle cx="15" cy="20.9" r="2"/></g>
+</svg>

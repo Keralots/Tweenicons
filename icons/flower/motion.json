@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "flower",
+  "title": "Flower",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Closed","Blooming"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "stem": {},
+    "petals": {"pivot":[12,8.2],"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55,"r":-40}}},
+    "core": {"pivot":[12,8.2],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}},"fill":{"from":"off","to":"#ffd05d"}},
+    "gap": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["petals"],"preset":"expand","at":0,"ms":900},
+      {"parts":["core"],"preset":"flare","at":280,"ms":560}
+    ],
+    "off": [
+      {"parts":["petals"],"preset":"fold","at":0,"ms":860},
+      {"parts":["core"],"preset":"drain","at":120,"ms":560}
+    ]
+  }
+}

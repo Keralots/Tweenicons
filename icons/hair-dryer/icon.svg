@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><circle cx="8" cy="8" r="6.4"/><path d="M9 1.800l7.600 1.900v8.600L9 14.200Z"/><path d="M5.200 13h5.600l.9 7.800q.1 1.600-1.500 1.600H7.600q-1.500 0-1.600-1.600Z"/></g>
+  <g id="part-vent"><circle cx="7.6" cy="8" r="2.6"/></g>
+  <g id="part-air-1"><rect x="18" y="3.6" width="4.8" height="1.8" rx="0.9"/></g>
+  <g id="part-air-2"><rect x="18" y="7.1" width="5" height="1.8" rx="0.9"/></g>
+  <g id="part-air-3"><rect x="18" y="10.6" width="4.8" height="1.8" rx="0.9"/></g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sofa",
+  "title": "Sofa",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Free","Occupied"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "back": {"pivot":[12,20]},
+    "gap": {"fill":{"from":"ink"}},
+    "head": {"pivot":[12,15],"pose":{"off":{"a":0,"y":-4}},"fill":{"from":"accent"}},
+    "torso": {"pivot":[12,16],"pose":{"off":{"a":0,"y":-4}},"fill":{"from":"accent"}},
+    "seat": {"pivot":[12,22]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["head","torso"],"preset":"drop","at":0,"ms":600},
+      {"parts":["seat"],"preset":"thud","at":240,"ms":560}
+    ],
+    "off": [
+      {"parts":["head","torso"],"preset":"retract","at":0,"ms":480},
+      {"parts":["seat"],"preset":"snap","at":160,"ms":520}
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "parking",
+  "title": "Parking",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Free","Taken"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "sign": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.92,"sy":0.92}}},
+    "letter": {"parent":"sign","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sign"],"preset":"ignite","at":0,"ms":640}
+    ],
+    "off": [
+      {"parts":["sign"],"preset":"drain","at":0,"ms":660}
+    ]
+  }
+}

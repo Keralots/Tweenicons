@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "towel-warmer",
+  "title": "Towel warmer",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "rails": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "towel": {"pivot":[12,2.6]},
+    "stripe": {"parent":"towel","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["rails"],"preset":"heat-up","at":0,"ms":760},
+      {"parts":["towel"],"preset":"thud","at":160,"ms":640}
+    ],
+    "off": [
+      {"parts":["rails"],"preset":"cool","at":0,"ms":800},
+      {"parts":["towel"],"preset":"jiggle","at":80,"ms":560}
+    ]
+  }
+}

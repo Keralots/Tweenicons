@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pool",
+  "title": "Pool",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "ladder": {},
+    "wave-1": {"pose":{"on":{"c":1}}},
+    "wave-2": {"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["wave-1","wave-2"],"preset":"ignite","at":0,"ms":620,"stagger":160}
+    ],
+    "off": [
+      {"parts":["wave-2","wave-1"],"preset":"drain","at":0,"ms":760,"stagger":140}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["wave-1","wave-2"],"preset":"breeze","at":0,"ms":3200,"stagger":500}
+    ]
+  }
+}

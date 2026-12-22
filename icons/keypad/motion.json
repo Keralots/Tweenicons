@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "keypad",
+  "title": "Keypad",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Locked","Unlocked"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "display": {"parent":"body","fill":{"from":"ink"}},
+    "keys": {"parent":"body","fill":{"from":"ink"}},
+    "code-1": {"pivot":[8.8,5.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "code-2": {"pivot":[12,5.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "code-3": {"pivot":[15.2,5.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["code-1","code-2","code-3"],"preset":"flare","at":0,"ms":360,"stagger":170},
+      {"parts":["body"],"preset":"tint","at":460,"ms":560}
+    ],
+    "off": [
+      {"parts":["code-3","code-2","code-1"],"preset":"shade","at":0,"ms":260,"stagger":50},
+      {"parts":["body"],"preset":"drain","at":120,"ms":640}
+    ]
+  }
+}

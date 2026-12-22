@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-eye"><path d="M1.200 12.600q-.5-.6 0-1.200Q6 4.800 12 4.800t10.800 6.600q.5.600 0 1.200Q18 19.200 12 19.200T1.200 12.600Z"/></g>
+  <g id="part-iris"><circle cx="12" cy="12" r="4.8"/></g>
+  <g id="part-pupil"><circle cx="12" cy="12" r="2.4"/></g>
+</svg>

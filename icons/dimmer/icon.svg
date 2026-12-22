@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-dot-1"><g transform="rotate(-135 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-2"><g transform="rotate(-90 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-3"><g transform="rotate(-45 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-4"><g transform="rotate(0 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-5"><g transform="rotate(45 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-6"><g transform="rotate(90 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-dot-7"><g transform="rotate(135 12 12.8)"><circle cx="12" cy="3.2" r="1.45"/></g></g>
+  <g id="part-knob"><circle cx="12" cy="12.8" r="6"/></g>
+  <g id="part-mark"><rect x="11.1" y="7.9" width="1.8" height="4.4" rx="0.9"/></g>
+</svg>

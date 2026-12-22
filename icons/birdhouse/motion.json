@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "birdhouse",
+  "title": "Birdhouse",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Empty","Visitor"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "pole": {},
+    "house": {"pivot":[12,19]},
+    "roof": {"pivot":[12,9.4],"pose":{"on":{"c":1}}},
+    "hole": {"parent":"house","fill":{"from":"ink"}},
+    "bird": {"pivot":[12,15],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["house"],"preset":"thud","at":0,"ms":520},
+      {"parts":["roof"],"preset":"ignite","at":80,"ms":480},
+      {"parts":["bird"],"preset":"flare","at":260,"ms":560}
+    ],
+    "off": [
+      {"parts":["bird"],"preset":"shade","at":0,"ms":320},
+      {"parts":["house"],"preset":"jiggle","at":80,"ms":480},
+      {"parts":["roof"],"preset":"drain","at":160,"ms":600}
+    ]
+  }
+}

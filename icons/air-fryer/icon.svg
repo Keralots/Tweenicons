@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="3.6" y="1.6" width="16.8" height="20.6" rx="5"/></g>
+  <g id="part-gap"><rect x="3.6" y="12.2" width="16.8" height="1.6"/></g>
+  <g id="part-handle"><rect x="8.6" y="15.6" width="6.8" height="2.4" rx="1.2"/></g>
+  <g id="part-dial"><circle cx="12" cy="7.2" r="3.6"/></g>
+  <g id="part-rotor"><g transform="rotate(0 12 7.2)"><ellipse cx="12" cy="5.605" rx="0.95" ry="1.45"/></g><g transform="rotate(120 12 7.2)"><ellipse cx="12" cy="5.605" rx="0.95" ry="1.45"/></g><g transform="rotate(240 12 7.2)"><ellipse cx="12" cy="5.605" rx="0.95" ry="1.45"/></g></g>
+</svg>

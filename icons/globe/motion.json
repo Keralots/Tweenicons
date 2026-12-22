@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "globe",
+  "title": "Internet",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Offline","Online"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "globe": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.92,"sy":0.92}}},
+    "lines": {"parent":"globe","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["globe"],"preset":"ignite","at":0,"ms":640}
+    ],
+    "off": [
+      {"parts":["globe"],"preset":"drain","at":0,"ms":660}
+    ]
+  }
+}

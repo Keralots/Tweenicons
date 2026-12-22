@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "iron",
+  "title": "Iron",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "steam-1": {"pivot":[3.5,7.8],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "steam-2": {"pivot":[7.1,6.6],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,20.6],"pose":{"on":{"c":1}}},
+    "dial": {"parent":"body","fill":{"from":"ink"}},
+    "plate": {"pivot":[12,20.8],"fill":{"from":"off","to":"#ffb27a"},"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["plate"],"preset":"heat-up","at":0,"ms":560},
+      {"parts":["body"],"preset":"jiggle","at":80,"ms":640},
+      {"parts":["steam-1","steam-2"],"preset":"unfold","at":400,"ms":520,"stagger":120}
+    ],
+    "off": [
+      {"parts":["steam-2","steam-1"],"preset":"fold","at":0,"ms":340,"stagger":60},
+      {"parts":["body"],"preset":"drain","at":160,"ms":700},
+      {"parts":["plate"],"preset":"cool","at":160,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["steam-1","steam-2"],"preset":"flicker","at":0,"ms":2400,"stagger":400}
+    ]
+  }
+}

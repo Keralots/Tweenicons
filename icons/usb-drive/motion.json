@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "usb-drive",
+  "title": "USB drive",
+  "ha": {"domain":"binary_sensor","device_class":"plug"},
+  "states": ["off","on"],
+  "labels": ["Removed","Inserted"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "plug": {},
+    "contacts": {"fill":{"from":"ink"}},
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "led": {"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}},"parent":"body","pivot":[12,13]},
+    "grip": {"parent":"body","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"snap","at":0,"ms":560},
+      {"parts":["led"],"preset":"flare","at":240,"ms":420}
+    ],
+    "off": [
+      {"parts":["led"],"preset":"shade","at":0,"ms":280},
+      {"parts":["body"],"preset":"drain","at":120,"ms":640}
+    ]
+  }
+}

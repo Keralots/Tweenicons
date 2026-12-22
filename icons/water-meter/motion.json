@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-meter",
+  "title": "Water meter",
+  "ha": {"domain":"sensor","device_class":"water"},
+  "states": ["off","on"],
+  "labels": ["Idle","Flowing"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "pipe": {},
+    "dial": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "face": {"parent":"dial","fill":{"from":"ink"}},
+    "needle": {"pivot":[12,12],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dial"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["needle"],"preset":"spin-up","at":80,"ms":960}
+    ],
+    "off": [
+      {"parts":["needle"],"preset":"spin-down","at":0,"ms":960},
+      {"parts":["dial"],"preset":"drain","at":240,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["needle"],"preset":"spin","at":0,"ms":4000,"ease":"linear"}
+    ]
+  }
+}

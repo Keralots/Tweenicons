@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "target",
+  "title": "Goal",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Open","Reached"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "board": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "dart": {"pivot":[12,12],"pose":{"off":{"a":0,"x":6,"y":-6}},"fill":{"from":"#ffd05d"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dart"],"preset":"slam","at":0,"ms":520},
+      {"parts":["board"],"preset":"jiggle","at":240,"ms":640}
+    ],
+    "off": [
+      {"parts":["dart"],"preset":"retract","at":0,"ms":420},
+      {"parts":["board"],"preset":"drain","at":120,"ms":660}
+    ]
+  }
+}

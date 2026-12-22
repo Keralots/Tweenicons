@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "glass-break",
+  "title": "Glass break",
+  "ha": {"domain":"binary_sensor","device_class":"safety"},
+  "states": ["off","on"],
+  "labels": ["Intact","Broken"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "pane": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "shine": {"parent":"pane","fill":{"from":"ink"},"pose":{"on":{"a":0}}},
+    "hole": {"parent":"pane","fill":{"from":"ink"},"pivot":[12,11],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}}},
+    "crack-1": {"parent":"pane","fill":{"from":"ink"},"pivot":[12,11],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}}},
+    "crack-2": {"parent":"pane","fill":{"from":"ink"},"pivot":[12,11],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}}},
+    "crack-3": {"parent":"pane","fill":{"from":"ink"},"pivot":[12,11],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}}},
+    "crack-4": {"parent":"pane","fill":{"from":"ink"},"pivot":[12,11],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pane"],"preset":"jiggle","at":0,"ms":700},
+      {"parts":["shine"],"preset":"shade","at":0,"ms":200},
+      {"parts":["hole"],"preset":"flare","at":40,"ms":380},
+      {"parts":["crack-1","crack-2","crack-3","crack-4"],"preset":"shoot","at":120,"ms":420,"stagger":60}
+    ],
+    "off": [
+      {"parts":["crack-4","crack-3","crack-2","crack-1"],"preset":"retract","at":0,"ms":340,"stagger":50},
+      {"parts":["hole"],"preset":"shade","at":200,"ms":260},
+      {"parts":["shine"],"preset":"flare","at":420,"ms":400},
+      {"parts":["pane"],"preset":"drain","at":160,"ms":660}
+    ]
+  }
+}

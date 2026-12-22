@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-top"><rect x="1.4" y="1.4" width="21.2" height="21.2" rx="3"/></g>
+  <g id="part-zones"><circle cx="7.2" cy="7.2" r="3.9"/><circle cx="16.8" cy="7.2" r="3.9"/><circle cx="7.2" cy="16.8" r="3.9"/><circle cx="16.8" cy="16.8" r="3.9"/></g>
+  <g id="part-zone-1"><path fill-rule="evenodd" d="M4.2 7.2a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM5.5 7.2a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z"/><circle cx="7.2" cy="7.2" r="0.95"/></g>
+  <g id="part-zone-2"><path fill-rule="evenodd" d="M13.8 7.2a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM15.1 7.2a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z"/><circle cx="16.8" cy="7.2" r="0.95"/></g>
+  <g id="part-zone-3"><path fill-rule="evenodd" d="M4.2 16.8a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM5.5 16.8a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z"/><circle cx="7.2" cy="16.8" r="0.95"/></g>
+  <g id="part-zone-4"><path fill-rule="evenodd" d="M13.8 16.8a3 3 0 1 0 6 0 3 3 0 1 0 -6 0ZM15.1 16.8a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z"/><circle cx="16.8" cy="16.8" r="0.95"/></g>
+</svg>

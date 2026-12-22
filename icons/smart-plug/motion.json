@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "smart-plug",
+  "title": "Smart plug",
+  "ha": {"domain":"switch","device_class":"outlet"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "wave-1": {"pivot":[12,9],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "wave-2": {"pivot":[12,9],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "face": {"parent":"body","fill":{"from":"ink"}},
+    "pins": {"parent":"body","pivot":[12,15.2],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["pins"],"preset":"tint","at":160,"ms":360},
+      {"parts":["wave-1","wave-2"],"preset":"shoot","at":340,"ms":460,"stagger":140}
+    ],
+    "off": [
+      {"parts":["wave-2","wave-1"],"preset":"retract","at":0,"ms":320,"stagger":80},
+      {"parts":["pins"],"preset":"drain","at":120,"ms":360},
+      {"parts":["body"],"preset":"dim","at":180,"ms":640}
+    ]
+  }
+}

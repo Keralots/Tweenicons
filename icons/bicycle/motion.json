@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "bicycle",
+  "title": "Bicycle",
+  "ha": {"domain":"binary_sensor","device_class":"moving"},
+  "states": ["off","on"],
+  "labels": ["Parked","Riding"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "wheel-1": {"pivot":[5.8,16],"symmetry":180},
+    "wheel-2": {"pivot":[18.2,16],"symmetry":180},
+    "frame": {"pivot":[12,16],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["frame"],"preset":"thud","at":0,"ms":620},
+      {"parts":["wheel-1","wheel-2"],"preset":"spin-up","at":0,"ms":1000}
+    ],
+    "off": [
+      {"parts":["wheel-1","wheel-2"],"preset":"spin-down","at":0,"ms":1000},
+      {"parts":["frame"],"preset":"drain","at":160,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["wheel-1","wheel-2"],"preset":"spin","at":0,"ms":2400,"ease":"linear"},
+      {"parts":["frame"],"preset":"thud","at":0,"ms":2400}
+    ]
+  }
+}

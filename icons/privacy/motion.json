@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "privacy",
+  "title": "Privacy",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "labels": ["Hidden","Visible"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "eye": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sy":0.2}}},
+    "iris": {"parent":"eye","fill":{"from":"ink"}},
+    "pupil": {"pivot":[12,12],"parent":"eye","pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["eye"],"preset":"unfold","at":0,"ms":700},
+      {"parts":["pupil"],"preset":"flare","at":260,"ms":460}
+    ],
+    "off": [
+      {"parts":["eye"],"preset":"fold","at":0,"ms":620},
+      {"parts":["pupil"],"preset":"drain","at":0,"ms":400}
+    ]
+  }
+}

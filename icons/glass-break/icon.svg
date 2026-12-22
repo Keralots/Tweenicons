@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pane"><rect x="2" y="2" width="20" height="20" rx="2.6"/></g>
+  <g id="part-shine"><g transform="rotate(-45 5.6 9.4)"><rect x="4.75" y="8.55" width="7.074" height="1.7" rx="0.85"/></g></g>
+  <g id="part-hole"><path d="M10.200 7.400l2 1.400 2.600-.8-.4 2.400 1.800 1.800-2.400.8-.6 2.400-1.800-1.600-2.600.4.800-2.300-1.400-1.900 2.200-.4Z"/></g>
+  <g id="part-crack-1"><g transform="rotate(-135 10.6 9)"><rect x="9.85" y="8.25" width="4.611" height="1.5" rx="0.75"/></g><g transform="rotate(-101.31 8.4 6.8)"><rect x="7.65" y="6.05" width="5.579" height="1.5" rx="0.75"/></g></g>
+  <g id="part-crack-2"><g transform="rotate(-19.44 14 9.6)"><rect x="13.25" y="8.85" width="5.106" height="1.5" rx="0.75"/></g><g transform="rotate(-43.452 17.4 8.4)"><rect x="16.65" y="7.65" width="6.735" height="1.5" rx="0.75"/></g></g>
+  <g id="part-crack-3"><g transform="rotate(55.62 14 13)"><rect x="13.25" y="12.25" width="6.104" height="1.5" rx="0.75"/></g><g transform="rotate(97.765 16.6 16.8)"><rect x="15.85" y="16.05" width="5.941" height="1.5" rx="0.75"/></g></g>
+  <g id="part-crack-4"><g transform="rotate(170.538 10 12.8)"><rect x="9.25" y="12.05" width="5.15" height="1.5" rx="0.75"/></g><g transform="rotate(133.452 6.4 13.4)"><rect x="5.65" y="12.65" width="6.735" height="1.5" rx="0.75"/></g></g>
+</svg>

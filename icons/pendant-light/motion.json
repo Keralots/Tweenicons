@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pendant-light",
+  "title": "Pendant light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "cord": {"pivot":[12,0.8]},
+    "bulb": {"pivot":[12,14.6],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "dome": {"pivot":[12,0.8],"pose":{"on":{"c":1}}},
+    "ray-1": {"pivot":[12,14.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,14.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[12,14.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dome","cord"],"preset":"swing","at":0,"ms":760},
+      {"parts":["bulb"],"preset":"expand","at":220,"ms":380},
+      {"parts":["ray-2","ray-1","ray-3"],"preset":"shoot","at":380,"ms":460,"stagger":70}
+    ],
+    "off": [
+      {"parts":["ray-1","ray-3","ray-2"],"preset":"retract","at":0,"ms":300,"stagger":50},
+      {"parts":["bulb"],"preset":"shade","at":120,"ms":300},
+      {"parts":["dome"],"preset":"drain","at":160,"ms":640}
+    ]
+  }
+}

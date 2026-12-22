@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cloud"><path d="M6.4 15.4a4.9 4.9 0 0 1-.5-9.8A6.6 6.6 0 0 1 18.4 6.9a4.3 4.3 0 0 1-.4 8.5Z" transform="translate(-.6 1) scale(1.05)"/></g>
+  <g id="part-arrow"><path d="M12.6 6.4l3.6 3.8q.6.8-.3.8h-1.8v3.6q0 .7-.7.7h-1.6q-.7 0-.7-.7V11H9.300q-.9 0-.3-.8l3.6-3.800Z"/></g>
+  <g id="part-dot-1"><circle cx="7" cy="21" r="1.6"/></g>
+  <g id="part-dot-2"><circle cx="12" cy="21" r="1.6"/></g>
+  <g id="part-dot-3"><circle cx="17" cy="21" r="1.6"/></g>
+</svg>

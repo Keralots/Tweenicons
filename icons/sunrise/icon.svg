@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-sun"><path d="M6.4 16.6a5.6 5.6 0 0 1 11.2 0Z"/></g>
+  <g id="part-ray-1"><g transform="rotate(-70 12 16.6)"><rect x="11.05" y="6.2" width="1.9" height="3.2" rx="0.95"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(-35 12 16.6)"><rect x="11.05" y="6.2" width="1.9" height="3.2" rx="0.95"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(0 12 16.6)"><rect x="11.05" y="6.2" width="1.9" height="3.2" rx="0.95"/></g></g>
+  <g id="part-ray-4"><g transform="rotate(35 12 16.6)"><rect x="11.05" y="6.2" width="1.9" height="3.2" rx="0.95"/></g></g>
+  <g id="part-ray-5"><g transform="rotate(70 12 16.6)"><rect x="11.05" y="6.2" width="1.9" height="3.2" rx="0.95"/></g></g>
+  <g id="part-ground"><rect x="1" y="18" width="22" height="2.1" rx="1"/><rect x="6" y="21.2" width="12" height="1.8" rx="0.9"/></g>
+</svg>

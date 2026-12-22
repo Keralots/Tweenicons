@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="2" y="2" width="20" height="20" rx="3.6"/></g>
+  <g id="part-port"><path d="M5.400 9.400q0-.8.8-.8h2.400V6.400q0-.8.8-.8h5.200q.8 0 .8.8v2.200h2.400q.8 0 .8.8v8.400q0 .8-.8.8H6.200q-.8 0-.8-.8Z"/></g>
+  <g id="part-pin-1"><rect x="6.8" y="13.2" width="1.7" height="5.4" rx="0.3"/></g>
+  <g id="part-pin-2"><rect x="9.600000000000001" y="13.2" width="1.7" height="5.4" rx="0.3"/></g>
+  <g id="part-pin-3"><rect x="12.4" y="13.2" width="1.7" height="5.4" rx="0.3"/></g>
+  <g id="part-pin-4"><rect x="15.200000000000001" y="13.2" width="1.7" height="5.4" rx="0.3"/></g>
+</svg>

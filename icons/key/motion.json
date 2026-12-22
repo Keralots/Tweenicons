@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "key",
+  "title": "Key",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Away","Present"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "key": {"pivot":[12,12],"pose":{"on":{"r":-45,"c":1}}},
+    "spark-1": {"pivot":[5,5],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"accent"}},
+    "spark-2": {"pivot":[20,18],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["key"],"preset":"swing","at":0,"ms":760},
+      {"parts":["spark-1","spark-2"],"preset":"flare","at":380,"ms":460,"stagger":120}
+    ],
+    "off": [
+      {"parts":["spark-2","spark-1"],"preset":"shade","at":0,"ms":280,"stagger":60},
+      {"parts":["key"],"preset":"reset","at":120,"ms":760}
+    ]
+  }
+}

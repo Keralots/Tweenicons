@@ -170,6 +170,28 @@ its own pull request with a gallery example.
   transform, opacity and a fill colour, and clips to `clip` / `wipe`
   rectangles. Nothing in this format needs more than that.
 
+### 4.1 Motion modes
+
+A player lets the user choose how much an icon moves. The mode belongs to the
+place where the icon is used (a tile, a button), not to `motion.json`: the same
+icon can loop on one tile and stand still on another.
+
+| Mode | Transition | Loop |
+|---|---|---|
+| `continuous` | plays | runs while the active state lasts |
+| `once` | plays | never runs; the icon holds the active rest pose |
+| `off` | none, jumps to the new rest pose | never runs |
+
+- A player has one default mode; each placed icon may override it. With nothing
+  set, the default is `continuous`. An unknown value counts as not set.
+- A mode change while a loop runs puts the icon in its rest pose at once.
+- Reduced motion acts as `off` for every icon.
+- With `once`, a player has nothing to draw after the transition, so it can stop
+  its timer. Prefer it as the default on slow devices and on pages with many
+  looping icons.
+- `lib/engine.js` has the table as `MODES` and the choice as
+  `motion(own, fallback, reduced)`.
+
 ## 5. Open questions for 0.2
 
 - `ink` on a non-flat background (glass, photos): a moving cut-out shows the

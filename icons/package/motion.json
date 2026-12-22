@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "package",
+  "title": "Package",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["None","Delivered"],
+  "accent": {"dark":"#e8b27a","light":"#94602a"},
+  "parts": {
+    "flap-1": {"pivot":[2.6,7.4],"pose":{"off":{"r":-38},"on":{"c":1}}},
+    "flap-2": {"pivot":[21.4,7.4],"pose":{"off":{"r":38},"on":{"c":1}}},
+    "box": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "tick": {"pivot":[12,15.4],"parent":"box","pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flap-1","flap-2"],"preset":"slam","at":0,"ms":460,"stagger":120},
+      {"parts":["box"],"preset":"thud","at":240,"ms":520},
+      {"parts":["tick"],"preset":"flare","at":460,"ms":460}
+    ],
+    "off": [
+      {"parts":["tick"],"preset":"shade","at":0,"ms":260},
+      {"parts":["flap-2","flap-1"],"preset":"swing","at":120,"ms":640,"stagger":80},
+      {"parts":["box"],"preset":"drain","at":160,"ms":680}
+    ]
+  }
+}

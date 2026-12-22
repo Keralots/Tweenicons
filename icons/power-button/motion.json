@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "power-button",
+  "title": "Power button",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "disc": {"pivot":[12,12],"pose":{"off":{"sx":0.92,"sy":0.92},"on":{"c":1}}},
+    "symbol": {"parent":"disc","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["disc"],"preset":"ignite","at":0,"ms":640}
+    ],
+    "off": [
+      {"parts":["disc"],"preset":"drain","at":0,"ms":700}
+    ]
+  }
+}

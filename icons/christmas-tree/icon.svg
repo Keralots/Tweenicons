@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-trunk"><rect x="10.2" y="19.8" width="3.6" height="3"/></g>
+  <g id="part-tree"><path d="M12 3.4l4.6 5.8h-1.9l4 5.2h-2.2l4.4 5.8H3.1l4.4-5.8H5.3l4-5.2H7.4Z"/></g>
+  <g id="part-star"><path d="M12 0.3l0.812 2.088 2.088 0.812 -2.088 0.812 -0.812 2.088 -0.812 -2.088 -2.088 -0.812 2.088 -0.812Z"/></g>
+  <g id="part-light-1"><circle cx="10.6" cy="8.4" r="1.25"/></g>
+  <g id="part-light-2"><circle cx="13.4" cy="12" r="1.25"/></g>
+  <g id="part-light-3"><circle cx="8.8" cy="14.2" r="1.25"/></g>
+  <g id="part-light-4"><circle cx="15.4" cy="17.2" r="1.25"/></g>
+  <g id="part-light-5"><circle cx="10.2" cy="18.2" r="1.25"/></g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-board"><path fill-rule="evenodd" d="M1.6 12a10.4 10.4 0 1 0 20.8 0 10.4 10.4 0 1 0 -20.8 0ZM4.3 12a7.7 7.7 0 1 0 15.4 0 7.7 7.7 0 1 0 -15.4 0Z"/><path fill-rule="evenodd" d="M6.1 12a5.9 5.9 0 1 0 11.8 0 5.9 5.9 0 1 0 -11.8 0ZM8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0 -7 0Z"/><circle cx="12" cy="12" r="1.6"/></g>
+  <g id="part-dart"><g transform="rotate(-45 12 12)"><rect x="11" y="11" width="12.748" height="2" rx="1"/></g><path d="M17.400 6.600V3.400L20.200.8l.5 2.500 2.500.5-2.600 2.800Z"/></g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "terminal",
+  "title": "Script",
+  "ha": {"domain":"script"},
+  "states": ["off","on"],
+  "labels": ["Idle","Running"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "frame": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "screen": {"parent":"frame","fill":{"from":"ink"}},
+    "prompt": {"pivot":[8,12],"pose":{"on":{"c":1}}},
+    "cursor": {"pivot":[12,15.2],"pose":{"off":{"sx":0.35},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["frame"],"preset":"tint","at":0,"ms":460},
+      {"parts":["prompt"],"preset":"swing","at":80,"ms":560},
+      {"parts":["cursor"],"preset":"expand","at":260,"ms":520}
+    ],
+    "off": [
+      {"parts":["cursor"],"preset":"drain","at":0,"ms":460},
+      {"parts":["prompt"],"preset":"drain","at":80,"ms":460},
+      {"parts":["frame"],"preset":"drain","at":160,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["cursor"],"preset":"blink","at":0,"ms":1400}
+    ]
+  }
+}

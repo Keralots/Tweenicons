@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pump"><rect x="2.6" y="1.6" width="12" height="20.8" rx="2.2"/></g>
+  <g id="part-hose"><path d="M15.400 9.400h1.200q2.200 0 2.200 2.200v5.200a.9.9 0 0 0 1.800 0V8.800l-2.600-2.600 1.400-1.400 3 3q.4.4.4 1v8a3 3 0 0 1-6 0v-5q0-.4-.4-.4h-1Z"/></g>
+  <g id="part-screen"><rect x="4.8" y="4.2" width="7.6" height="5.8" rx="1"/></g>
+  <g id="part-level"><rect x="5.8" y="7" width="5.6" height="1.9" rx="0.6"/></g>
+  <g id="part-drop"><path d="M8.6 13.2C8.6 13.2 10.8 16.06 10.8 17.6A2.2 2.2 0 0 1 6.4 17.6C6.4 16.06 8.6 13.2 8.6 13.2Z"/></g>
+</svg>

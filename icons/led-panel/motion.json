@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "led-panel",
+  "title": "LED panel",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "frame": {},
+    "hole": {"fill":{"from":"ink"}},
+    "glow": {"pivot":[12,9.5],"pose":{"off":{"a":0,"sx":0.2}},"fill":{"from":"accent"}},
+    "ray-1": {"pivot":[6.4,17],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,17],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[17.6,17],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["glow"],"preset":"expand","at":0,"ms":520},
+      {"parts":["ray-2","ray-1","ray-3"],"preset":"shoot","at":320,"ms":440,"stagger":70}
+    ],
+    "off": [
+      {"parts":["ray-1","ray-3","ray-2"],"preset":"retract","at":0,"ms":300,"stagger":50},
+      {"parts":["glow"],"preset":"shade","at":160,"ms":420}
+    ]
+  }
+}

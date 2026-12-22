@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cooking-pot",
+  "title": "Cooking",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "steam-1": {"pivot":[7.1,5.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "steam-2": {"pivot":[16.9,5.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "lid": {"pivot":[12,10.4],"pose":{"on":{"c":1}}},
+    "pot": {"pivot":[12,22.2],"pose":{"on":{"c":1}}},
+    "mark": {"parent":"pot","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pot"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["lid"],"preset":"hoist","at":80,"ms":560},
+      {"parts":["steam-1","steam-2"],"preset":"unfold","at":400,"ms":520,"stagger":120}
+    ],
+    "off": [
+      {"parts":["steam-2","steam-1"],"preset":"fold","at":0,"ms":340,"stagger":70},
+      {"parts":["lid"],"preset":"lower","at":140,"ms":520},
+      {"parts":["pot"],"preset":"dim","at":200,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["lid"],"preset":"jiggle","at":0,"ms":1600},
+      {"parts":["steam-1","steam-2"],"preset":"flicker","at":0,"ms":2400,"stagger":400}
+    ]
+  }
+}

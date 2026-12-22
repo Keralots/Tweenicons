@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sunrise",
+  "title": "Sunrise",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Night","Morning"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "sun": {"pivot":[12,16.6],"clip":[1,1,22,15.6],"pose":{"on":{"c":1},"off":{"y":3.2}}},
+    "ray-1": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-4": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-5": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ground": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sun"],"preset":"roll-up","at":0,"ms":760},
+      {"parts":["ray-3","ray-2","ray-4","ray-1","ray-5"],"preset":"shoot","at":420,"ms":420,"stagger":60}
+    ],
+    "off": [
+      {"parts":["ray-1","ray-5","ray-2","ray-4","ray-3"],"preset":"retract","at":0,"ms":300,"stagger":40},
+      {"parts":["sun"],"preset":"shade","at":200,"ms":760}
+    ]
+  }
+}

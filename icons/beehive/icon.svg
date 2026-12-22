@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-hive"><rect x="8" y="3.4" width="8" height="4" rx="2"/><rect x="5.4" y="8.2" width="13.2" height="4" rx="2"/><rect x="3.4" y="13" width="17.2" height="4" rx="2"/><rect x="3.4" y="17.8" width="17.2" height="4.4" rx="2"/></g>
+  <g id="part-door"><path d="M9.800 22.200v-2.400a2.200 2.200 0 0 1 4.400 0v2.400Z"/></g>
+  <g id="part-bee-1"><ellipse cx="20" cy="5.4" rx="2.1" ry="1.5"/></g>
+  <g id="part-bee-2"><ellipse cx="3.8" cy="6.8" rx="2.1" ry="1.5"/></g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "stroller",
+  "title": "Stroller",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Parked","Out"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "baby": {"pivot":[14.6,11],"pose":{"off":{"a":0,"y":3}},"fill":{"from":"accent"}},
+    "hood": {"pivot":[11,11.4],"pose":{"on":{"c":1},"off":{"r":28}}},
+    "basket": {"pivot":[11,19]},
+    "wheels": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["hood"],"preset":"swing","at":0,"ms":700},
+      {"parts":["baby"],"preset":"flare","at":240,"ms":480},
+      {"parts":["basket"],"preset":"jiggle","at":60,"ms":640}
+    ],
+    "off": [
+      {"parts":["baby"],"preset":"shade","at":0,"ms":300},
+      {"parts":["hood"],"preset":"reset","at":100,"ms":640}
+    ]
+  }
+}

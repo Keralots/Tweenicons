@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "update",
+  "title": "Update",
+  "ha": {"domain":"update"},
+  "states": ["off","on"],
+  "labels": ["Up to date","Available"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "tray": {},
+    "arrow": {"pivot":[12,16],"pose":{"off":{"sx":0.82,"sy":0.82},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["arrow"],"preset":"drop","at":0,"ms":720},
+      {"parts":["tray"],"preset":"thud","at":360,"ms":460}
+    ],
+    "off": [
+      {"parts":["arrow"],"preset":"reset","at":0,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["arrow"],"preset":"thud","at":0,"ms":1800}
+    ]
+  }
+}

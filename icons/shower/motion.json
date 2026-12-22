@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "shower",
+  "title": "Shower",
+  "ha": {"domain":"binary_sensor","device_class":"moisture"},
+  "states": ["off","on"],
+  "labels": ["Off","Running"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "head": {"pivot":[12,0.8],"pose":{"on":{"c":1}}},
+    "drop-1": {"pivot":[6,13.4],"pose":{"off":{"a":0,"sy":0.2,"y":-3}},"fill":{"from":"accent"}},
+    "drop-2": {"pivot":[12,13.4],"pose":{"off":{"a":0,"sy":0.2,"y":-3}},"fill":{"from":"accent"}},
+    "drop-3": {"pivot":[18,13.4],"pose":{"off":{"a":0,"sy":0.2,"y":-3}},"fill":{"from":"accent"}},
+    "drop-4": {"pivot":[9,18.6],"pose":{"off":{"a":0,"sy":0.2,"y":-3}},"fill":{"from":"accent"}},
+    "drop-5": {"pivot":[15,18.6],"pose":{"off":{"a":0,"sy":0.2,"y":-3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["head"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["drop-1","drop-2","drop-3","drop-4","drop-5"],"preset":"shoot","at":240,"ms":440,"stagger":90}
+    ],
+    "off": [
+      {"parts":["drop-5","drop-4","drop-3","drop-2","drop-1"],"preset":"retract","at":0,"ms":300,"stagger":50},
+      {"parts":["head"],"preset":"dim","at":200,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["drop-1","drop-2","drop-3","drop-4","drop-5"],"preset":"blink","at":0,"ms":1800,"stagger":240}
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ceiling-fan",
+  "title": "Ceiling fan",
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "rod": {},
+    "blades": {"pivot":[12,9],"pose":{"on":{"c":1}}},
+    "motor": {},
+    "air-1": {"pivot":[6,14],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "air-2": {"pivot":[12,14],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "air-3": {"pivot":[18,14],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["blades"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["air-1","air-2","air-3"],"preset":"unfold","at":240,"ms":540,"stagger":90}
+    ],
+    "off": [
+      {"parts":["air-3","air-2","air-1"],"preset":"retract","at":0,"ms":360,"stagger":60},
+      {"parts":["blades"],"preset":"drain","at":160,"ms":660}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["blades"],"preset":"flicker","at":0,"ms":700},
+      {"parts":["air-1","air-2","air-3"],"preset":"breeze","at":0,"ms":2800,"stagger":300}
+    ]
+  }
+}

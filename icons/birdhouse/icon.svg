@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pole"><rect x="10.9" y="18" width="2.2" height="4.8" rx="0.6"/></g>
+  <g id="part-house"><rect x="5" y="8.8" width="14" height="10" rx="1.2"/></g>
+  <g id="part-roof"><path d="M10.900 1.600q1.100-.9 2.200 0l8.900 6.600q.8 1.200-.6 1.200H2.600q-1.400 0-.6-1.200Z"/></g>
+  <g id="part-hole"><circle cx="12" cy="13.8" r="3.5"/></g>
+  <g id="part-bird"><circle cx="11.6" cy="14.2" r="2.2"/><path d="M13.200 12.900l3.200 1.300-3.200 1.300Z"/></g>
+</svg>

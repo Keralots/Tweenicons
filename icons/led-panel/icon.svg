@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><rect x="1.4" y="3" width="21.2" height="13" rx="2.2"/></g>
+  <g id="part-hole"><rect x="3.3" y="4.9" width="17.4" height="9.2" rx="0.9"/></g>
+  <g id="part-glow"><rect x="3.3" y="4.9" width="17.4" height="9.2" rx="0.9"/></g>
+  <g id="part-ray-1"><g transform="rotate(18 6.3 18.2)"><rect x="5.4" y="18.2" width="1.9" height="4" rx="0.95"/></g></g>
+  <g id="part-ray-2"><rect x="11.05" y="18.2" width="1.9" height="4.4" rx="0.95"/></g>
+  <g id="part-ray-3"><g transform="rotate(-18 17.7 18.2)"><rect x="16.8" y="18.2" width="1.9" height="4" rx="0.95"/></g></g>
+</svg>

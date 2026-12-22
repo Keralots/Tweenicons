@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "trophy",
+  "title": "Trophy",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Not yet","Done"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "cup": {"pivot":[12,18],"pose":{"on":{"c":1}}},
+    "star": {"parent":"cup","fill":{"from":"ink"},"pivot":[12,7.2]},
+    "base": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cup"],"preset":"lift-swing","at":0,"ms":760},
+      {"parts":["star"],"preset":"turn","at":200,"ms":700}
+    ],
+    "off": [
+      {"parts":["cup"],"preset":"drain","at":0,"ms":680}
+    ]
+  }
+}

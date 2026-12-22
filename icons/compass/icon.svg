@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-ring"><path fill-rule="evenodd" d="M1.4 12a10.6 10.6 0 1 0 21.2 0 10.6 10.6 0 1 0 -21.2 0ZM3.8 12a8.2 8.2 0 1 0 16.4 0 8.2 8.2 0 1 0 -16.4 0Z"/></g>
+  <g id="part-half-1"><path d="M12 4.400q.3 0 .5.6l2.300 7H9.200l2.300-7q.2-.6.5-.6Z"/></g>
+  <g id="part-half-2"><path d="M12 19.600q.3 0 .5-.6l2.300-6.200H9.200l2.300 6.200q.2.600.5.600Z"/></g>
+</svg>

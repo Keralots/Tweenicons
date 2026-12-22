@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "bathtub",
+  "title": "Bathtub",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Empty","Full"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "tap": {},
+    "bubble-1": {"pivot":[11.6,13],"pose":{"off":{"a":0,"y":3,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "bubble-2": {"pivot":[15.4,13],"pose":{"off":{"a":0,"y":3,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "bubble-3": {"pivot":[19.2,13],"pose":{"off":{"a":0,"y":3,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "gap": {"fill":{"from":"surface"}},
+    "feet": {},
+    "tub": {"pivot":[12,20.8],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tub"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["bubble-1","bubble-3","bubble-2"],"preset":"shoot","at":240,"ms":560,"stagger":120}
+    ],
+    "off": [
+      {"parts":["bubble-2","bubble-3","bubble-1"],"preset":"retract","at":0,"ms":380,"stagger":70},
+      {"parts":["tub"],"preset":"drain","at":200,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bubble-1","bubble-2","bubble-3"],"preset":"heat-up","at":0,"ms":3000,"stagger":400}
+    ]
+  }
+}

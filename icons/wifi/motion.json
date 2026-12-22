@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wifi",
+  "title": "Wi-Fi",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Offline","Online"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "dot": {"pivot":[12,19.4],"fill":{"from":"off","to":"accent"},"pose":{"off":{"a":0.35},"on":{"c":1}}},
+    "wave-1": {"pivot":[12,19.4],"fill":{"from":"off","to":"accent"},"pose":{"off":{"a":0.35},"on":{"c":1}}},
+    "wave-2": {"pivot":[12,19.4],"fill":{"from":"off","to":"accent"},"pose":{"off":{"a":0.35},"on":{"c":1}}},
+    "wave-3": {"pivot":[12,19.4],"fill":{"from":"off","to":"accent"},"pose":{"off":{"a":0.35},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["dot"],"preset":"flare","at":0,"ms":420},
+      {"parts":["wave-1","wave-2","wave-3"],"preset":"ignite","at":140,"ms":460,"stagger":140}
+    ],
+    "off": [
+      {"parts":["wave-3","wave-2","wave-1"],"preset":"drain","at":0,"ms":460,"stagger":90},
+      {"parts":["dot"],"preset":"drain","at":260,"ms":460}
+    ]
+  }
+}

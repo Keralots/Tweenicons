@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "vent",
+  "title": "Vent",
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "labels": ["Closed","Open"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "frame": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "slat-1": {"parent":"frame","fill":{"from":"ink"},"pivot":[12,6.3],"pose":{"off":{"sy":0.4}}},
+    "slat-2": {"parent":"frame","fill":{"from":"ink"},"pivot":[12,10.1],"pose":{"off":{"sy":0.4}}},
+    "slat-3": {"parent":"frame","fill":{"from":"ink"},"pivot":[12,13.9],"pose":{"off":{"sy":0.4}}},
+    "slat-4": {"parent":"frame","fill":{"from":"ink"},"pivot":[12,17.7],"pose":{"off":{"sy":0.4}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["slat-1","slat-2","slat-3","slat-4"],"preset":"expand","at":0,"ms":460,"stagger":110},
+      {"parts":["frame"],"preset":"tint","at":120,"ms":560}
+    ],
+    "off": [
+      {"parts":["slat-4","slat-3","slat-2","slat-1"],"preset":"fold","at":0,"ms":440,"stagger":80},
+      {"parts":["frame"],"preset":"drain","at":160,"ms":660}
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "mouse",
+  "title": "Mouse",
+  "ha": {"domain":"binary_sensor","device_class":"connectivity"},
+  "states": ["off","on"],
+  "labels": ["Idle","Active"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "body": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "seam": {"parent":"body","fill":{"from":"ink"}},
+    "wheel": {"parent":"body","fill":{"from":"ink"}},
+    "dot": {"parent":"body","pose":{"off":{"y":1.4},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":640},
+      {"parts":["dot"],"preset":"lift-swing","at":160,"ms":620}
+    ],
+    "off": [
+      {"parts":["dot"],"preset":"lower","at":0,"ms":480},
+      {"parts":["body"],"preset":"drain","at":120,"ms":640}
+    ]
+  }
+}

@@ -57,6 +57,8 @@ p{color:var(--soft);margin-top:7px}
 .state::before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
 .on .state{color:var(--hue)}
 .speed{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:0;background:var(--inset);gap:14px}
+.own{margin-top:16px}
+.own .segment button{min-width:0}
 .speed h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:560}
 .speed .segment{width:100%;max-width:205px;background:var(--bg)}
 .speed .segment button{min-width:0}
@@ -124,16 +126,25 @@ footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:
 </div></div>
 <div class="grid" id="grid">
 <div class="speed">
-<h3><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19a10.5 10.5 0 0 1 13-15l-1.6 1.7A8.4 8.4 0 0 0 4.3 17h15.4c1-2.5.8-5-.3-7.1L21 8.2A10.5 10.5 0 0 1 21 19zM10.6 12.6 20 5l-6.5 10a2 2 0 1 1-2.9-2.4z"/></svg>Playback speed</h3>
+<h3><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19a10.5 10.5 0 0 1 13-15l-1.6 1.7A8.4 8.4 0 0 0 4.3 17h15.4c1-2.5.8-5-.3-7.1L21 8.2A10.5 10.5 0 0 1 21 19zM10.6 12.6 20 5l-6.5 10a2 2 0 1 1-2.9-2.4z"/></svg>Playback</h3>
 <div class="segment" role="group" aria-label="Playback speed">
 <button data-rate=".25" aria-pressed="false">0.25x</button>
 <button data-rate=".5" aria-pressed="false">0.5x</button>
 <button data-rate="1" aria-pressed="true">1x</button></div>
+<div class="segment" role="group" aria-label="Default motion mode">
+<button data-mode="continuous" aria-pressed="true" title="Transition, then the loop">Loop</button>
+<button data-mode="once" aria-pressed="false" title="Transition only">Once</button>
+<button data-mode="off" aria-pressed="false" title="No motion">Off</button></div>
 </div>
 </div>
 <h2>Motion inspector</h2>
 <div class="detail">
-<section class="panel"><div class="inspect-title"><h3 id="dtitle"></h3><button class="btn" id="toggle">Toggle</button></div><div class="tree" id="dtree"></div></section>
+<section class="panel"><div class="inspect-title"><h3 id="dtitle"></h3><button class="btn" id="toggle">Toggle</button></div><div class="tree" id="dtree"></div>
+<div class="tree own"><b>Motion of this icon</b><div class="segment" id="own" role="group" aria-label="Motion mode of this icon">
+<button data-own="" aria-pressed="true">Default</button>
+<button data-own="continuous" aria-pressed="false">Loop</button>
+<button data-own="once" aria-pressed="false">Once</button>
+<button data-own="off" aria-pressed="false">Off</button></div></div></section>
 <section class="panel"><div class="inspect-title"><h3 class="mono">motion.json</h3><span>Times in ms</span></div><pre id="djson" tabindex="0" aria-label="Motion data"></pre></section>
 </div>
 <h2>How an icon is built</h2>
@@ -178,7 +189,10 @@ const icons=window.STATECONS.icons.map(({svg,motion:m})=>{
 });
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let selected=icons[0],rate=1,request=0,lastTime=0;
+// SPEC 4.1: the icon's own mode, else the page default.
+const motionOf=ic=>Engine.motion(ic.mode,mode,reduced.matches);
+const looping=ic=>ic.active&&ic.cycle&&motionOf(ic).loop;
+let selected=icons[0],rate=1,mode='continuous',request=0,lastTime=0;
 function paint(ic){
  for(const p of ic.parts){
    const parentPose=p.parent&&ic.byName[p.parent].pose;
@@ -210,13 +224,13 @@ function tick(time){
      if(q.time>=q.duration||q.time<=0&&q.direction<0){
        const rewind=q.direction<0,clock=ic.clock;
        rest(ic);
-       if(rewind&&ic.active&&ic.cycle){
+       if(rewind&&looping(ic)){
          ic.clock=clock;
          sample(ic.cycle,clock,true);
        }
      }else sample(q,q.time);
      paint(ic);
-   }else if(ic.active&&ic.cycle){
+   }else if(looping(ic)){
      ic.clock+=delta;
      sample(ic.cycle,ic.clock,true);
      paint(ic);
@@ -225,7 +239,7 @@ function tick(time){
  schedule(true);
 }
 function schedule(continuing=false){
- if(request||reduced.matches||!icons.some(i=>i.play||i.active&&i.cycle))return;
+ if(request||!icons.some(i=>i.play||looping(i)))return;
  if(!continuing)lastTime=performance.now();
  request=requestAnimationFrame(tick);
 }
@@ -236,7 +250,7 @@ function setState(ic,active){
  card.classList.toggle('on',active);
  card.setAttribute('aria-pressed',active);
  card.querySelector('.state').textContent=label(ic);
- if(reduced.matches){rest(ic);return}
+ if(!motionOf(ic).transition){rest(ic);return}
  // A second tap during travel retraces the current path from this exact frame.
  if(ic.play)ic.play.direction*=-1;
  else ic.play={...sequence(ic,active?ic.on:ic.off,active),direction:1,time:0};
@@ -280,6 +294,7 @@ function select(ic){
    .replace(/\{\n\s+"parts"[^{}]*\}/g,s=>s.replace(/\n\s*/g,' ').replace('{ ','{').replace(' }','}'))
    .replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g,(_,x)=>'['+x.replace(/\n\s*/g,' ')+']');
  $('#djson').scrollTop=0;
+ for(const b of $('#own').children)b.setAttribute('aria-pressed',b.dataset.own===(ic.mode||''));
  const states=ic.states;
  $('#dtree').innerHTML=`<b>icon.svg</b>${ic.parts.map(p=>'<code>part-'+p.name+'</code>').join(' ')}
  <b>motion.json</b>${states[0]} to ${states[1]} and back
@@ -301,7 +316,12 @@ for(const segment of document.querySelectorAll('.segment')){
    if(!b)return;
    for(const item of segment.children)item.setAttribute('aria-pressed',item===b);
    if(b.dataset.sz)$('#grid').style.setProperty('--size',b.dataset.sz+'px');
-   else rate=Number(b.dataset.rate);
+   else if(b.dataset.rate)rate=Number(b.dataset.rate);
+   else{
+     if(b.dataset.mode)mode=b.dataset.mode;
+     else selected.mode=b.dataset.own;
+     syncMotion();
+   }
  };
 }
 function syncMotion(){

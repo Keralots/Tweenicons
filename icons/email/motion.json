@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "email",
+  "title": "Email",
+  "ha": {"domain":"sensor"},
+  "states": ["off","on"],
+  "labels": ["Read","Unread"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "body": {"pivot":[12,20],"pose":{"on":{"c":1}}},
+    "flap": {"parent":"body","fill":{"from":"ink"}},
+    "halo": {"pivot":[19.6,5.2],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"surface"}},
+    "badge": {"pivot":[19.6,5.2],"pose":{"off":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ff6b5f"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["halo","badge"],"preset":"flare","at":260,"ms":480}
+    ],
+    "off": [
+      {"parts":["halo","badge"],"preset":"shade","at":0,"ms":320},
+      {"parts":["body"],"preset":"drain","at":120,"ms":660}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "vacation",
+  "title": "Vacation",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "labels": ["Home","Vacation"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "sun": {"pivot":[18.8,5.2],"pose":{"off":{"a":0,"y":5,"sx":0.6,"sy":0.6}},"fill":{"from":"#ffd05d","to":"#ffd05d"}},
+    "handle": {"pose":{"off":{"y":1.6}}},
+    "gap": {"fill":{"from":"surface"}},
+    "case": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "straps": {"parent":"case","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["handle"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["case"],"preset":"jiggle","at":100,"ms":680},
+      {"parts":["sun"],"preset":"roll-up","at":360,"ms":700}
+    ],
+    "off": [
+      {"parts":["sun"],"preset":"shade","at":0,"ms":340},
+      {"parts":["handle"],"preset":"slam","at":120,"ms":440},
+      {"parts":["case"],"preset":"drain","at":200,"ms":680}
+    ]
+  }
+}

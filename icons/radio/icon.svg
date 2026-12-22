@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-antenna"><g transform="rotate(-27.759 6 8)"><rect x="5.15" y="7.15" width="14.583" height="1.7" rx="0.85"/></g></g>
+  <g id="part-body"><rect x="1.4" y="8" width="21.2" height="14" rx="2.6"/></g>
+  <g id="part-grille"><circle cx="7.8" cy="15" r="4"/></g>
+  <g id="part-cone"><circle cx="7.8" cy="15" r="2.3"/></g>
+  <g id="part-scale"><rect x="13.6" y="11.2" width="6.8" height="2.7" rx="0.7"/></g>
+  <g id="part-needle"><rect x="14.4" y="11.2" width="1.6" height="2.7" rx="0.4"/></g>
+  <g id="part-knobs"><circle cx="15.2" cy="18" r="1.5"/><circle cx="19.2" cy="18" r="1.5"/></g>
+</svg>

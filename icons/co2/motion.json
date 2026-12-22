@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "co2",
+  "title": "CO2 level",
+  "ha": {"domain":"sensor","device_class":"carbon_dioxide"},
+  "states": ["off","on"],
+  "labels": ["Good","High"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "cloud": {"pivot":[12,17],"pose":{"on":{"c":1}}},
+    "text": {"parent":"cloud","fill":{"from":"ink"}},
+    "dot-1": {"pivot":[7,20.8],"pose":{"off":{"a":0,"y":-3}},"fill":{"from":"accent"}},
+    "dot-2": {"pivot":[12,20.8],"pose":{"off":{"a":0,"y":-3}},"fill":{"from":"accent"}},
+    "dot-3": {"pivot":[17,20.8],"pose":{"off":{"a":0,"y":-3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cloud"],"preset":"ignite","at":0,"ms":580},
+      {"parts":["dot-1","dot-2","dot-3"],"preset":"shoot","at":280,"ms":440,"stagger":110}
+    ],
+    "off": [
+      {"parts":["dot-3","dot-2","dot-1"],"preset":"retract","at":0,"ms":300,"stagger":60},
+      {"parts":["cloud"],"preset":"drain","at":180,"ms":680}
+    ]
+  }
+}

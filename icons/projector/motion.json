@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "projector",
+  "title": "Projector",
+  "ha": {"domain":"media_player"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "beam": {"pivot":[8.4,10.4],"pose":{"off":{"a":0,"sy":0.1,"sx":0.4}},"fill":{"from":"accent"}},
+    "body": {"pivot":[12,22]},
+    "hole": {"parent":"body","fill":{"from":"ink"}},
+    "lens": {"pivot":[8.4,16],"parent":"body","pose":{"on":{"c":1}}},
+    "vents": {"parent":"body","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":480},
+      {"parts":["lens"],"preset":"flare","at":120,"ms":420},
+      {"parts":["beam"],"preset":"expand","at":300,"ms":600}
+    ],
+    "off": [
+      {"parts":["beam"],"preset":"fold","at":0,"ms":420},
+      {"parts":["lens"],"preset":"drain","at":220,"ms":460},
+      {"parts":["body"],"preset":"snap","at":240,"ms":460}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["beam"],"preset":"flicker","at":0,"ms":3000}
+    ]
+  }
+}

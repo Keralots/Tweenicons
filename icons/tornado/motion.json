@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tornado",
+  "title": "Tornado",
+  "ha": {"domain":"binary_sensor","device_class":"safety"},
+  "states": ["off","on"],
+  "labels": ["Clear","Warning"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "ring-1": {"pivot":[12,3.5],"pose":{"on":{"c":1},"off":{"sx":0.8}}},
+    "ring-2": {"pivot":[12,7.9],"pose":{"on":{"c":1},"off":{"sx":0.8}}},
+    "ring-3": {"pivot":[12,12.3],"pose":{"on":{"c":1},"off":{"sx":0.8}}},
+    "ring-4": {"pivot":[12,16.7],"pose":{"on":{"c":1},"off":{"sx":0.8}}},
+    "ring-5": {"pivot":[12,21.1],"pose":{"on":{"c":1},"off":{"sx":0.8}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["ring-5","ring-4","ring-3","ring-2","ring-1"],"preset":"snap","at":0,"ms":560,"stagger":110}
+    ],
+    "off": [
+      {"parts":["ring-1","ring-2","ring-3","ring-4","ring-5"],"preset":"drain","at":0,"ms":600,"stagger":90}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["ring-1","ring-2","ring-3","ring-4","ring-5"],"preset":"heat-up","at":0,"ms":1500,"stagger":180}
+    ]
+  }
+}

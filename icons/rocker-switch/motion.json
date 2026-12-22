@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "rocker-switch",
+  "title": "Wall switch",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "plate": {"pose":{"on":{"c":1}}},
+    "hole": {"fill":{"from":"ink"}},
+    "up": {"pivot":[12,12],"pose":{"off":{"sy":0.66},"on":{"c":1}}},
+    "down": {"pivot":[12,12],"pose":{"on":{"sy":0.66}}},
+    "led": {"pivot":[12,12],"parent":"up","fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["up","down"],"preset":"tint","at":0,"ms":240},
+      {"parts":["plate"],"preset":"tint","at":120,"ms":420},
+      {"parts":["led"],"preset":"flare","at":200,"ms":360}
+    ],
+    "off": [
+      {"parts":["up","down"],"preset":"tint","at":0,"ms":260},
+      {"parts":["led"],"preset":"shade","at":40,"ms":280},
+      {"parts":["plate"],"preset":"drain","at":140,"ms":620}
+    ]
+  }
+}

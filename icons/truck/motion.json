@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "truck",
+  "title": "Delivery truck",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Away","Delivering"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "cargo": {"pivot":[12,18],"pose":{"on":{"c":1}}},
+    "cab": {"pivot":[12,18]},
+    "window": {"parent":"cab","fill":{"from":"ink"}},
+    "arches": {"fill":{"from":"ink"}},
+    "wheel-1": {"pivot":[6,18.4]},
+    "wheel-2": {"pivot":[18,18.4]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cargo"],"preset":"thud","at":0,"ms":700},
+      {"parts":["cab"],"preset":"thud","at":60,"ms":700}
+    ],
+    "off": [
+      {"parts":["cargo"],"preset":"drain","at":0,"ms":700},
+      {"parts":["cab"],"preset":"jiggle","at":0,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["cargo"],"preset":"thud","at":0,"ms":1500},
+      {"parts":["cab"],"preset":"thud","at":120,"ms":1500}
+    ]
+  }
+}

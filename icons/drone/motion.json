@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "drone",
+  "title": "Drone",
+  "ha": {"domain":"binary_sensor","device_class":"moving"},
+  "states": ["off","on"],
+  "labels": ["Landed","Flying"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "arms": {"pose":{"off":{"y":4.4}}},
+    "rotor-1": {"pivot":[5.6,4],"pose":{"on":{"c":1},"off":{"y":4.4}}},
+    "rotor-2": {"pivot":[18.4,4],"pose":{"on":{"c":1},"off":{"y":4.4}}},
+    "body": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"y":4.4}}},
+    "eye": {"pose":{"off":{"y":4.4}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["arms","rotor-1","rotor-2","body","eye"],"preset":"hoist","at":0,"ms":900}
+    ],
+    "off": [
+      {"parts":["arms","rotor-1","rotor-2","body","eye"],"preset":"lower","at":0,"ms":860}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["rotor-1","rotor-2"],"preset":"flicker","at":0,"ms":700}
+    ]
+  }
+}

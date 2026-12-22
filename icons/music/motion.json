@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "music",
+  "title": "Music",
+  "ha": {"domain":"media_player"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "note": {"pivot":[12,21],"pose":{"idle":{"sx":0.94,"sy":0.94},"playing":{"c":1}}},
+    "spark-1": {"pivot":[4,8],"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"accent"}},
+    "spark-2": {"pivot":[21,21],"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["note"],"preset":"jiggle","at":0,"ms":700},
+      {"parts":["spark-1","spark-2"],"preset":"flare","at":300,"ms":460,"stagger":130}
+    ],
+    "idle": [
+      {"parts":["spark-2","spark-1"],"preset":"shade","at":0,"ms":280,"stagger":60},
+      {"parts":["note"],"preset":"drain","at":120,"ms":680}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["note"],"preset":"thud","at":0,"ms":1100},
+      {"parts":["spark-1","spark-2"],"preset":"blink","at":0,"ms":2200,"stagger":500}
+    ]
+  }
+}

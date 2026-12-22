@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fireplace",
+  "title": "Fireplace",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "frame": {},
+    "hole": {"fill":{"from":"ink"}},
+    "flame": {"pivot":[12,18.9],"pose":{"off":{"a":0,"sy":0.15,"sx":0.5}},"fill":{"from":"accent"}},
+    "logs": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flame"],"preset":"kindle","at":0,"ms":900}
+    ],
+    "off": [
+      {"parts":["flame"],"preset":"ember","at":0,"ms":900}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":2200}
+    ]
+  }
+}

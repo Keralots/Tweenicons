@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "standing-desk",
+  "title": "Standing desk",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Sitting","Standing"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "top": {"pose":{"off":{"y":4.6},"on":{"c":1}}},
+    "screen": {"pose":{"off":{"y":4.6},"on":{"c":1}}},
+    "panel": {"pose":{"off":{"y":4.6}},"fill":{"from":"ink"}},
+    "legs": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["top","screen","panel"],"preset":"hoist","at":0,"ms":1000}
+    ],
+    "off": [
+      {"parts":["top","screen","panel"],"preset":"lower","at":0,"ms":1000}
+    ]
+  }
+}

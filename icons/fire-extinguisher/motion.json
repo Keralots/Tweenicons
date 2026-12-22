@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fire-extinguisher",
+  "title": "Extinguisher",
+  "ha": {"domain":"binary_sensor","device_class":"problem"},
+  "states": ["off","on"],
+  "labels": ["OK","Used"],
+  "accent": {"dark":"#ff7a66","light":"#c93620"},
+  "parts": {
+    "valve": {},
+    "hose": {},
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "label": {"parent":"body","fill":{"from":"ink"}},
+    "foam-1": {"pivot":[4.8,15],"pose":{"off":{"a":0,"y":-2}},"fill":{"from":"accent"}},
+    "foam-2": {"pivot":[4.8,15],"pose":{"off":{"a":0,"y":-4}},"fill":{"from":"accent"}},
+    "foam-3": {"pivot":[4.8,15],"pose":{"off":{"a":0,"y":-4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":680},
+      {"parts":["foam-1","foam-2","foam-3"],"preset":"shoot","at":220,"ms":440,"stagger":110}
+    ],
+    "off": [
+      {"parts":["foam-3","foam-2","foam-1"],"preset":"retract","at":0,"ms":300,"stagger":60},
+      {"parts":["body"],"preset":"drain","at":160,"ms":660}
+    ]
+  }
+}

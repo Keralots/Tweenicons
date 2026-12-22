@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "floor-heating",
+  "title": "Floor heating",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "floor": {},
+    "pipe-1": {"pivot":[4.6,19.4],"pose":{"on":{"c":1}}},
+    "pipe-2": {"pivot":[9.5,19.4],"pose":{"on":{"c":1}}},
+    "pipe-3": {"pivot":[14.4,19.4],"pose":{"on":{"c":1}}},
+    "pipe-4": {"pivot":[19.3,19.4],"pose":{"on":{"c":1}}},
+    "heat-1": {"pivot":[6.4,12.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "heat-2": {"pivot":[12,12.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "heat-3": {"pivot":[17.6,12.4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pipe-1","pipe-2","pipe-3","pipe-4"],"preset":"flare","at":0,"ms":420,"stagger":90},
+      {"parts":["heat-1","heat-2","heat-3"],"preset":"unfold","at":340,"ms":560,"stagger":100}
+    ],
+    "off": [
+      {"parts":["heat-3","heat-2","heat-1"],"preset":"fold","at":0,"ms":380,"stagger":80},
+      {"parts":["pipe-4","pipe-3","pipe-2","pipe-1"],"preset":"drain","at":200,"ms":520,"stagger":70}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["heat-1","heat-2","heat-3"],"preset":"flicker","at":0,"ms":2800,"stagger":300}
+    ]
+  }
+}

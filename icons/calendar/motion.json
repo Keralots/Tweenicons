@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "calendar",
+  "title": "Calendar",
+  "ha": {"domain":"calendar"},
+  "states": ["off","on"],
+  "labels": ["Free","Event"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "page": {"pivot":[12,22.4],"pose":{"on":{"c":1}}},
+    "rings": {},
+    "hole": {"parent":"page","fill":{"from":"ink"}},
+    "days": {"parent":"page"},
+    "event": {"pivot":[16.5,17.1],"fill":{"from":"off","to":"#ffd05d"},"pose":{"on":{"sx":1.3,"sy":1.3,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["page"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["event"],"preset":"flare","at":240,"ms":560}
+    ],
+    "off": [
+      {"parts":["event"],"preset":"drain","at":0,"ms":480},
+      {"parts":["page"],"preset":"dim","at":160,"ms":600}
+    ]
+  }
+}

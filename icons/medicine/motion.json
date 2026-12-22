@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "medicine",
+  "title": "Medicine",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "labels": ["Taken","Due"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "top": {"pivot":[12,12],"pose":{"on":{"x":1.5,"y":-1.5,"c":1}}},
+    "bottom": {"pivot":[12,12],"pose":{"on":{"x":-1.5,"y":1.5}}},
+    "grain-1": {"pivot":[12,12],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "grain-2": {"pivot":[12,12],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "grain-3": {"pivot":[12,12],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["top","bottom"],"preset":"split","at":0,"ms":700},
+      {"parts":["grain-2","grain-1","grain-3"],"preset":"shoot","at":260,"ms":420,"stagger":70}
+    ],
+    "off": [
+      {"parts":["grain-1","grain-3","grain-2"],"preset":"retract","at":0,"ms":280,"stagger":40},
+      {"parts":["top","bottom"],"preset":"join","at":140,"ms":640}
+    ]
+  }
+}

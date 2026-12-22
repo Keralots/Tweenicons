@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "meal",
+  "title": "Meal",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Waiting","Served"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "food": {"pivot":[12,16.8],"pose":{"off":{"a":0,"sy":0.4}},"fill":{"from":"accent"}},
+    "dome": {"pivot":[12,16.4],"pose":{"off":{},"on":{"y":-3.4}}},
+    "plate": {"pivot":[12,22],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["food"],"preset":"kindle","at":0,"ms":420},
+      {"parts":["dome"],"preset":"hoist","at":60,"ms":700},
+      {"parts":["plate"],"preset":"tint","at":200,"ms":460}
+    ],
+    "off": [
+      {"parts":["dome"],"preset":"slam","at":0,"ms":520},
+      {"parts":["food"],"preset":"shade","at":240,"ms":260},
+      {"parts":["plate"],"preset":"drain","at":260,"ms":560}
+    ]
+  }
+}

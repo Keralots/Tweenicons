@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "stairs-light",
+  "title": "Stair lights",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "stairs": {},
+    "led-1": {"fill":{"from":"ink","to":"accent"},"pose":{"on":{"c":1}},"pivot":[4.4,19.5]},
+    "led-2": {"fill":{"from":"ink","to":"accent"},"pose":{"on":{"c":1}},"pivot":[9.6,14.700000000000001]},
+    "led-3": {"fill":{"from":"ink","to":"accent"},"pose":{"on":{"c":1}},"pivot":[14.799999999999999,9.9]},
+    "led-4": {"fill":{"from":"ink","to":"accent"},"pose":{"on":{"c":1}},"pivot":[19.6,5.1000000000000005]}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["led-1","led-2","led-3","led-4"],"preset":"flare","at":0,"ms":460,"stagger":190}
+    ],
+    "off": [
+      {"parts":["led-1","led-2","led-3","led-4"],"preset":"shade","at":0,"ms":420,"stagger":120}
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-shell"><rect x="3.2" y="2.6" width="17.6" height="19.8" rx="3.4"/><rect x="8.6" y="1" width="6.8" height="2.6" rx="0.8"/></g>
+  <g id="part-hole"><rect x="5.2" y="5" width="13.6" height="15.4" rx="1.8"/></g>
+  <g id="part-water"><path d="M-1.2 7.6q2.75-2.2 5.5 0t5.5 0 5.5 0 5.5 0 5.5 0V22H-1.2Z"/></g>
+</svg>

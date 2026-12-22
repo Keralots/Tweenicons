@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gift",
+  "title": "Gift",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Wrapped","Open"],
+  "accent": {"dark":"#ff9fc0","light":"#bd3a6c"},
+  "parts": {
+    "lid": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11,"c":1}}},
+    "bow": {"pivot":[2.4,10.8],"pose":{"on":{"r":-11}}},
+    "box": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "ribbon": {"parent":"box","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["box"],"preset":"jiggle","at":0,"ms":640},
+      {"parts":["lid","bow"],"preset":"swing","at":140,"ms":760}
+    ],
+    "off": [
+      {"parts":["lid","bow"],"preset":"slam","at":0,"ms":560},
+      {"parts":["box"],"preset":"snap","at":200,"ms":500}
+    ]
+  }
+}

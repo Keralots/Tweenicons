@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ice-maker",
+  "title": "Ice maker",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "cube-1": {"pivot":[6.4,17.2],"pose":{"on":{"c":1},"off":{"sx":0.84,"sy":0.84}}},
+    "cube-2": {"pivot":[17,17.2],"pose":{"on":{"c":1},"off":{"sx":0.84,"sy":0.84}}},
+    "cube-3": {"pivot":[11.8,7.4],"pose":{"on":{"c":1},"off":{"sx":0.84,"sy":0.84}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cube-1","cube-2","cube-3"],"preset":"drop","at":0,"ms":620,"stagger":150}
+    ],
+    "off": [
+      {"parts":["cube-3","cube-2","cube-1"],"preset":"cool","at":0,"ms":620,"stagger":110}
+    ]
+  }
+}

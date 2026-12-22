@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-toast"><path d="M7.2 13V6.6Q6.2 6 6.2 4.4 6.2 2 8.8 2h6q2.6 0 2.6 2.4 0 1.6-1 2.2V13Z"/></g>
+  <g id="part-lever"><rect x="20.6" y="11" width="2.6" height="2.2" rx="0.8"/></g>
+  <g id="part-body"><path d="M2.2 20.2v-6.4a4.6 4.6 0 0 1 4.6-4.6h9.8a4.6 4.6 0 0 1 4.6 4.6v6.4q0 .8-.8.8H3q-.8 0-.8-.8Z"/><rect x="4.4" y="20.4" width="3" height="2" rx="0.6"/><rect x="16" y="20.4" width="3" height="2" rx="0.6"/></g>
+  <g id="part-glow"><rect x="5.8" y="13" width="11.8" height="1.7" rx="0.8"/><rect x="5.8" y="16.3" width="11.8" height="1.7" rx="0.8"/></g>
+</svg>

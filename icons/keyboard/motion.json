@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "keyboard",
+  "title": "Keyboard",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b79bff","light":"#6a45c4"},
+  "parts": {
+    "body": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "row-1": {"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}},"parent":"body","pivot":[12,12]},
+    "row-2": {"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}},"parent":"body","pivot":[12,12]},
+    "space": {"fill":{"from":"ink","to":"white"},"pose":{"on":{"c":1}},"parent":"body"}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["row-1","row-2"],"preset":"tint","at":120,"ms":420,"stagger":130},
+      {"parts":["space"],"preset":"tint","at":380,"ms":420}
+    ],
+    "off": [
+      {"parts":["space"],"preset":"tint","at":0,"ms":300},
+      {"parts":["row-2","row-1"],"preset":"shade","at":80,"ms":320,"stagger":90},
+      {"parts":["body"],"preset":"drain","at":220,"ms":620}
+    ]
+  }
+}

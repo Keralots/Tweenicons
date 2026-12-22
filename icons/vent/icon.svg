@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><rect x="1.8" y="1.8" width="20.4" height="20.4" rx="3.6"/></g>
+  <g id="part-slat-1"><rect x="5" y="5" width="14" height="2.6" rx="1"/></g>
+  <g id="part-slat-2"><rect x="5" y="8.8" width="14" height="2.6" rx="1"/></g>
+  <g id="part-slat-3"><rect x="5" y="12.6" width="14" height="2.6" rx="1"/></g>
+  <g id="part-slat-4"><rect x="5" y="16.4" width="14" height="2.6" rx="1"/></g>
+</svg>

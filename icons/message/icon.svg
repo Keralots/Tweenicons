@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bubble"><path d="M5.600 2.600h12.800q4 0 4 4v6.600q0 4-4 4h-6l-4.800 4.600q-1.200 1-1.200-.6v-4h-.8q-4 0-4-4V6.600q0-4 4-4Z"/></g>
+  <g id="part-dot-1"><circle cx="7.2" cy="10" r="1.7"/></g>
+  <g id="part-dot-2"><circle cx="12" cy="10" r="1.7"/></g>
+  <g id="part-dot-3"><circle cx="16.8" cy="10" r="1.7"/></g>
+</svg>

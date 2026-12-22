@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-zig-1"><path d="M4.200 5.800 2 8.900l1.900 3.100L2 15.100l2.200 3.100h2.200L4.300 15.100l1.900-3.100-1.900-3.100 2.100-3.100Z"/></g>
+  <g id="part-zig-2"><g transform="matrix(-1 0 0 1 24 0)"><path d="M4.200 5.800 2 8.900l1.900 3.100L2 15.100l2.200 3.100h2.200L4.300 15.100l1.900-3.100-1.900-3.100 2.100-3.100Z"/></g></g>
+  <g id="part-body"><rect x="7.8" y="3.6" width="8.4" height="16.8" rx="2.4"/></g>
+  <g id="part-eye"><circle cx="12" cy="8.4" r="1.7"/></g>
+  <g id="part-line"><rect x="10.3" y="14.8" width="3.4" height="1.7" rx="0.8"/></g>
+</svg>

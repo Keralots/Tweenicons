@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "dimmer",
+  "title": "Dimmer",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "dot-1": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-2": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-3": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-4": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-5": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-6": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "dot-7": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "knob": {"pivot":[12,12.8],"pose":{"on":{"c":1}}},
+    "mark": {"pivot":[12,12.8],"pose":{"off":{"r":-135},"on":{"r":135}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["mark"],"preset":"turn","at":0,"ms":900},
+      {"parts":["dot-1","dot-2","dot-3","dot-4","dot-5","dot-6","dot-7"],"preset":"tint","at":80,"ms":260,"stagger":100},
+      {"parts":["knob"],"preset":"tint","at":200,"ms":600}
+    ],
+    "off": [
+      {"parts":["mark"],"preset":"reset","at":0,"ms":820},
+      {"parts":["dot-7","dot-6","dot-5","dot-4","dot-3","dot-2","dot-1"],"preset":"drain","at":0,"ms":360,"stagger":80},
+      {"parts":["knob"],"preset":"drain","at":200,"ms":620}
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-lid"><rect x="3.4" y="3" width="17.2" height="13" rx="2"/></g>
+  <g id="part-screen"><rect x="5.4" y="5" width="13.2" height="9" rx="0.8"/></g>
+  <g id="part-text"><rect x="7" y="6.8" width="6.4" height="1.7" rx="0.8"/><rect x="7" y="10.2" width="9.8" height="1.7" rx="0.8"/></g>
+  <g id="part-base"><path d="M1.200 17.400h21.600v1q0 2.600-2.600 2.600H3.800q-2.600 0-2.600-2.600Z"/></g>
+</svg>

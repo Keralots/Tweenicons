@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cloud"><path d="M6.4 15.4a4.9 4.9 0 0 1-.5-9.8A6.6 6.6 0 0 1 18.4 6.9a4.3 4.3 0 0 1-.4 8.5Z" transform="translate(1.2 0) scale(.9)"/></g>
+  <g id="part-flake-1"><g transform="rotate(0 5.8 18)"><rect x="5.2" y="15.7" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(60 5.8 18)"><rect x="5.2" y="15.7" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(120 5.8 18)"><rect x="5.2" y="15.7" width="1.2" height="4.6" rx="0.6"/></g></g>
+  <g id="part-flake-2"><g transform="rotate(0 12 20.4)"><rect x="11.4" y="18.099999999999998" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(60 12 20.4)"><rect x="11.4" y="18.099999999999998" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(120 12 20.4)"><rect x="11.4" y="18.099999999999998" width="1.2" height="4.6" rx="0.6"/></g></g>
+  <g id="part-flake-3"><g transform="rotate(0 18.2 18)"><rect x="17.599999999999998" y="15.7" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(60 18.2 18)"><rect x="17.599999999999998" y="15.7" width="1.2" height="4.6" rx="0.6"/></g><g transform="rotate(120 18.2 18)"><rect x="17.599999999999998" y="15.7" width="1.2" height="4.6" rx="0.6"/></g></g>
+</svg>

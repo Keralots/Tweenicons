@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "movie",
+  "title": "Movie",
+  "ha": {"domain":"media_player"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "stick": {"pivot":[3,8.6],"pose":{"playing":{"r":-17,"c":1}}},
+    "stripes": {"parent":"stick","pivot":[3,8.6],"fill":{"from":"ink"}},
+    "board": {"pivot":[12,22],"pose":{"playing":{"c":1}}},
+    "play": {"parent":"board","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["stick"],"preset":"lift-swing","at":0,"ms":700},
+      {"parts":["board"],"preset":"ignite","at":160,"ms":560}
+    ],
+    "idle": [
+      {"parts":["stick"],"preset":"slam","at":0,"ms":460},
+      {"parts":["board"],"preset":"snap","at":220,"ms":560}
+    ]
+  }
+}

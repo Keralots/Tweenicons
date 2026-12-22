@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-wire"><path d="M.8 6.3 1.9 4.8Q12 13 22.1 4.8l1.1 1.5Q12 15.4.8 6.3Z"/></g>
+  <g id="part-bulb-1"><rect x="3" y="7.4" width="2" height="2" rx="0.4"/><ellipse cx="4" cy="11.9" rx="2" ry="2.9"/></g>
+  <g id="part-bulb-2"><rect x="8.4" y="9.7" width="2" height="2" rx="0.4"/><ellipse cx="9.4" cy="14.2" rx="2" ry="2.9"/></g>
+  <g id="part-bulb-3"><rect x="13.6" y="9.7" width="2" height="2" rx="0.4"/><ellipse cx="14.6" cy="14.2" rx="2" ry="2.9"/></g>
+  <g id="part-bulb-4"><rect x="19" y="7.4" width="2" height="2" rx="0.4"/><ellipse cx="20" cy="11.9" rx="2" ry="2.9"/></g>
+</svg>

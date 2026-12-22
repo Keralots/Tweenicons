@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "light-group",
+  "title": "Light group",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "sockets": {},
+    "bulb-1": {"pivot":[6.9,16],"pose":{"on":{"c":1}}},
+    "bulb-2": {"pivot":[17.1,16],"pose":{"on":{"c":1}}},
+    "ray-1": {"pivot":[6.9,9.2],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,9.2],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[17.1,9.2],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bulb-1","bulb-2"],"preset":"ignite","at":0,"ms":520,"stagger":170},
+      {"parts":["ray-1","ray-2","ray-3"],"preset":"shoot","at":320,"ms":440,"stagger":90}
+    ],
+    "off": [
+      {"parts":["ray-3","ray-2","ray-1"],"preset":"retract","at":0,"ms":300,"stagger":50},
+      {"parts":["bulb-2","bulb-1"],"preset":"dim","at":140,"ms":560,"stagger":140}
+    ]
+  }
+}

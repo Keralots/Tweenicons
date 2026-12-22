@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "shield",
+  "title": "Security",
+  "ha": {"domain":"binary_sensor","device_class":"safety"},
+  "states": ["off","on"],
+  "labels": ["Off","Protected"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "shield": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.9,"sy":0.9}}},
+    "tick": {"parent":"shield","pivot":[12,12],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["shield"],"preset":"ignite","at":0,"ms":600},
+      {"parts":["tick"],"preset":"flare","at":260,"ms":480}
+    ],
+    "off": [
+      {"parts":["tick"],"preset":"shade","at":0,"ms":280},
+      {"parts":["shield"],"preset":"drain","at":100,"ms":660}
+    ]
+  }
+}

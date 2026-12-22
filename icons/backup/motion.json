@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "backup",
+  "title": "Backup",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Idle","Running"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "cloud": {"pivot":[12,17],"pose":{"on":{"c":1}}},
+    "arrow": {"pivot":[12.6,15],"parent":"cloud","fill":{"from":"ink"}},
+    "dot-1": {"pivot":[7,21],"pose":{"off":{"a":0,"y":-2,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "dot-2": {"pivot":[12,21],"pose":{"off":{"a":0,"y":-2,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "dot-3": {"pivot":[17,21],"pose":{"off":{"a":0,"y":-2,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cloud"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["arrow"],"preset":"thud","at":100,"ms":560},
+      {"parts":["dot-1","dot-2","dot-3"],"preset":"shoot","at":320,"ms":400,"stagger":110}
+    ],
+    "off": [
+      {"parts":["dot-3","dot-2","dot-1"],"preset":"retract","at":0,"ms":280,"stagger":60},
+      {"parts":["cloud"],"preset":"dim","at":180,"ms":660}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["arrow"],"preset":"thud","at":0,"ms":1500},
+      {"parts":["dot-1","dot-2","dot-3"],"preset":"blink","at":0,"ms":1800,"stagger":300}
+    ]
+  }
+}

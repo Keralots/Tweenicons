@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fingerprint",
+  "title": "Fingerprint",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Locked","Accepted"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "line-1": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "line-2": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "line-3": {"pivot":[12,12],"pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["line-3","line-2","line-1"],"preset":"flare","at":0,"ms":520,"stagger":160}
+    ],
+    "off": [
+      {"parts":["line-1","line-2","line-3"],"preset":"drain","at":0,"ms":560,"stagger":90}
+    ]
+  }
+}
