@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pool-cover",
+  "title": "Pool cover",
+  "ha": {"domain":"cover"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#5cc8f2","light":"#0b73a3"},
+  "parts": {
+    "rim": {},
+    "basin": {"fill":{"from":"ink"}},
+    "wave-1": {"pose":{"closed":{"a":0,"x":3}},"fill":{"from":"accent"}},
+    "wave-2": {"pose":{"closed":{"a":0,"x":3}},"fill":{"from":"accent"}},
+    "sheet": {"pivot":[4.6,12],"pose":{"open":{"sx":0.14}}},
+    "roll": {"pivot":[4.6,12],"pose":{"closed":{"a":0,"sx":0.3},"open":{"c":1}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["sheet"],"preset":"glide","at":0,"ms":860},
+      {"parts":["roll"],"preset":"reveal","at":0,"ms":420},
+      {"parts":["wave-1","wave-2"],"preset":"glide","at":420,"ms":560,"stagger":120}
+    ],
+    "closed": [
+      {"parts":["wave-2","wave-1"],"preset":"shade","at":0,"ms":320,"stagger":50},
+      {"parts":["sheet"],"preset":"pour","at":100,"ms":900},
+      {"parts":["roll"],"preset":"shade","at":760,"ms":340}
+    ]
+  },
+  "loop": {
+    "open": [
+      {"parts":["wave-1","wave-2"],"preset":"breeze","at":0,"ms":3200,"stagger":700}
+    ]
+  }
+}

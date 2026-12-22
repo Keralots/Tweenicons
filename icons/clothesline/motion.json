@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "clothesline",
+  "title": "Clothesline",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Empty","Drying"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "posts": {},
+    "shirt": {"pivot":[9.4,5],"pose":{"off":{"a":0,"y":-2,"sy":0.2}},"fill":{"from":"accent"}},
+    "sock": {"pivot":[17,5],"pose":{"off":{"a":0,"y":-2,"sy":0.2}},"fill":{"from":"#ff9ac4"}},
+    "pegs": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pegs"],"preset":"drop","at":0,"ms":420},
+      {"parts":["shirt","sock"],"preset":"unfold","at":160,"ms":600,"stagger":150}
+    ],
+    "off": [
+      {"parts":["sock","shirt"],"preset":"fold","at":0,"ms":420,"stagger":100},
+      {"parts":["pegs"],"preset":"jiggle","at":200,"ms":420}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["shirt","sock"],"preset":"flicker","at":0,"ms":3200,"stagger":700}
+    ]
+  }
+}

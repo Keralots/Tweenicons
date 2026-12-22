@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-shell"><rect x="1.4" y="4" width="21.2" height="16" rx="2.2"/></g>
+  <g id="part-label"><rect x="3.6" y="6" width="16.8" height="9" rx="1.2"/></g>
+  <g id="part-window"><rect x="5.4" y="8.2" width="13.2" height="5" rx="2.5"/></g>
+  <g id="part-reel-1"><circle cx="8" cy="10.7" r="2.1"/><g transform="rotate(0 8 10.7)"><rect x="7.5" y="8" width="1" height="5.4" rx="0.4"/></g><g transform="rotate(60 8 10.7)"><rect x="7.5" y="8" width="1" height="5.4" rx="0.4"/></g><g transform="rotate(120 8 10.7)"><rect x="7.5" y="8" width="1" height="5.4" rx="0.4"/></g></g>
+  <g id="part-reel-2"><circle cx="16" cy="10.7" r="2.1"/><g transform="rotate(0 16 10.7)"><rect x="15.5" y="8" width="1" height="5.4" rx="0.4"/></g><g transform="rotate(60 16 10.7)"><rect x="15.5" y="8" width="1" height="5.4" rx="0.4"/></g><g transform="rotate(120 16 10.7)"><rect x="15.5" y="8" width="1" height="5.4" rx="0.4"/></g></g>
+  <g id="part-foot"><path d="M7.400 17h9.200l1.200 3H6.200Z"/></g>
+</svg>

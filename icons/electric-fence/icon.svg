@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-posts"><rect x="1.8" y="4" width="2.6" height="18.4" rx="1"/><rect x="19.6" y="4" width="2.6" height="18.4" rx="1"/></g>
+  <g id="part-wires"><rect x="1" y="7" width="22" height="1.6" rx="0.6"/><rect x="1" y="12" width="22" height="1.6" rx="0.6"/><rect x="1" y="17" width="22" height="1.6" rx="0.6"/></g>
+  <g id="part-gap"><path d="M1.2-7.200q.9-.2.6.8L.8-1.600h3q.8 0 .3.700l-5.300 8q-.8.700-.6-.3L-.8 1.600h-3q-.8 0-.3-.7Z" transform="translate(12 12.8) scale(1.62)"/></g>
+  <g id="part-bolt"><path d="M1.2-7.200q.9-.2.6.8L.8-1.600h3q.8 0 .3.700l-5.300 8q-.8.700-.6-.3L-.8 1.600h-3q-.8 0-.3-.7Z" transform="translate(12 12.8) scale(1.2)"/></g>
+  <g id="part-arcs"><circle cx="3.1" cy="7.8" r="2.4"/><circle cx="20.9" cy="7.8" r="2.4"/></g>
+</svg>

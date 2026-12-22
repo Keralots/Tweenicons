@@ -19,7 +19,7 @@ turning off are animated separately.
 - **Easy to contribute, for people and AI agents:** a small, strict format, a
   closed list of motion presets and a validator.
 
-Status: early. The format is a draft; 283 icons so far.
+Status: early. The format is a draft; 373 icons so far.
 
 ## Try it
 
@@ -33,20 +33,35 @@ Needs Node.js 18 or newer.
 ```
 npm install
 npm run check     # validate every icon in icons/ (or: npm run check -- lock)
-npm run build     # rebuild gallery/icons.js from icons/ and presets/
+npm run build     # rebuild gallery/icons.js and the device pack from icons/ and presets/
 npm run render    # frame strips to icons/<id>/preview.png (or: npm run render -- lock)
 npm run demo      # rebuild gallery/demo.gif, the animation at the top of this page
-npm test          # check, fail if gallery/icons.js is out of date, test the device pack
-node tools/pack.js  # build dist/tweenicons.pack for devices (or: node tools/pack.js lock)
+npm test          # check, fail if gallery/icons.js or the device pack is out of date
+npm run pack      # rebuild only the device pack; with ids (npm run pack -- lock) a small one in dist/
 ```
 
 ## Device pack
 
-`dist/tweenicons.pack` is one file with everything a microcontroller player
+[`pack/tweenicons.pack`](pack/tweenicons.pack) is one file with everything a microcontroller player
 needs: the presets, each icon's `motion.json` and an 8-bit alpha (A8) mask of
 every part at 32, 64 and 128 px. Each icon is compressed on its own, so a
-device keeps the whole pack in flash (about 0.5 MB) and unpacks only the icons
+device keeps the whole pack in flash (under 1 MB) and unpacks only the icons
 it shows. The byte layout is in [SPEC.md](SPEC.md), section 5.
+
+### Install on a TouchDeck
+
+In the deck's web portal open **Pages & tiles > Icons > Animated icons** and
+press **Install latest from GitHub**. It takes the pack of the newest release.
+Without internet access, download `pack/tweenicons.pack` from this page and use
+**Upload .pack file** in the same place.
+
+### Making a release
+
+1. Raise `version` in `package.json`, run `npm run build` and `npm test`, commit.
+2. Tag that commit `v<version>` and publish a normal release for the tag, not a
+   draft or pre-release: devices ask GitHub for the latest release.
+3. Never move a published tag. The download network keeps a tag's files for
+   good, so a fix needs a new version.
 
 ## How an icon is made
 

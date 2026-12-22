@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-lamp"><rect x="2.4" y="1.4" width="19.2" height="3.4" rx="1.4"/></g>
+  <g id="part-beams"><rect x="3.5" y="6.2" width="1.8" height="4.2" rx="0.9"/><rect x="7.1" y="6.2" width="1.8" height="4.2" rx="0.9"/><rect x="15.1" y="6.2" width="1.8" height="4.2" rx="0.9"/><rect x="18.7" y="6.2" width="1.8" height="4.2" rx="0.9"/></g>
+  <g id="part-pot"><path d="M7 17.200h10l-1.100 4.600q-.2.800-1 .8H9.100q-.8 0-1-.8Z"/></g>
+  <g id="part-stem"><rect x="11.1" y="10.4" width="1.8" height="7.2" rx="0.8"/></g>
+  <g id="part-leaf-1"><path d="M11.600 14.600q-5 .4-6-4.400 5.400-.6 6 4.400Z"/></g>
+  <g id="part-leaf-2"><path d="M12.400 12.800q5 .4 6-4.400-5.400-.6-6 4.400Z"/></g>
+</svg>

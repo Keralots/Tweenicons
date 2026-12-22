@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-legs"><g transform="rotate(119.055 12 11)"><rect x="11.1" y="10.1" width="14.155" height="1.8" rx="0.9"/></g><g transform="rotate(60.945 12 11)"><rect x="11.1" y="10.1" width="14.155" height="1.8" rx="0.9"/></g><rect x="11.1" y="11" width="1.8" height="8.6" rx="0.8"/></g>
+  <g id="part-shade"><path d="M8.400 1.800h7.200q.8 0 1 .8l1.800 7.600q.2.900-.7.900H6.300q-.9 0-.7-.9L7.400 2.600q.2-.8 1-.8Z"/></g>
+  <g id="part-rays"><rect x="1.2" y="4.6" width="3" height="1.8" rx="0.9"/><rect x="1.8" y="9.2" width="3" height="1.8" rx="0.9"/><rect x="19.8" y="4.6" width="3" height="1.8" rx="0.9"/><rect x="19.2" y="9.2" width="3" height="1.8" rx="0.9"/></g>
+</svg>

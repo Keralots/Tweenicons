@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "vanity-lights",
+  "title": "Mirror lights",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffe08a","light":"#8a6a00"},
+  "parts": {
+    "frame": {},
+    "glass": {"fill":{"from":"ink"}},
+    "shine": {"pivot":[12,11],"pose":{"off":{"sx":0.6,"sy":0.6},"on":{"c":1}}},
+    "bulbs-1": {"pivot":[12,4.8],"pose":{"off":{"sy":0.6},"on":{"c":1}}},
+    "bulbs-2": {"pivot":[12,12],"pose":{"off":{"sy":0.6},"on":{"c":1}}},
+    "bulbs-3": {"pivot":[12,19.2],"pose":{"off":{"sy":0.6},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bulbs-1","bulbs-2","bulbs-3"],"preset":"ignite","at":0,"ms":460,"stagger":130},
+      {"parts":["shine"],"preset":"reveal","at":360,"ms":460}
+    ],
+    "off": [
+      {"parts":["bulbs-3","bulbs-2","bulbs-1"],"preset":"drain","at":0,"ms":480,"stagger":90},
+      {"parts":["shine"],"preset":"cool","at":160,"ms":520}
+    ]
+  }
+}

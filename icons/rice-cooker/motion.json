@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "rice-cooker",
+  "title": "Rice cooker",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "steam-1": {"pivot":[9,7],"pose":{"off":{"a":0,"y":3,"sy":0.3}},"fill":{"from":"accent"}},
+    "steam-2": {"pivot":[15,7],"pose":{"off":{"a":0,"y":3,"sy":0.3}},"fill":{"from":"accent"}},
+    "lid": {"pivot":[4.6,11.4],"pose":{"off":{"y":-0.2},"on":{"y":-1.2,"c":1}}},
+    "pot": {"pose":{"off":{"y":-1}}},
+    "panel": {"pose":{"off":{"y":-1}},"fill":{"from":"ink"}},
+    "light": {"pivot":[12,16.5],"pose":{"off":{"y":-1,"sx":0.6,"sy":0.6},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pot","panel"],"preset":"lower","at":0,"ms":360},
+      {"parts":["light"],"preset":"ignite","at":100,"ms":360},
+      {"parts":["lid"],"preset":"jiggle","at":120,"ms":560},
+      {"parts":["steam-1","steam-2"],"preset":"kindle","at":360,"ms":560,"stagger":140}
+    ],
+    "off": [
+      {"parts":["steam-2","steam-1"],"preset":"ember","at":0,"ms":400,"stagger":60},
+      {"parts":["light"],"preset":"drain","at":100,"ms":420},
+      {"parts":["lid"],"preset":"slam","at":160,"ms":420},
+      {"parts":["pot","panel"],"preset":"hoist","at":320,"ms":420}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["steam-1","steam-2"],"preset":"flicker","at":0,"ms":2400,"stagger":500},
+      {"parts":["lid"],"preset":"thud","at":0,"ms":1200}
+    ]
+  }
+}

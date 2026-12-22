@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-handle"><path d="M6.353 6.603A5.6499999999999995 5.6499999999999995 0 0 1 17.647 6.603A0.85 0.85 0 0 1 15.948 6.662A3.9499999999999997 3.9499999999999997 0 0 0 8.052 6.662A0.85 0.85 0 0 1 6.353 6.603Z"/></g>
+  <g id="part-frame"><rect x="7" y="5.6" width="10" height="2.8" rx="1.1"/><rect x="5.8" y="17.6" width="12.4" height="4.6" rx="1.4"/><rect x="7" y="7.4" width="1.8" height="11"/><rect x="15.2" y="7.4" width="1.8" height="11"/></g>
+  <g id="part-glass"><rect x="8.8" y="8.4" width="6.4" height="9.2"/></g>
+  <g id="part-flame"><path d="M12 9.4q3.04 3.192 3.04 4.712a3.04 2.888 0 0 1 -6.08 0q0 -1.52 3.04 -4.712Z"/></g>
+  <g id="part-rays"><g transform="rotate(-90 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g><g transform="rotate(-62 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g><g transform="rotate(-118 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g><g transform="rotate(90 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g><g transform="rotate(62 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g><g transform="rotate(118 12 13)"><rect x="11.1" y="2.2" width="1.8" height="3" rx="0.9"/></g></g>
+</svg>

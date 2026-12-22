@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "distance",
+  "title": "Distance",
+  "ha": {"domain":"sensor","device_class":"distance"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "left": {"pose":{"idle":{"x":5}}},
+    "right": {"pose":{"idle":{"x":-5}}},
+    "arrow": {"pose":{"idle":{"sx":0.32,"sy":0.6},"changed":{"c":1}}},
+    "ticks": {"pose":{"idle":{"a":0,"sx":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["left","right"],"preset":"split","at":0,"ms":620},
+      {"parts":["arrow"],"preset":"expand","at":60,"ms":640},
+      {"parts":["ticks"],"preset":"reveal","at":420,"ms":380}
+    ],
+    "idle": [
+      {"parts":["ticks"],"preset":"shade","at":0,"ms":240},
+      {"parts":["arrow"],"preset":"join","at":80,"ms":600},
+      {"parts":["left","right"],"preset":"join","at":80,"ms":660}
+    ]
+  }
+}

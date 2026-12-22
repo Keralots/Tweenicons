@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "parcel-locker",
+  "title": "Parcel locker",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Empty","Parcel"],
+  "accent": {"dark":"#e0ad78","light":"#8a5418"},
+  "parts": {
+    "case": {},
+    "cells": {"fill":{"from":"ink"}},
+    "doors": {},
+    "parcel": {"pivot":[16,19],"pose":{"off":{"a":0,"y":-6}},"fill":{"from":"accent"}},
+    "tape": {"pose":{"off":{"a":0,"y":-6}},"fill":{"from":"ink"}},
+    "flap": {"pivot":[19,12],"pose":{"on":{"sx":0.2,"k":14}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flap"],"preset":"swing","at":0,"ms":560},
+      {"parts":["parcel","tape"],"preset":"drop","at":360,"ms":560}
+    ],
+    "off": [
+      {"parts":["parcel","tape"],"preset":"shade","at":0,"ms":300},
+      {"parts":["flap"],"preset":"slam","at":220,"ms":480}
+    ]
+  }
+}

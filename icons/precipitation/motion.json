@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "precipitation",
+  "title": "Rain gauge",
+  "ha": {"domain":"sensor","device_class":"precipitation"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "tube": {},
+    "bore": {"fill":{"from":"ink"}},
+    "water": {"pivot":[12,20.8],"pose":{"idle":{"sy":0.12},"changed":{"c":1}}},
+    "marks": {},
+    "drops": {"pivot":[12,1],"pose":{"idle":{"a":0,"y":-2,"sy":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["drops"],"preset":"drop","at":0,"ms":480},
+      {"parts":["water"],"preset":"pour","at":260,"ms":860}
+    ],
+    "idle": [
+      {"parts":["drops"],"preset":"shade","at":0,"ms":280},
+      {"parts":["water"],"preset":"drain","at":60,"ms":900}
+    ]
+  }
+}

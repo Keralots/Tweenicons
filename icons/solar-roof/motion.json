@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "solar-roof",
+  "title": "Solar roof",
+  "ha": {"domain":"sensor","device_class":"power"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "house": {},
+    "door": {"fill":{"from":"ink"}},
+    "roof": {},
+    "cell-1": {"pivot":[12,11.6],"pose":{"idle":{"sy":0.7},"changed":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "cell-2": {"pivot":[12,11.6],"pose":{"idle":{"sy":0.7},"changed":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "cell-3": {"pivot":[12,11.6],"pose":{"idle":{"sy":0.7},"changed":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "sun": {"pivot":[19.6,3.6],"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3,"x":-2,"y":2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["sun"],"preset":"hoist","at":0,"ms":520},
+      {"parts":["cell-3","cell-2","cell-1"],"preset":"ignite","at":220,"ms":440,"stagger":120}
+    ],
+    "idle": [
+      {"parts":["cell-1","cell-2","cell-3"],"preset":"drain","at":0,"ms":480,"stagger":80},
+      {"parts":["sun"],"preset":"lower","at":200,"ms":520}
+    ]
+  }
+}

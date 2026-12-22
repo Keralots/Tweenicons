@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-steam-1"><path d="M6.2 1.6c1 1.36 1 2.64 0 4s-1 2.64 0 4h1.6c-1 -1.36 -1 -2.64 0 -4s1 -2.64 0 -4Z"/></g>
+  <g id="part-steam-2"><path d="M11.2 0.6c1 1.496 1 2.904 0 4.4s-1 2.904 0 4.4h1.6c-1 -1.496 -1 -2.904 0 -4.4s1 -2.904 0 -4.4Z"/></g>
+  <g id="part-steam-3"><path d="M16.2 1.6c1 1.36 1 2.64 0 4s-1 2.64 0 4h1.6c-1 -1.36 -1 -2.64 0 -4s1 -2.64 0 -4Z"/></g>
+  <g id="part-stones"><circle cx="7.2" cy="13.4" r="2.4"/><circle cx="12" cy="12.6" r="2.7"/><circle cx="16.8" cy="13.4" r="2.4"/></g>
+  <g id="part-stove"><path d="M3.600 14.600h16.800l-1.300 6.400q-.2 1.400-1.600 1.400H6.500q-1.400 0-1.600-1.400Z"/></g>
+  <g id="part-slots"><rect x="7.6" y="16.8" width="1.6" height="3.6" rx="0.7"/><rect x="11.2" y="16.8" width="1.6" height="3.6" rx="0.7"/><rect x="14.8" y="16.8" width="1.6" height="3.6" rx="0.7"/></g>
+</svg>

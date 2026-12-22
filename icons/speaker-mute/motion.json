@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "speaker-mute",
+  "title": "Speaker mute",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "labels": ["Sound on","Muted"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "horn": {},
+    "waves": {"pivot":[14,12],"pose":{"on":{"a":0,"sx":0.3,"sy":0.3}}},
+    "cross": {"pivot":[18.7,12],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3,"r":-45}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["waves"],"preset":"fold","at":0,"ms":340},
+      {"parts":["horn"],"preset":"thud","at":100,"ms":360},
+      {"parts":["cross"],"preset":"flare","at":260,"ms":500}
+    ],
+    "off": [
+      {"parts":["cross"],"preset":"shade","at":0,"ms":260},
+      {"parts":["horn"],"preset":"jiggle","at":100,"ms":420},
+      {"parts":["waves"],"preset":"unfold","at":240,"ms":520}
+    ]
+  }
+}

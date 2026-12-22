@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "light-tiles",
+  "title": "Light tiles",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "tile-1": {"pivot":[12,6.4],"pose":{"off":{"sx":0.92,"sy":0.92},"on":{"c":1}},"fill":{"from":"off","to":"#b9a2ff"}},
+    "tile-2": {"pivot":[6.3,16],"pose":{"off":{"sx":0.92,"sy":0.92},"on":{"c":1}},"fill":{"from":"off","to":"#7fd4ff"}},
+    "tile-3": {"pivot":[17.7,16],"pose":{"off":{"sx":0.92,"sy":0.92},"on":{"c":1}},"fill":{"from":"off","to":"#ff9ac4"}},
+    "core-1": {"pivot":[12,6.4],"pose":{"on":{"a":0,"sx":0.1,"sy":0.1}},"fill":{"from":"ink"}},
+    "core-2": {"pivot":[6.3,16],"pose":{"on":{"a":0,"sx":0.1,"sy":0.1}},"fill":{"from":"ink"}},
+    "core-3": {"pivot":[17.7,16],"pose":{"on":{"a":0,"sx":0.1,"sy":0.1}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["core-1","core-2","core-3"],"preset":"fold","at":0,"ms":420,"stagger":140},
+      {"parts":["tile-1","tile-2","tile-3"],"preset":"ignite","at":60,"ms":480,"stagger":140}
+    ],
+    "off": [
+      {"parts":["tile-3","tile-2","tile-1"],"preset":"drain","at":0,"ms":480,"stagger":110},
+      {"parts":["core-3","core-2","core-1"],"preset":"unfold","at":160,"ms":460,"stagger":110}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["tile-1","tile-2","tile-3"],"preset":"pulse","at":0,"ms":4200,"stagger":700}
+    ]
+  }
+}

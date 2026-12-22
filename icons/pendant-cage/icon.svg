@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cord"><rect x="11.2" y="0.8" width="1.6" height="4"/><rect x="8.4" y="4" width="7.2" height="3.2" rx="1"/></g>
+  <g id="part-halo"><circle cx="12" cy="14.4" r="6.2"/></g>
+  <g id="part-cage"><g transform="rotate(124.077 9 7.8)"><rect x="8.25" y="7.05" width="9.71" height="1.5" rx="0.75"/></g><g transform="rotate(55.923 15 7.8)"><rect x="14.25" y="7.05" width="9.71" height="1.5" rx="0.75"/></g><g transform="rotate(60.255 4.4 14.6)"><rect x="3.65" y="13.85" width="9.562" height="1.5" rx="0.75"/></g><g transform="rotate(119.745 19.6 14.6)"><rect x="18.85" y="13.85" width="9.562" height="1.5" rx="0.75"/></g><g transform="rotate(0 8.4 21.6)"><rect x="7.65" y="20.85" width="8.7" height="1.5" rx="0.75"/></g><g transform="rotate(0 4.4 14.6)"><rect x="3.65" y="13.85" width="16.7" height="1.5" rx="0.75"/></g></g>
+  <g id="part-bulb"><rect x="10.6" y="7" width="2.8" height="3" rx="0.4"/><circle cx="12" cy="12.6" r="3.4"/></g>
+</svg>

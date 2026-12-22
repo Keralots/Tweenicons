@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-reader"><rect x="6.4" y="1.8" width="11.2" height="20.4" rx="2.6"/></g>
+  <g id="part-waves"><path d="M9.587 11.975A3.15 3.15 0 0 1 14.413 11.975A0.75 0.75 0 0 1 13.264 12.939A1.65 1.65 0 0 0 10.736 12.939A0.75 0.75 0 0 1 9.587 11.975Z"/><path d="M7.289 10.047A6.15 6.15 0 0 1 16.711 10.047A0.75 0.75 0 0 1 15.562 11.011A4.65 4.65 0 0 0 8.438 11.011A0.75 0.75 0 0 1 7.289 10.047Z"/><circle cx="12" cy="14.2" r="1.2"/></g>
+  <g id="part-led"><rect x="9" y="4.4" width="6" height="1.9" rx="0.9"/></g>
+  <g id="part-gap"><g transform="rotate(-14 8 15)"><rect x="0.2" y="9.6" width="13.8" height="10" rx="1.8"/></g></g>
+  <g id="part-card"><g transform="rotate(-14 8 15)"><rect x="1.2" y="10.6" width="11.8" height="8" rx="1.2"/></g></g>
+  <g id="part-face"><g transform="rotate(-14 8 15)"><circle cx="4.6" cy="14.2" r="1.7"/><rect x="7.6" y="13" width="3.8" height="1.3" rx="0.6"/><rect x="7.6" y="15.4" width="2.8" height="1.3" rx="0.6"/></g></g>
+</svg>

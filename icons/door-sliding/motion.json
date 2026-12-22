@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "door-sliding",
+  "title": "Sliding door",
+  "ha": {"domain":"cover","device_class":"door"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "rail": {},
+    "light": {"pivot":[19,12],"pose":{"closed":{"a":0,"sx":0.1}},"fill":{"from":"accent"}},
+    "door": {"pose":{"open":{"x":-4.8}}},
+    "pane": {"parent":"door","fill":{"from":"ink"}},
+    "grip": {"parent":"door","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["door"],"preset":"glide","at":0,"ms":780},
+      {"parts":["light"],"preset":"unfold","at":260,"ms":560}
+    ],
+    "closed": [
+      {"parts":["door"],"preset":"latch","at":100,"ms":760},
+      {"parts":["light"],"preset":"fold","at":0,"ms":460}
+    ]
+  }
+}

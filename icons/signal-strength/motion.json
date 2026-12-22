@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "signal-strength",
+  "title": "Signal strength",
+  "ha": {"domain":"sensor","device_class":"signal_strength"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "bar-1": {"pivot":[4,21.4],"pose":{"idle":{},"changed":{"c":1}}},
+    "bar-2": {"pivot":[9.3,21.4],"pose":{"idle":{"sy":0.36170212765957444},"changed":{"c":1}}},
+    "bar-3": {"pivot":[14.6,21.4],"pose":{"idle":{"sy":0.24637681159420288},"changed":{"c":1}}},
+    "bar-4": {"pivot":[19.9,21.4],"pose":{"idle":{"sy":0.18279569892473116},"changed":{"c":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["bar-1","bar-2","bar-3","bar-4"],"preset":"unfold","at":0,"ms":520,"stagger":120}
+    ],
+    "idle": [
+      {"parts":["bar-4","bar-3","bar-2","bar-1"],"preset":"drain","at":0,"ms":560,"stagger":80}
+    ]
+  }
+}

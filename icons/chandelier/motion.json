@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "chandelier",
+  "title": "Chandelier",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd166","light":"#a06800"},
+  "parts": {
+    "stem": {},
+    "arms": {},
+    "cups": {},
+    "flame-1": {"pivot":[4,9.5],"pose":{"off":{"a":0,"sx":0.4,"sy":0.2}},"fill":{"from":"accent"}},
+    "flame-2": {"pivot":[8.6,11.5],"pose":{"off":{"a":0,"sx":0.4,"sy":0.2}},"fill":{"from":"accent"}},
+    "flame-3": {"pivot":[15.4,11.5],"pose":{"off":{"a":0,"sx":0.4,"sy":0.2}},"fill":{"from":"accent"}},
+    "flame-4": {"pivot":[20,9.5],"pose":{"off":{"a":0,"sx":0.4,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flame-2","flame-3","flame-1","flame-4"],"preset":"kindle","at":0,"ms":560,"stagger":130},
+      {"parts":["stem"],"preset":"jiggle","at":0,"ms":420}
+    ],
+    "off": [
+      {"parts":["flame-4","flame-1","flame-3","flame-2"],"preset":"ember","at":0,"ms":420,"stagger":90}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame-1","flame-2","flame-3","flame-4"],"preset":"flicker","at":0,"ms":2200,"stagger":330}
+    ]
+  }
+}

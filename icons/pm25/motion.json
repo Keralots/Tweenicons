@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pm25",
+  "title": "Fine particles",
+  "ha": {"domain":"sensor","device_class":"pm25"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "handle": {},
+    "ring": {"pivot":[10.4,10.4],"pose":{"changed":{"c":1}}},
+    "glass": {"fill":{"from":"ink"}},
+    "few": {"pose":{"changed":{"x":-2.8,"y":1.6}}},
+    "dust-1": {"pivot":[8,6.8],"pose":{"idle":{"a":0,"x":-3.8400000000000007,"y":-5.760000000000002,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "dust-2": {"pivot":[13,7.8],"pose":{"idle":{"a":0,"x":4.159999999999999,"y":-4.160000000000001,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "dust-3": {"pivot":[13.6,12.4],"pose":{"idle":{"a":0,"x":5.119999999999999,"y":3.2,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "dust-4": {"pivot":[9.8,14.2],"pose":{"idle":{"a":0,"x":-0.9599999999999995,"y":6.079999999999998,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["few"],"preset":"glide","at":0,"ms":480},
+      {"parts":["ring"],"preset":"tint","at":100,"ms":460},
+      {"parts":["dust-1","dust-2","dust-3","dust-4"],"preset":"collect","at":160,"ms":560,"stagger":80}
+    ],
+    "idle": [
+      {"parts":["dust-4","dust-3","dust-2","dust-1"],"preset":"shade","at":0,"ms":320,"stagger":50},
+      {"parts":["ring"],"preset":"drain","at":120,"ms":560},
+      {"parts":["few"],"preset":"reset","at":200,"ms":560}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["dust-1","dust-3","dust-2","dust-4"],"preset":"breeze","at":0,"ms":3600,"stagger":500}
+    ]
+  }
+}

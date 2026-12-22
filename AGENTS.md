@@ -46,6 +46,8 @@ order and do not skip the checks.
   still reads in the `once` and `off` modes (SPEC 4.1). `npm run check` fails
   below 4%.
 - `states` are the words Home Assistant sends (`closed` / `open` for a cover).
+- Centre the rest pose in the 24 x 24 box. A part that makes room for something
+  new moves aside in the active state only.
 - Add a `loop` only to things that keep doing something.
 - Colour should follow motion (`c` animated by a step), not switch at once.
 - Never invent a preset inside an icon. A new preset is a separate pull

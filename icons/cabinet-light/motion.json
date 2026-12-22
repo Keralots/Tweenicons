@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cabinet-light",
+  "title": "Under-cabinet light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd166","light":"#a06800"},
+  "parts": {
+    "cabinets": {},
+    "grips": {"fill":{"from":"ink"}},
+    "strip": {"pivot":[12,11],"pose":{"on":{"c":1}}},
+    "wash": {"pivot":[12,12.8],"pose":{"off":{"a":0,"sy":0.08}},"fill":{"from":"accent"}},
+    "counter": {},
+    "gap": {"fill":{"from":"ink"}},
+    "mug": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["strip"],"preset":"ignite","at":0,"ms":440},
+      {"parts":["wash"],"preset":"pour","at":220,"ms":540}
+    ],
+    "off": [
+      {"parts":["wash"],"preset":"roll-up","at":0,"ms":400},
+      {"parts":["strip"],"preset":"drain","at":200,"ms":600}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-case"><rect x="2" y="2" width="20" height="20" rx="2.2"/></g>
+  <g id="part-cells"><rect x="4" y="4" width="6.6" height="7.2" rx="0.6"/><rect x="4" y="12.8" width="6.6" height="7.2" rx="0.6"/><rect x="12.2" y="4" width="7.8" height="16" rx="0.6"/></g>
+  <g id="part-doors"><rect x="5" y="5" width="4.6" height="5.2" rx="0.4"/><rect x="5" y="13.8" width="4.6" height="5.2" rx="0.4"/></g>
+  <g id="part-parcel"><rect x="13.2" y="12.2" width="5.8" height="6.8" rx="0.6"/></g>
+  <g id="part-tape"><rect x="15.2" y="12.2" width="1.8" height="2.8"/></g>
+  <g id="part-flap"><rect x="13.2" y="5" width="5.8" height="14" rx="0.4"/></g>
+</svg>

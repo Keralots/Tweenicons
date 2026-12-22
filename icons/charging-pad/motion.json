@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "charging-pad",
+  "title": "Charging pad",
+  "ha": {"domain":"binary_sensor","device_class":"battery_charging"},
+  "states": ["off","on"],
+  "labels": ["Idle","Charging"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "pad": {},
+    "waves": {"pivot":[12,17],"pose":{"off":{"a":0,"sx":0.2}},"fill":{"from":"accent"}},
+    "phone": {"pivot":[12,15],"pose":{"off":{"y":2.6},"on":{"c":1}}},
+    "screen": {"parent":"phone","fill":{"from":"ink"}},
+    "bolt": {"pivot":[12,8.4],"parent":"phone","pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["phone"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["waves"],"preset":"shoot","at":300,"ms":420},
+      {"parts":["bolt"],"preset":"slam","at":420,"ms":440}
+    ],
+    "off": [
+      {"parts":["bolt"],"preset":"shade","at":0,"ms":240},
+      {"parts":["waves"],"preset":"retract","at":40,"ms":300},
+      {"parts":["phone"],"preset":"lower","at":160,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bolt"],"preset":"blink","at":0,"ms":3800}
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pendant-cage",
+  "title": "Cage pendant",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffbf5e","light":"#a35c00"},
+  "parts": {
+    "cord": {},
+    "halo": {"pivot":[12,14.4],"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "cage": {},
+    "bulb": {"pivot":[12,7.4],"pose":{"off":{"sx":0.75,"sy":0.75},"on":{"c":1}},"fill":{"from":"off","to":"white"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cord"],"preset":"jiggle","at":0,"ms":460},
+      {"parts":["bulb"],"preset":"ignite","at":100,"ms":480},
+      {"parts":["halo"],"preset":"flare","at":300,"ms":560}
+    ],
+    "off": [
+      {"parts":["halo"],"preset":"bank","at":0,"ms":480},
+      {"parts":["bulb"],"preset":"drain","at":160,"ms":600}
+    ]
+  }
+}

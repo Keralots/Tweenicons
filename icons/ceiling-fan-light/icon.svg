@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-rod"><rect x="11" y="1" width="2" height="5"/><rect x="8.4" y="5" width="7.2" height="3.2" rx="1.2"/></g>
+  <g id="part-blades"><path d="M8.600 6.200v1.900L2 9.200q-1.200 0-1.200-1t1.200-1.200Z"/><path d="M15.400 6.200v1.900L22 9.200q1.200 0 1.200-1T22 7Z"/></g>
+  <g id="part-globe"><path d="M7.200 9.400h9.600a4.800 4.800 0 0 1-9.600 0Z"/></g>
+  <g id="part-rays"><g transform="rotate(-60 12 9.4)"><rect x="11.05" y="16.2" width="1.9" height="4.4" rx="0.9"/></g><g transform="rotate(-30 12 9.4)"><rect x="11.05" y="16.2" width="1.9" height="4.4" rx="0.9"/></g><g transform="rotate(0 12 9.4)"><rect x="11.05" y="16.2" width="1.9" height="4.4" rx="0.9"/></g><g transform="rotate(30 12 9.4)"><rect x="11.05" y="16.2" width="1.9" height="4.4" rx="0.9"/></g><g transform="rotate(60 12 9.4)"><rect x="11.05" y="16.2" width="1.9" height="4.4" rx="0.9"/></g></g>
+</svg>

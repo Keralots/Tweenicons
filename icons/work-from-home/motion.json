@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "work-from-home",
+  "title": "Work from home",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "roof": {"pose":{"off":{"y":0.6},"on":{"c":1}}},
+    "house": {"pivot":[12,22],"pose":{"off":{"y":0.6},"on":{"a":0,"sx":0.8,"sy":0.8}}},
+    "door": {"pose":{"off":{"y":0.6},"on":{"a":0}},"fill":{"from":"ink"}},
+    "screen": {"pivot":[12,19.2],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"off"}},
+    "view": {"pivot":[12,19.2],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"ink"}},
+    "work": {"pivot":[8.4,15],"pose":{"off":{"a":0,"sx":0.2}},"fill":{"from":"accent"}},
+    "deck": {"pose":{"off":{"a":0,"sx":0.5}},"fill":{"from":"off"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["roof"],"preset":"ignite","at":0,"ms":460},
+      {"parts":["house","door"],"preset":"fold","at":0,"ms":380},
+      {"parts":["deck"],"preset":"unfold","at":200,"ms":420},
+      {"parts":["screen","view"],"preset":"unfold","at":280,"ms":500},
+      {"parts":["work"],"preset":"pour","at":560,"ms":420}
+    ],
+    "off": [
+      {"parts":["work"],"preset":"shade","at":0,"ms":200},
+      {"parts":["view","screen"],"preset":"fold","at":60,"ms":400},
+      {"parts":["deck"],"preset":"shade","at":200,"ms":300},
+      {"parts":["house","door"],"preset":"unfold","at":340,"ms":500},
+      {"parts":["roof"],"preset":"drain","at":200,"ms":600}
+    ]
+  }
+}

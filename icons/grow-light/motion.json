@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "grow-light",
+  "title": "Grow light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ddc7a","light":"#22801b"},
+  "parts": {
+    "lamp": {"pose":{"on":{"c":1}},"fill":{"from":"off","to":"#c49bff"}},
+    "beams": {"pivot":[12,6],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"#c49bff"}},
+    "pot": {},
+    "stem": {"pivot":[12,17.4],"pose":{"off":{"sy":0.65},"on":{"c":1}}},
+    "leaf-1": {"pivot":[11.6,14.6],"pose":{"off":{"sx":0.65,"sy":0.65,"y":1},"on":{"c":1}}},
+    "leaf-2": {"pivot":[12.4,12.8],"pose":{"off":{"sx":0.65,"sy":0.65,"y":2},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lamp"],"preset":"ignite","at":0,"ms":420},
+      {"parts":["beams"],"preset":"pour","at":200,"ms":420},
+      {"parts":["stem"],"preset":"unfold","at":320,"ms":520},
+      {"parts":["leaf-1","leaf-2"],"preset":"unfold","at":380,"ms":560,"stagger":90}
+    ],
+    "off": [
+      {"parts":["beams"],"preset":"roll-up","at":0,"ms":320},
+      {"parts":["leaf-2","leaf-1"],"preset":"cool","at":100,"ms":620,"stagger":60},
+      {"parts":["stem"],"preset":"cool","at":100,"ms":620},
+      {"parts":["lamp"],"preset":"drain","at":160,"ms":520}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["leaf-1","leaf-2"],"preset":"flicker","at":0,"ms":3600,"stagger":500}
+    ]
+  }
+}

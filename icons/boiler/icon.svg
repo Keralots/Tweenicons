@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pipes"><rect x="6.6" y="17" width="1.9" height="5.4" rx="0.6"/><rect x="11.05" y="17" width="1.9" height="5.4" rx="0.6"/><rect x="15.5" y="17" width="1.9" height="5.4" rx="0.6"/></g>
+  <g id="part-case"><rect x="4" y="1.6" width="16" height="16.6" rx="2.4"/></g>
+  <g id="part-window"><circle cx="12" cy="9" r="5"/></g>
+  <g id="part-pilot"><circle cx="12" cy="11.2" r="1.1"/></g>
+  <g id="part-flame"><path d="M12 5q3.28 3.444 3.28 5.084a3.28 3.116 0 0 1 -6.56 0q0 -1.64 3.28 -5.084Z"/></g>
+  <g id="part-core"><path d="M12.2 9.3q1.48 1.554 1.48 2.294a1.48 1.406 0 0 1 -2.96 0q0 -0.74 1.48 -2.294Z"/></g>
+  <g id="part-panel"><rect x="8" y="15.2" width="8" height="1.4" rx="0.7"/></g>
+</svg>

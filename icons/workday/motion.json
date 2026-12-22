@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "workday",
+  "title": "Workday",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Day off","Workday"],
+  "accent": {"dark":"#d9a066","light":"#8a5418"},
+  "parts": {
+    "paper": {"pose":{"off":{"a":0,"y":6}},"fill":{"from":"off"}},
+    "lines": {"pose":{"off":{"a":0,"y":6}},"fill":{"from":"ink"}},
+    "handle": {"pivot":[12,8],"pose":{"on":{"a":0,"y":3}}},
+    "case": {"pivot":[12,21.6],"pose":{"on":{"sy":0.8,"c":1}}},
+    "seam": {"parent":"case","fill":{"from":"ink"}},
+    "clasp": {"parent":"case"}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["handle"],"preset":"fold","at":0,"ms":320},
+      {"parts":["case"],"preset":"ignite","at":60,"ms":480},
+      {"parts":["paper","lines"],"preset":"hoist","at":260,"ms":560}
+    ],
+    "off": [
+      {"parts":["lines","paper"],"preset":"lower","at":0,"ms":420},
+      {"parts":["case"],"preset":"swing","at":160,"ms":520},
+      {"parts":["handle"],"preset":"unfold","at":320,"ms":440}
+    ]
+  }
+}

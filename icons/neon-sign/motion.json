@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "neon-sign",
+  "title": "Neon sign",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff7ab8","light":"#b8286e"},
+  "parts": {
+    "chains": {},
+    "board": {},
+    "face": {"fill":{"from":"ink"}},
+    "glass": {"pivot":[12,17.8],"pose":{"off":{"sx":0.8,"sy":0.8},"on":{"c":1}}},
+    "spark": {"pivot":[12,14],"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}},"fill":{"from":"#7fe3ff"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["board"],"preset":"jiggle","at":0,"ms":420},
+      {"parts":["chains"],"preset":"thud","at":0,"ms":420},
+      {"parts":["glass"],"preset":"flare","at":120,"ms":600},
+      {"parts":["spark"],"preset":"flare","at":520,"ms":420}
+    ],
+    "off": [
+      {"parts":["spark"],"preset":"shade","at":0,"ms":220},
+      {"parts":["glass"],"preset":"bank","at":80,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["glass"],"preset":"blink","at":0,"ms":5200},
+      {"parts":["spark"],"preset":"blink","at":0,"ms":2600}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "blind-vertical",
+  "title": "Vertical blind",
+  "ha": {"domain":"cover","device_class":"blind"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "sun": {"pivot":[15.6,12.6],"pose":{"closed":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "strip-1": {"pivot":[2.7,12],"pose":{"open":{"x":0,"sx":0.5,"c":1}}},
+    "strip-2": {"pivot":[5.85,12],"pose":{"open":{"x":-2.25,"sx":0.5,"c":1}}},
+    "strip-3": {"pivot":[9,12],"pose":{"open":{"x":-4.5,"sx":0.5,"c":1}}},
+    "strip-4": {"pivot":[12.149999999999999,12],"pose":{"open":{"x":-6.75,"sx":0.5,"c":1}}},
+    "strip-5": {"pivot":[15.3,12],"pose":{"open":{"x":-9,"sx":0.5,"c":1}}},
+    "strip-6": {"pivot":[18.45,12],"pose":{"open":{"x":-11.25,"sx":0.5,"c":1}}},
+    "rail": {}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["strip-1","strip-2","strip-3","strip-4","strip-5","strip-6"],"preset":"glide","at":0,"ms":620,"stagger":40},
+      {"parts":["sun"],"preset":"flare","at":480,"ms":520}
+    ],
+    "closed": [
+      {"parts":["sun"],"preset":"shade","at":0,"ms":260},
+      {"parts":["strip-6","strip-5","strip-4","strip-3","strip-2","strip-1"],"preset":"reset","at":140,"ms":680,"stagger":40}
+    ]
+  }
+}

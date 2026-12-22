@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "badge-reader",
+  "title": "Badge reader",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["No card","Card read"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "reader": {"pose":{"on":{"x":4.6}}},
+    "waves": {"parent":"reader","fill":{"from":"ink"}},
+    "led": {"parent":"reader","pose":{"on":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "gap": {"pose":{"off":{"a":0,"x":-5}},"fill":{"from":"ink"}},
+    "card": {"pose":{"off":{"a":0,"x":-5}},"fill":{"from":"accent"}},
+    "face": {"parent":"card","pose":{"off":{"a":0}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["reader"],"preset":"glide","at":0,"ms":460},
+      {"parts":["gap","card"],"preset":"glide","at":140,"ms":560},
+      {"parts":["face"],"preset":"reveal","at":260,"ms":400},
+      {"parts":["led"],"preset":"ignite","at":640,"ms":360}
+    ],
+    "off": [
+      {"parts":["led"],"preset":"dim","at":0,"ms":300},
+      {"parts":["face"],"preset":"shade","at":0,"ms":200},
+      {"parts":["card","gap"],"preset":"retract","at":60,"ms":420},
+      {"parts":["reader"],"preset":"reset","at":240,"ms":560}
+    ]
+  }
+}

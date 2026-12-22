@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gate-sliding",
+  "title": "Sliding gate",
+  "ha": {"domain":"cover","device_class":"gate"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "gate": {"clip":[4.2,0,15.4,24],"pose":{"open":{"x":11.4,"c":1}}},
+    "arrow": {"pivot":[6,12.3],"pose":{"closed":{"a":0,"x":-3,"sx":0.3}},"fill":{"from":"accent"}},
+    "posts": {},
+    "ground": {}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["gate"],"preset":"glide","at":0,"ms":900},
+      {"parts":["arrow"],"preset":"shoot","at":560,"ms":420}
+    ],
+    "closed": [
+      {"parts":["arrow"],"preset":"shade","at":0,"ms":260},
+      {"parts":["gate"],"preset":"latch","at":140,"ms":900}
+    ]
+  }
+}

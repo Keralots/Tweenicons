@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><path d="M3.600 1.600h16.800q1.200 0 1.200 1.200v19.600H2.400V2.800q0-1.200 1.200-1.200Z"/></g>
+  <g id="part-hall"><rect x="4.2" y="3.4" width="15.6" height="19"/></g>
+  <g id="part-glow"><path d="M8 22.400V7.400a4 4 0 0 1 8 0v15Z"/></g>
+  <g id="part-leaf-1"><rect x="4.6" y="3.8" width="7.1" height="18.2" rx="0.4"/></g>
+  <g id="part-leaf-2"><rect x="12.3" y="3.8" width="7.1" height="18.2" rx="0.4"/></g>
+  <g id="part-knobs-1"><circle cx="10.2" cy="13" r="1"/></g>
+  <g id="part-knobs-2"><circle cx="13.8" cy="13" r="1"/></g>
+</svg>

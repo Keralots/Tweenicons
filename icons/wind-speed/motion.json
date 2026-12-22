@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wind-speed",
+  "title": "Wind speed",
+  "ha": {"domain":"sensor","device_class":"wind_speed"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "cups": {"pivot":[12,12],"symmetry":120,"pose":{"changed":{"c":1}}},
+    "hub": {},
+    "trail": {"symmetry":120,"pose":{"idle":{"a":0,"sx":0.7,"sy":0.7}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["cups"],"preset":"spin-up","at":0,"ms":1000},
+      {"parts":["trail"],"preset":"reveal","at":420,"ms":460}
+    ],
+    "idle": [
+      {"parts":["trail"],"preset":"shade","at":0,"ms":300},
+      {"parts":["cups"],"preset":"spin-down","at":0,"ms":1100}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["cups","trail"],"preset":"spin","at":0,"ms":2400,"ease":"linear"}
+    ]
+  }
+}

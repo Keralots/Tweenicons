@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "soil-moisture",
+  "title": "Soil moisture",
+  "ha": {"domain":"sensor","device_class":"moisture"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fc3ff","light":"#1a6fb8"},
+  "parts": {
+    "soil": {},
+    "holes": {"fill":{"from":"ink"}},
+    "probe": {"pose":{"idle":{"y":-1.4},"changed":{"c":1}}},
+    "mark": {"pivot":[12,9.4],"parent":"probe","pose":{"idle":{"sx":0.6,"sy":0.6}},"fill":{"from":"ink"}},
+    "wet": {"pivot":[12,16],"pose":{"idle":{"a":0,"y":-2,"sy":0.3}},"fill":{"from":"#1b5f9e"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["probe"],"preset":"drop","at":0,"ms":440},
+      {"parts":["mark"],"preset":"flare","at":220,"ms":440},
+      {"parts":["wet"],"preset":"pour","at":360,"ms":520}
+    ],
+    "idle": [
+      {"parts":["wet"],"preset":"shade","at":0,"ms":320},
+      {"parts":["mark"],"preset":"cool","at":80,"ms":400},
+      {"parts":["probe"],"preset":"release","at":160,"ms":640}
+    ]
+  }
+}

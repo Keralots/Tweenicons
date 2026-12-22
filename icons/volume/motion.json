@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "volume",
+  "title": "Volume",
+  "ha": {"domain":"sensor","device_class":"volume"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "jug": {},
+    "bore": {"fill":{"from":"ink"}},
+    "liquid": {"pivot":[11.5,19.8],"pose":{"idle":{"sy":0.14},"changed":{"c":1}}},
+    "marks": {}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["liquid"],"preset":"pour","at":0,"ms":860}
+    ],
+    "idle": [
+      {"parts":["liquid"],"preset":"drain","at":0,"ms":900}
+    ]
+  }
+}

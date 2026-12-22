@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "party-mode",
+  "title": "Party mode",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9ac4","light":"#b83a74"},
+  "parts": {
+    "cone": {"pivot":[4,20],"pose":{"off":{"x":3.4,"y":-3.4},"on":{"c":1}}},
+    "stripes": {"parent":"cone","fill":{"from":"ink"}},
+    "burst-1": {"pivot":[10,12],"pose":{"off":{"a":0,"x":-4,"y":4,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "burst-2": {"pivot":[14,8],"pose":{"off":{"a":0,"x":-6,"y":6,"sx":0.3,"sy":0.3}},"fill":{"from":"#ffd54f"}},
+    "burst-3": {"pivot":[14,8],"pose":{"off":{"a":0,"x":-6,"y":6,"sx":0.3,"sy":0.3}},"fill":{"from":"#7fd4ff"}},
+    "burst-4": {"pivot":[13.6,10.4],"pose":{"off":{"a":0,"x":-3,"y":3,"sx":0.3,"sy":0.3}},"fill":{"from":"#9be36f"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["cone"],"preset":"press","at":0,"ms":440},
+      {"parts":["burst-4","burst-1","burst-2","burst-3"],"preset":"shoot","at":240,"ms":520,"stagger":70}
+    ],
+    "off": [
+      {"parts":["burst-3","burst-2","burst-1","burst-4"],"preset":"shade","at":0,"ms":340,"stagger":40},
+      {"parts":["cone"],"preset":"reset","at":180,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["burst-1","burst-2","burst-3","burst-4"],"preset":"blink","at":0,"ms":2600,"stagger":420}
+    ]
+  }
+}

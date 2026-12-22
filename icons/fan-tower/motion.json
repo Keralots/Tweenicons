@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fan-tower",
+  "title": "Tower fan",
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "base": {},
+    "tower": {"pivot":[12,20],"pose":{"on":{"c":1}}},
+    "grille": {"parent":"tower","fill":{"from":"ink"}},
+    "air-1": {"pivot":[18,10],"pose":{"off":{"a":0,"x":-3,"sx":0.4}},"fill":{"from":"accent"}},
+    "air-2": {"pivot":[6,10],"pose":{"off":{"a":0,"x":3,"sx":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tower"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["air-1","air-2"],"preset":"shoot","at":300,"ms":440}
+    ],
+    "off": [
+      {"parts":["air-1","air-2"],"preset":"retract","at":0,"ms":320},
+      {"parts":["tower"],"preset":"drain","at":140,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["air-1","air-2"],"preset":"breeze","at":0,"ms":2200,"stagger":1000}
+    ]
+  }
+}

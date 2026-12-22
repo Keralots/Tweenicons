@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "greenhouse",
+  "title": "Greenhouse",
+  "ha": {"domain":"binary_sensor","device_class":"opening"},
+  "states": ["off","on"],
+  "labels": ["Closed","Open"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "shell": {},
+    "glass": {"fill":{"from":"ink"}},
+    "bars": {},
+    "plant": {"pivot":[12,20.4],"pose":{"off":{"sx":0.66,"sy":0.66},"on":{"c":1}}},
+    "vent": {"pivot":[12,3.2],"pose":{"on":{"r":-30,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["vent"],"preset":"hoist","at":0,"ms":660},
+      {"parts":["plant"],"preset":"unfold","at":240,"ms":640}
+    ],
+    "off": [
+      {"parts":["plant"],"preset":"cool","at":0,"ms":620},
+      {"parts":["vent"],"preset":"slam","at":220,"ms":480}
+    ]
+  }
+}

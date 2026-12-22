@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cords"><rect x="6" y="1" width="1.5" height="7"/><rect x="16.5" y="1" width="1.5" height="7"/></g>
+  <g id="part-bar"><rect x="1.6" y="7" width="20.8" height="4" rx="1.6"/></g>
+  <g id="part-wash"><g transform="rotate(14 4.4 13)"><rect x="3.45" y="13" width="1.9" height="5" rx="0.9"/></g><g transform="rotate(7 8.2 13)"><rect x="7.25" y="13" width="1.9" height="7" rx="0.9"/></g><g transform="rotate(0 12 13)"><rect x="11.05" y="13" width="1.9" height="8.4" rx="0.9"/></g><g transform="rotate(-7 15.8 13)"><rect x="14.85" y="13" width="1.9" height="7" rx="0.9"/></g><g transform="rotate(-14 19.6 13)"><rect x="18.65" y="13" width="1.9" height="5" rx="0.9"/></g></g>
+</svg>

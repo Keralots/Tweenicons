@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-posts"><rect x="1.2" y="1.8" width="2.4" height="20.6" rx="1"/><rect x="20.4" y="1.8" width="2.4" height="20.6" rx="1"/><rect x="2" y="3.6" width="20" height="1.6"/></g>
+  <g id="part-shirt"><path d="M7.200 5.600h1.200q1 1.300 2 0h1.200l2.600 2-1.500 2.300-.9-.6v5.900H7V9.300l-.9.6-1.500-2.300Z"/></g>
+  <g id="part-sock"><path d="M15.400 5.600h3.200v6.400l-1.400 3.200q-.7 1.400-2.400.9-1.700-.6-1-2.200l1.600-2.700Z"/></g>
+  <g id="part-pegs"><rect x="6.4" y="2.6" width="1.2" height="3.6" rx="0.5"/><rect x="11.2" y="2.6" width="1.2" height="3.6" rx="0.5"/><rect x="16.4" y="2.6" width="1.2" height="3.6" rx="0.5"/></g>
+</svg>

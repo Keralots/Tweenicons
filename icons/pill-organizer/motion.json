@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pill-organizer",
+  "title": "Pill organizer",
+  "ha": {"domain":"input_boolean"},
+  "states": ["off","on"],
+  "labels": ["Closed","Taken"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "tray": {"pose":{"off":{"y":-3}}},
+    "cells": {"pose":{"off":{"y":-3}},"fill":{"from":"ink"}},
+    "lid-1": {"pose":{"off":{"y":-3}}},
+    "pill": {"pivot":[12,7],"pose":{"off":{"a":0,"y":8,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "split": {"pivot":[12,7],"pose":{"off":{"a":0,"y":8,"sx":0.4,"sy":0.4}},"fill":{"from":"off"}},
+    "lid-2": {"pivot":[12,13.5],"pose":{"off":{"y":-3},"on":{"a":0,"sy":0.2,"y":-1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tray","cells","lid-1"],"preset":"lower","at":0,"ms":400},
+      {"parts":["lid-2"],"preset":"fold","at":60,"ms":420},
+      {"parts":["pill","split"],"preset":"hoist","at":260,"ms":600}
+    ],
+    "off": [
+      {"parts":["pill","split"],"preset":"drop","at":0,"ms":420},
+      {"parts":["lid-2"],"preset":"slam","at":340,"ms":420},
+      {"parts":["tray","cells","lid-1"],"preset":"hoist","at":200,"ms":480}
+    ]
+  }
+}

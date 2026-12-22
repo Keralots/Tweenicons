@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "data-rate",
+  "title": "Data rate",
+  "ha": {"domain":"sensor","device_class":"data_rate"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "up": {"pivot":[7.3,22],"pose":{"idle":{"sy":0.6},"changed":{"c":1}}},
+    "down": {"pivot":[16.7,2],"pose":{"idle":{"sy":0.6},"changed":{"c":1}},"fill":{"from":"off","to":"#ffb35c"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["up"],"preset":"unfold","at":0,"ms":560},
+      {"parts":["down"],"preset":"unfold","at":140,"ms":560}
+    ],
+    "idle": [
+      {"parts":["down"],"preset":"drain","at":0,"ms":520},
+      {"parts":["up"],"preset":"drain","at":120,"ms":560}
+    ]
+  }
+}

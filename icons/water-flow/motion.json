@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-flow",
+  "title": "Water flow",
+  "ha": {"domain":"sensor","device_class":"volume_flow_rate"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "pipe": {},
+    "bore": {"fill":{"from":"ink"}},
+    "flow-1": {"pivot":[7.4,12],"pose":{"idle":{"a":0,"x":-4,"sx":0.5}},"fill":{"from":"accent"}},
+    "flow-2": {"pivot":[12,12],"pose":{"idle":{"a":0,"x":-4,"sx":0.5}},"fill":{"from":"accent"}},
+    "flow-3": {"pivot":[16.6,12],"pose":{"idle":{"a":0,"x":-4,"sx":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["pipe"],"preset":"thud","at":0,"ms":360},
+      {"parts":["flow-1","flow-2","flow-3"],"preset":"glide","at":120,"ms":520,"stagger":120}
+    ],
+    "idle": [
+      {"parts":["flow-3","flow-2","flow-1"],"preset":"shade","at":0,"ms":380,"stagger":80},
+      {"parts":["pipe"],"preset":"jiggle","at":160,"ms":460}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["flow-1","flow-2","flow-3"],"preset":"blink","at":0,"ms":2400,"stagger":260}
+    ]
+  }
+}

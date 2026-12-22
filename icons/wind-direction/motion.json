@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wind-direction",
+  "title": "Wind direction",
+  "ha": {"domain":"sensor","device_class":"wind_direction"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "mast": {},
+    "vane": {"pivot":[12,8.6],"pose":{"idle":{"sx":-0.82},"changed":{"c":1}}},
+    "air": {"pivot":[12,16],"pose":{"idle":{"a":0,"x":-3,"sx":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["vane"],"preset":"swing","at":0,"ms":860},
+      {"parts":["air"],"preset":"glide","at":420,"ms":480}
+    ],
+    "idle": [
+      {"parts":["air"],"preset":"shade","at":0,"ms":280},
+      {"parts":["vane"],"preset":"release","at":100,"ms":860}
+    ]
+  }
+}

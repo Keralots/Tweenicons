@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "valve-wheel",
+  "title": "Valve wheel",
+  "ha": {"domain":"valve","device_class":"water"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "pipe": {},
+    "gap": {"fill":{"from":"ink"}},
+    "wheel": {"pivot":[12,8.6],"pose":{"open":{"r":180,"c":1}}},
+    "cap": {},
+    "flow": {"pivot":[12,19],"pose":{"closed":{"a":0,"x":-2}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["wheel"],"preset":"turn","at":0,"ms":820},
+      {"parts":["flow"],"preset":"reveal","at":480,"ms":420}
+    ],
+    "closed": [
+      {"parts":["flow"],"preset":"shade","at":0,"ms":280},
+      {"parts":["wheel"],"preset":"release","at":60,"ms":860}
+    ]
+  }
+}

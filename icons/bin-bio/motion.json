@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "bin-bio",
+  "title": "Organic waste",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Not today","Collection"],
+  "accent": {"dark":"#d19a66","light":"#875020"},
+  "parts": {
+    "item": {"pivot":[13.4,5],"pose":{"off":{"a":0,"y":-3,"sx":0.6,"sy":0.6}},"fill":{"from":"off"}},
+    "body": {"pose":{"on":{"c":1}}},
+    "glyph": {"fill":{"from":"ink"}},
+    "lid": {"pivot":[4,8.6],"pose":{"on":{"r":-47,"sx":0.7,"x":-1.4,"y":0.6,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"swing","at":0,"ms":620},
+      {"parts":["body"],"preset":"ignite","at":60,"ms":480},
+      {"parts":["item"],"preset":"drop","at":320,"ms":520}
+    ],
+    "off": [
+      {"parts":["item"],"preset":"shade","at":0,"ms":260},
+      {"parts":["lid"],"preset":"slam","at":200,"ms":460},
+      {"parts":["body"],"preset":"drain","at":220,"ms":560}
+    ]
+  }
+}

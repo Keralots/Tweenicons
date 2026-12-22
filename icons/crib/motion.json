@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "crib",
+  "title": "Crib",
+  "ha": {"domain":"binary_sensor","device_class":"occupancy"},
+  "states": ["off","on"],
+  "labels": ["Empty","Occupied"],
+  "accent": {"dark":"#8fc4ff","light":"#2a6fbd"},
+  "parts": {
+    "moon": {"pivot":[18,4],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3,"y":3}},"fill":{"from":"accent"}},
+    "back": {},
+    "head": {"pose":{"off":{"a":0,"y":5}},"fill":{"from":"accent"}},
+    "blanket": {"pivot":[15,15.6],"pose":{"off":{"a":0,"y":5,"sy":0.4}},"fill":{"from":"accent"}},
+    "rails": {}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["rails"],"preset":"thud","at":0,"ms":340},
+      {"parts":["head","blanket"],"preset":"hoist","at":80,"ms":560,"stagger":80},
+      {"parts":["moon"],"preset":"flare","at":480,"ms":440}
+    ],
+    "off": [
+      {"parts":["moon"],"preset":"shade","at":0,"ms":260},
+      {"parts":["blanket","head"],"preset":"lower","at":80,"ms":480,"stagger":60}
+    ]
+  }
+}

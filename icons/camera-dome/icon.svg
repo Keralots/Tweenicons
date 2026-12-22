@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-mount"><rect x="2.6" y="3.4" width="18.8" height="3.6" rx="1.5"/></g>
+  <g id="part-dome"><path d="M4.400 8.200h15.200v2.200a7.600 7.600 0 0 1-15.200 0Z"/></g>
+  <g id="part-lens"><circle cx="12" cy="11.8" r="3.7"/></g>
+  <g id="part-glass"><circle cx="12" cy="11.8" r="1.7"/></g>
+  <g id="part-scan"><path d="M19.392 19.21A11.5 11.5 0 0 1 4.608 19.21A0.9 0.9 0 0 1 5.765 17.831A9.7 9.7 0 0 0 18.235 17.831A0.9 0.9 0 0 1 19.392 19.21Z"/></g>
+</svg>

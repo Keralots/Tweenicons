@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "stand-mixer",
+  "title": "Stand mixer",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9ac4","light":"#b83a74"},
+  "parts": {
+    "base": {},
+    "bowl": {"fill":{"from":"off","to":"white"}},
+    "beater": {"pivot":[5.6,7],"pose":{"off":{"r":-26}},"fill":{"from":"off"}},
+    "front": {},
+    "head": {"pivot":[5.6,7],"pose":{"off":{"r":-26},"on":{"c":1}}},
+    "knob": {"parent":"head","fill":{"from":"ink"}},
+    "splash": {"pose":{"off":{"a":0,"y":2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["head","beater"],"preset":"latch","at":0,"ms":560},
+      {"parts":["splash"],"preset":"flare","at":520,"ms":380}
+    ],
+    "off": [
+      {"parts":["splash"],"preset":"shade","at":0,"ms":200},
+      {"parts":["head","beater"],"preset":"hoist","at":120,"ms":720}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["beater"],"preset":"thud","at":0,"ms":420},
+      {"parts":["splash"],"preset":"blink","at":0,"ms":1800}
+    ]
+  }
+}

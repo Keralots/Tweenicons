@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-sun"><circle cx="15.6" cy="12.6" r="3"/><g transform="rotate(0 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g><g transform="rotate(60 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g><g transform="rotate(120 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g><g transform="rotate(180 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g><g transform="rotate(240 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g><g transform="rotate(300 15.6 12.6)"><rect x="14.75" y="6.4" width="1.7" height="2" rx="0.85"/></g></g>
+  <g id="part-strip-1"><rect x="2.7" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-strip-2"><rect x="5.85" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-strip-3"><rect x="9" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-strip-4"><rect x="12.15" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-strip-5"><rect x="15.3" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-strip-6"><rect x="18.45" y="5.8" width="2.8" height="15.8" rx="0.6"/></g>
+  <g id="part-rail"><rect x="1.6" y="2" width="20.8" height="3.2" rx="1.4"/></g>
+</svg>

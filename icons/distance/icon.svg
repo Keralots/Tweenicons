@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-left"><rect x="1.4" y="3" width="2.6" height="18" rx="1"/></g>
+  <g id="part-right"><rect x="20" y="3" width="2.6" height="18" rx="1"/></g>
+  <g id="part-arrow"><path d="M5.400 11.500l3.700-3.300q.8-.6.8.3v2.300h4.200V8.500q0-.9.8-.3l3.700 3.300q.5.500 0 1l-3.700 3.300q-.8.600-.8-.3v-2.300H9.900v2.300q0 .9-.8.300l-3.700-3.300q-.5-.5 0-1Z"/></g>
+  <g id="part-ticks"><rect x="7.2" y="18.2" width="1.6" height="2.8" rx="0.6"/><rect x="11.2" y="18.2" width="1.6" height="2.8" rx="0.6"/><rect x="15.2" y="18.2" width="1.6" height="2.8" rx="0.6"/></g>
+</svg>

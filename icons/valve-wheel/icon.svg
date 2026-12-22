@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pipe"><rect x="1" y="16.6" width="22" height="5" rx="0.6"/><rect x="3" y="15.2" width="2.6" height="7.8" rx="0.8"/><rect x="18.4" y="15.2" width="2.6" height="7.8" rx="0.8"/><rect x="10.8" y="8" width="2.4" height="9"/></g>
+  <g id="part-gap"><circle cx="12" cy="8.6" r="8.4"/></g>
+  <g id="part-wheel"><path d="M12 1.400a7.200 7.200 0 1 1 0 14.400 7.200 7.200 0 0 1 0-14.400Zm0 2.200a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/><g transform="rotate(0 12 8.6)"><rect x="11.1" y="2.6" width="1.8" height="6"/></g><g transform="rotate(120 12 8.6)"><rect x="11.1" y="2.6" width="1.8" height="6"/></g><g transform="rotate(240 12 8.6)"><rect x="11.1" y="2.6" width="1.8" height="6"/></g></g>
+  <g id="part-cap"><circle cx="12" cy="8.6" r="2"/></g>
+  <g id="part-flow"><path d="M5.8500000000000005 17.6h1.2000000000000002l1.35 1.5-1.35 1.5h-1.2000000000000002l1.35-1.5Z"/><path d="M16.05 17.6h1.2000000000000002l1.35 1.5-1.35 1.5h-1.2000000000000002l1.35-1.5Z"/></g>
+</svg>

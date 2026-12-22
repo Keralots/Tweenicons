@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wood-stove",
+  "title": "Wood stove",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "pipe": {},
+    "body": {},
+    "window": {"fill":{"from":"ink"}},
+    "logs": {},
+    "fire": {"pivot":[12,16.6],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"accent"}},
+    "smoke": {"pivot":[8,6],"pose":{"off":{"a":0,"y":2}},"fill":{"from":"off"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["fire"],"preset":"kindle","at":0,"ms":680},
+      {"parts":["smoke"],"preset":"kindle","at":480,"ms":560}
+    ],
+    "off": [
+      {"parts":["smoke"],"preset":"shade","at":0,"ms":340},
+      {"parts":["fire"],"preset":"ember","at":0,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["fire"],"preset":"flicker","at":0,"ms":1500},
+      {"parts":["smoke"],"preset":"flicker","at":0,"ms":2800}
+    ]
+  }
+}

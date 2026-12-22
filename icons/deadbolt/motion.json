@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "deadbolt",
+  "title": "Deadbolt",
+  "ha": {"domain":"lock"},
+  "states": ["locked","unlocked"],
+  "accent": {"dark":"#ffad5c","light":"#b05a00"},
+  "parts": {
+    "keeper": {},
+    "notch": {"fill":{"from":"ink"}},
+    "bolt": {"pose":{"unlocked":{"x":-5.6,"c":1}}},
+    "case": {},
+    "well": {"fill":{"from":"ink"}},
+    "turn": {"pivot":[7.8,12],"pose":{"unlocked":{"r":90,"c":1}}}
+  },
+  "transitions": {
+    "unlocked": [
+      {"parts":["turn"],"preset":"turn","at":0,"ms":520},
+      {"parts":["bolt"],"preset":"glide","at":220,"ms":520}
+    ],
+    "locked": [
+      {"parts":["turn"],"preset":"latch","at":80,"ms":520},
+      {"parts":["bolt"],"preset":"slam","at":160,"ms":460}
+    ]
+  }
+}

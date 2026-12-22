@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pendant-cluster",
+  "title": "Pendant cluster",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffe08a","light":"#8a6a00"},
+  "parts": {
+    "cords": {},
+    "globe-1": {"pivot":[5.2,8],"pose":{"off":{"sx":0.66,"sy":0.66},"on":{"c":1}}},
+    "globe-2": {"pivot":[12,12.1],"pose":{"off":{"sx":0.66,"sy":0.66},"on":{"c":1}}},
+    "globe-3": {"pivot":[18.8,5.199999999999999],"pose":{"off":{"sx":0.66,"sy":0.66},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["globe-3","globe-1","globe-2"],"preset":"ignite","at":0,"ms":480,"stagger":130}
+    ],
+    "off": [
+      {"parts":["globe-2","globe-1","globe-3"],"preset":"drain","at":120,"ms":560,"stagger":80}
+    ]
+  }
+}

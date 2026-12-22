@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "icicle-lights",
+  "title": "Icicle lights",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#7cc7ff","light":"#1f70b4"},
+  "parts": {
+    "cable": {},
+    "strand-1": {"pivot":[3.4,3.4],"pose":{"off":{"sy":0.72,"sx":0.8},"on":{"c":1}}},
+    "strand-2": {"pivot":[7.7,3.4],"pose":{"off":{"sy":0.72,"sx":0.8},"on":{"c":1}}},
+    "strand-3": {"pivot":[12,3.4],"pose":{"off":{"sy":0.72,"sx":0.8},"on":{"c":1}}},
+    "strand-4": {"pivot":[16.3,3.4],"pose":{"off":{"sy":0.72,"sx":0.8},"on":{"c":1}}},
+    "strand-5": {"pivot":[20.6,3.4],"pose":{"off":{"sy":0.72,"sx":0.8},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["strand-1","strand-2","strand-3","strand-4","strand-5"],"preset":"pour","at":0,"ms":560,"stagger":120}
+    ],
+    "off": [
+      {"parts":["strand-5","strand-4","strand-3","strand-2","strand-1"],"preset":"roll-up","at":0,"ms":520,"stagger":70}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["strand-1","strand-3","strand-5","strand-2","strand-4"],"preset":"blink","at":0,"ms":5200,"stagger":600}
+    ]
+  }
+}

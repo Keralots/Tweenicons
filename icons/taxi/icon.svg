@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-sign"><rect x="8.8" y="3.4" width="5.8" height="3.4" rx="0.9"/></g>
+  <g id="part-car"><path d="M1.800 14q0-1.900 1.900-2.300l2.400-.5 2.300-3.300q.8-1.200 2.200-1.200h4.200q1.400 0 2.200 1.200l2.300 3.300 1.300.4q1.600.5 1.600 2.200v3.600q0 1-1 1H2.800q-1 0-1-1Z"/></g>
+  <g id="part-glass"><path d="M9.700 8.500h1.900v2.700H7.900l1.200-2.200q.2-.5.6-.5Z"/><path d="M13.200 8.500h1.900q.4 0 .7.500l1.500 2.200h-4.100Z"/></g>
+  <g id="part-checks"><rect x="3.25" y="12.7" width="1.5" height="1.5"/><rect x="6.25" y="14.2" width="1.5" height="1.5"/><rect x="9.25" y="12.7" width="1.5" height="1.5"/><rect x="12.25" y="14.2" width="1.5" height="1.5"/><rect x="15.25" y="12.7" width="1.5" height="1.5"/><rect x="18.25" y="14.2" width="1.5" height="1.5"/><rect x="4.75" y="14.2" width="1.5" height="1.5"/><rect x="7.75" y="14.2" width="1.5" height="1.5"/><rect x="10.75" y="14.2" width="1.5" height="1.5"/><rect x="13.75" y="14.2" width="1.5" height="1.5"/><rect x="16.75" y="14.2" width="1.5" height="1.5"/></g>
+  <g id="part-arches"><circle cx="6.6" cy="18.2" r="3.3"/><circle cx="17.4" cy="18.2" r="3.3"/></g>
+  <g id="part-wheels"><circle cx="6.6" cy="18.2" r="2.3"/><circle cx="17.4" cy="18.2" r="2.3"/></g>
+  <g id="part-wind"><rect x="0.4" y="5.6" width="4.6" height="1.6" rx="0.8"/><rect x="0.4" y="8.6" width="3" height="1.6" rx="0.8"/></g>
+</svg>

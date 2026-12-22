@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-moon"><path d="M17.200 1.400q.7-.1.4.5a2.700 2.700 0 0 0 3.200 3.700q.7-.1.4.5a3.600 3.600 0 1 1-4-4.700Z"/></g>
+  <g id="part-back"><rect x="1.6" y="5" width="2.4" height="17.4" rx="1"/><rect x="20" y="9" width="2.4" height="13.4" rx="1"/></g>
+  <g id="part-head"><circle cx="8" cy="11.6" r="2.9"/></g>
+  <g id="part-blanket"><path d="M10.600 15.600q0-4.200 4.200-4.200 4.800 0 5.200 4.200Z"/></g>
+  <g id="part-rails"><rect x="1.6" y="13.8" width="20.8" height="2" rx="0.8"/><rect x="1.6" y="19" width="20.8" height="2" rx="0.8"/><rect x="5.65" y="14" width="1.5" height="6"/><rect x="9.25" y="14" width="1.5" height="6"/><rect x="12.85" y="14" width="1.5" height="6"/><rect x="16.45" y="14" width="1.5" height="6"/></g>
+</svg>

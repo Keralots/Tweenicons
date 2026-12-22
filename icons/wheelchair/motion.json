@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "wheelchair",
+  "title": "Wheelchair",
+  "ha": {"domain":"device_tracker"},
+  "states": ["not_home","home"],
+  "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
+  "parts": {
+    "head": {"pose":{"not_home":{"x":1}}},
+    "body": {"pose":{"not_home":{"x":1}}},
+    "wheel": {"pivot":[9.4,17],"pose":{"not_home":{"x":1},"home":{"r":0,"c":1}}},
+    "wind": {"pivot":[4,8],"pose":{"not_home":{"a":0,"x":3,"sx":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "home": [
+      {"parts":["head","body"],"preset":"swing","at":0,"ms":520},
+      {"parts":["wheel"],"preset":"swing","at":0,"ms":520},
+      {"parts":["wind"],"preset":"shoot","at":280,"ms":420}
+    ],
+    "not_home": [
+      {"parts":["wind"],"preset":"retract","at":0,"ms":300},
+      {"parts":["wheel","body","head"],"preset":"reset","at":100,"ms":620}
+    ]
+  }
+}

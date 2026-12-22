@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "blood-glucose",
+  "title": "Blood glucose",
+  "ha": {"domain":"sensor","device_class":"blood_glucose_concentration"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "strip": {"pose":{"idle":{"y":4}}},
+    "drop": {"pivot":[12,8],"pose":{"idle":{"a":0,"y":-3,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "case": {},
+    "screen": {"fill":{"from":"ink"}},
+    "value": {"pivot":[8.6,13.4],"pose":{"idle":{"a":0,"sx":0.2}},"fill":{"from":"accent"}},
+    "key": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["strip"],"preset":"hoist","at":0,"ms":440},
+      {"parts":["drop"],"preset":"drop","at":200,"ms":480},
+      {"parts":["value"],"preset":"pour","at":560,"ms":480}
+    ],
+    "idle": [
+      {"parts":["value"],"preset":"shade","at":0,"ms":280},
+      {"parts":["drop"],"preset":"retract","at":40,"ms":360},
+      {"parts":["strip"],"preset":"lower","at":260,"ms":560}
+    ]
+  }
+}

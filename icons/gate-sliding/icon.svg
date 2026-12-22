@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-gate"><rect x="4" y="6.4" width="16.6" height="2" rx="0.5"/><rect x="4" y="16.6" width="16.6" height="2" rx="0.5"/><rect x="5" y="4.4" width="1.7" height="15.6" rx="0.6"/><rect x="8.2" y="4.4" width="1.7" height="15.6" rx="0.6"/><rect x="11.4" y="4.4" width="1.7" height="15.6" rx="0.6"/><rect x="14.6" y="4.4" width="1.7" height="15.6" rx="0.6"/><rect x="17.8" y="4.4" width="1.7" height="15.6" rx="0.6"/></g>
+  <g id="part-arrow"><path d="M6 11.200h5.400V9.200q0-.8.700-.3l3.600 3q.4.400 0 .8l-3.600 3q-.7.500-.7-.3v-2H6q-.6 0-.6-.6v-1q0-.6.600-.6Z"/></g>
+  <g id="part-posts"><rect x="1.2" y="2.8" width="3.4" height="18.6" rx="1"/><rect x="19.4" y="2.8" width="3.4" height="18.6" rx="1"/></g>
+  <g id="part-ground"><rect x="1.2" y="21" width="21.6" height="1.6" rx="0.7"/></g>
+</svg>

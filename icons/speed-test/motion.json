@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "speed-test",
+  "title": "Speed test",
+  "ha": {"domain":"sensor","device_class":"data_rate"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "track": {},
+    "arc-1": {"pose":{"idle":{"a":0}},"fill":{"from":"#ff7a5c"}},
+    "arc-2": {"pose":{"idle":{"a":0}},"fill":{"from":"#ffcf5a"}},
+    "arc-3": {"pose":{"idle":{"a":0}},"fill":{"from":"accent"}},
+    "needle": {"pivot":[12,14.4],"pose":{"idle":{"r":-96},"changed":{"r":62}}},
+    "value": {"pivot":[12,20.3],"pose":{"idle":{"sx":0.4},"changed":{"c":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["needle"],"preset":"swing","at":0,"ms":900},
+      {"parts":["arc-1","arc-2","arc-3"],"preset":"reveal","at":80,"ms":320,"stagger":200},
+      {"parts":["value"],"preset":"unfold","at":460,"ms":420}
+    ],
+    "idle": [
+      {"parts":["value"],"preset":"cool","at":0,"ms":460},
+      {"parts":["arc-3","arc-2","arc-1"],"preset":"shade","at":60,"ms":320,"stagger":140},
+      {"parts":["needle"],"preset":"reset","at":60,"ms":860}
+    ]
+  }
+}

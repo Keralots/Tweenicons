@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pergola",
+  "title": "Pergola roof",
+  "ha": {"domain":"cover","device_class":"awning"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "blade-1": {"pivot":[4.15,5.2],"pose":{"open":{"r":-58,"c":1}}},
+    "blade-2": {"pivot":[8.15,5.2],"pose":{"open":{"r":-58,"c":1}}},
+    "blade-3": {"pivot":[12.15,5.2],"pose":{"open":{"r":-58,"c":1}}},
+    "blade-4": {"pivot":[16.15,5.2],"pose":{"open":{"r":-58,"c":1}}},
+    "blade-5": {"pivot":[20.15,5.2],"pose":{"open":{"r":-58,"c":1}}},
+    "frame": {},
+    "ray-1": {"pivot":[9.4,11.4],"pose":{"closed":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[13.4,11.4],"pose":{"closed":{"a":0,"sy":0.2}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[17.4,11.4],"pose":{"closed":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["blade-1","blade-2","blade-3","blade-4","blade-5"],"preset":"turn","at":0,"ms":520,"stagger":60},
+      {"parts":["ray-1","ray-2","ray-3"],"preset":"pour","at":460,"ms":420,"stagger":90}
+    ],
+    "closed": [
+      {"parts":["ray-3","ray-2","ray-1"],"preset":"shade","at":0,"ms":280,"stagger":40},
+      {"parts":["blade-1","blade-2","blade-3","blade-4","blade-5"],"preset":"latch","at":200,"ms":560,"stagger":50}
+    ]
+  }
+}

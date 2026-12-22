@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pipe"><rect x="1" y="7.4" width="22" height="9.2" rx="0.6"/><rect x="3" y="5" width="3" height="14" rx="1"/><rect x="18" y="5" width="3" height="14" rx="1"/></g>
+  <g id="part-bore"><rect x="1" y="9.4" width="22" height="5.2"/></g>
+  <g id="part-flow-1"><path d="M5.790000000000001 9.7h1.8399999999999999l2.07 2.3-2.07 2.3h-1.8399999999999999l2.07-2.3Z"/></g>
+  <g id="part-flow-2"><path d="M10.39 9.7h1.8399999999999999l2.07 2.3-2.07 2.3h-1.8399999999999999l2.07-2.3Z"/></g>
+  <g id="part-flow-3"><path d="M14.990000000000002 9.7h1.8399999999999999l2.07 2.3-2.07 2.3h-1.8399999999999999l2.07-2.3Z"/></g>
+</svg>

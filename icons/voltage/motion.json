@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "voltage",
+  "title": "Voltage",
+  "ha": {"domain":"sensor","device_class":"voltage"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "left": {},
+    "right": {},
+    "spark": {"pose":{"idle":{"a":0,"sx":0.2,"sy":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["left","right"],"preset":"jiggle","at":0,"ms":420},
+      {"parts":["spark"],"preset":"slam","at":180,"ms":480}
+    ],
+    "idle": [
+      {"parts":["spark"],"preset":"shade","at":0,"ms":260},
+      {"parts":["left","right"],"preset":"thud","at":60,"ms":460}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["spark"],"preset":"blink","at":0,"ms":3600}
+    ]
+  }
+}

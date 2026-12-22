@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-keeper"><rect x="18" y="2.6" width="4.8" height="18.8" rx="1.2"/></g>
+  <g id="part-notch"><rect x="17.8" y="8.4" width="3.2" height="7.2" rx="0.5"/></g>
+  <g id="part-bolt"><rect x="8" y="9.4" width="12" height="5.2" rx="0.9"/></g>
+  <g id="part-case"><rect x="1.4" y="4.6" width="12.8" height="14.8" rx="2.2"/></g>
+  <g id="part-well"><circle cx="7.8" cy="12" r="4.1"/></g>
+  <g id="part-turn"><rect x="6.7" y="8.7" width="2.2" height="6.6" rx="1.1"/></g>
+</svg>

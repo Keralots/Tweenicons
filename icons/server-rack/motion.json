@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "server-rack",
+  "title": "Server rack",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Stopped","Running"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "frame": {},
+    "hole": {"fill":{"from":"ink"}},
+    "tray-1": {"pivot":[5,6.6],"pose":{"off":{"x":0,"sx":0.3}}},
+    "tray-2": {"pivot":[5,12],"pose":{"off":{"x":0,"sx":0.3}}},
+    "tray-3": {"pivot":[5,17.4],"pose":{"off":{"x":0,"sx":0.3}}},
+    "led-1": {"pivot":[12,6.6],"pose":{"off":{"a":0},"on":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "led-2": {"pivot":[12,12],"pose":{"off":{"a":0},"on":{"c":1}},"fill":{"from":"ink","to":"accent"}},
+    "led-3": {"pivot":[12,17.4],"pose":{"off":{"a":0},"on":{"c":1}},"fill":{"from":"ink","to":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tray-1","tray-2","tray-3"],"preset":"pour","at":0,"ms":480,"stagger":120},
+      {"parts":["led-1","led-2","led-3"],"preset":"ignite","at":320,"ms":400,"stagger":120}
+    ],
+    "off": [
+      {"parts":["led-3","led-2","led-1"],"preset":"shade","at":0,"ms":280,"stagger":60},
+      {"parts":["tray-3","tray-2","tray-1"],"preset":"fold","at":140,"ms":460,"stagger":90}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["led-1","led-2","led-3"],"preset":"blink","at":0,"ms":3200,"stagger":700}
+    ]
+  }
+}

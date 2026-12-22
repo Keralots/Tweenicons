@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "microphone",
+  "title": "Microphone",
+  "ha": {"domain":"binary_sensor","device_class":"sound"},
+  "states": ["off","on"],
+  "labels": ["Quiet","Sound"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "stand": {},
+    "capsule": {"pivot":[12,14.6],"pose":{"on":{"c":1}}},
+    "slots": {"parent":"capsule","fill":{"from":"ink"}},
+    "bar-1": {"pivot":[2.1,9.5],"pose":{"off":{"a":0,"sy":0.2,"x":2}},"fill":{"from":"accent"}},
+    "bar-2": {"pivot":[21.8,9.5],"pose":{"off":{"a":0,"sy":0.2,"x":-2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["capsule"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["bar-1","bar-2"],"preset":"shoot","at":260,"ms":440}
+    ],
+    "off": [
+      {"parts":["bar-1","bar-2"],"preset":"retract","at":0,"ms":300},
+      {"parts":["capsule"],"preset":"drain","at":120,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bar-1","bar-2"],"preset":"heat-up","at":0,"ms":1100,"stagger":300}
+    ]
+  }
+}

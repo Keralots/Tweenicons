@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "drill",
+  "title": "Drill",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "grip": {},
+    "body": {"pose":{"on":{"c":1}}},
+    "vents": {"fill":{"from":"ink"}},
+    "bit": {"pivot":[14,7.4],"pose":{"off":{"x":-1}}},
+    "chips": {"pivot":[20,7.4],"pose":{"off":{"a":0,"x":-2,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["body"],"preset":"jiggle","at":0,"ms":460},
+      {"parts":["bit"],"preset":"slam","at":60,"ms":420},
+      {"parts":["chips"],"preset":"flare","at":360,"ms":420}
+    ],
+    "off": [
+      {"parts":["chips"],"preset":"shade","at":0,"ms":240},
+      {"parts":["bit"],"preset":"release","at":40,"ms":520},
+      {"parts":["body"],"preset":"drain","at":120,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bit"],"preset":"thud","at":0,"ms":360},
+      {"parts":["chips"],"preset":"blink","at":0,"ms":1300}
+    ]
+  }
+}

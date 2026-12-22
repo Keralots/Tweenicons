@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "frequency",
+  "title": "Frequency",
+  "ha": {"domain":"sensor","device_class":"frequency"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "case": {},
+    "screen": {"fill":{"from":"ink"}},
+    "slow": {"pose":{"changed":{"a":0,"sy":1.6}}},
+    "fast": {"pose":{"idle":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["slow"],"preset":"fold","at":0,"ms":360},
+      {"parts":["fast"],"preset":"unfold","at":180,"ms":680}
+    ],
+    "idle": [
+      {"parts":["fast"],"preset":"fold","at":0,"ms":420},
+      {"parts":["slow"],"preset":"reveal","at":240,"ms":520}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["fast"],"preset":"pulse","at":0,"ms":2600}
+    ]
+  }
+}

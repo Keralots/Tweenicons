@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pollen",
+  "title": "Pollen",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffcf5a","light":"#a06800"},
+  "parts": {
+    "stem": {},
+    "petals": {"pivot":[10,9],"pose":{"idle":{"sx":0.86,"sy":0.86},"changed":{"r":30,"c":1}},"fill":{"from":"off","to":"#ff9ac4"}},
+    "heart": {"fill":{"from":"ink"}},
+    "core": {"fill":{"from":"accent"}},
+    "grain-1": {"pivot":[19,4],"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3,"x":-6,"y":3}},"fill":{"from":"accent"}},
+    "grain-2": {"pivot":[21,10.2],"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3,"x":-6,"y":-0.7199999999999995}},"fill":{"from":"accent"}},
+    "grain-3": {"pivot":[18.2,14.2],"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3,"x":-6,"y":-3.1199999999999997}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["petals"],"preset":"swing","at":0,"ms":720},
+      {"parts":["grain-1","grain-2","grain-3"],"preset":"glide","at":260,"ms":560,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["grain-3","grain-2","grain-1"],"preset":"shade","at":0,"ms":340,"stagger":60},
+      {"parts":["petals"],"preset":"reset","at":120,"ms":760}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["grain-1","grain-2","grain-3"],"preset":"breeze","at":0,"ms":3800,"stagger":600}
+    ]
+  }
+}

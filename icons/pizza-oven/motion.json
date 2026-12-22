@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pizza-oven",
+  "title": "Pizza oven",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "dome": {},
+    "mouth": {"fill":{"from":"ink"}},
+    "stone": {"fill":{"from":"ink"}},
+    "flame": {"pivot":[8.4,17.6],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"accent"}},
+    "pizza": {"pivot":[14,17],"pose":{"off":{"a":0,"x":5,"sx":0.6}},"fill":{"from":"#ffd98a"}},
+    "tops": {"pose":{"off":{"a":0,"x":5}},"fill":{"from":"#ff5c4d"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["flame"],"preset":"kindle","at":0,"ms":620},
+      {"parts":["pizza","tops"],"preset":"glide","at":300,"ms":560}
+    ],
+    "off": [
+      {"parts":["pizza","tops"],"preset":"retract","at":0,"ms":420},
+      {"parts":["flame"],"preset":"ember","at":160,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":1500}
+    ]
+  }
+}

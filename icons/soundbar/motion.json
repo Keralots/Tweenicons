@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "soundbar",
+  "title": "Soundbar",
+  "ha": {"domain":"media_player","device_class":"speaker"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "wave-1": {"pivot":[12,16],"pose":{"idle":{"a":0,"y":4,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "wave-2": {"pivot":[12,16],"pose":{"idle":{"a":0,"y":4,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "wave-3": {"pivot":[12,16],"pose":{"idle":{"a":0,"y":4,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "bar": {"pose":{"idle":{"y":-5.6},"playing":{"c":1}}},
+    "holes": {"parent":"bar","fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["bar"],"preset":"lower","at":0,"ms":420},
+      {"parts":["wave-1","wave-2","wave-3"],"preset":"shoot","at":220,"ms":440,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["wave-3","wave-2","wave-1"],"preset":"retract","at":0,"ms":320,"stagger":50},
+      {"parts":["bar"],"preset":"hoist","at":240,"ms":560}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["wave-1","wave-2","wave-3"],"preset":"blink","at":0,"ms":2600,"stagger":260}
+    ]
+  }
+}

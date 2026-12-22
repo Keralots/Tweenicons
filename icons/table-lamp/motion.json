@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "table-lamp",
+  "title": "Table lamp",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd166","light":"#a06800"},
+  "parts": {
+    "base": {},
+    "shade": {"pivot":[12,12.5],"pose":{"on":{"c":1}}},
+    "rays": {"pivot":[12,8.6],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}},
+    "glow": {"pose":{"off":{"a":0}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["shade"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["rays"],"preset":"shoot","at":280,"ms":460},
+      {"parts":["glow"],"preset":"reveal","at":200,"ms":300}
+    ],
+    "off": [
+      {"parts":["rays"],"preset":"retract","at":0,"ms":320},
+      {"parts":["glow"],"preset":"shade","at":0,"ms":260},
+      {"parts":["shade"],"preset":"drain","at":160,"ms":680}
+    ]
+  }
+}

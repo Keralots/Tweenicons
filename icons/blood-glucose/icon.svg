@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-strip"><rect x="9.8" y="1.6" width="4.4" height="8" rx="0.8"/></g>
+  <g id="part-drop"><path d="M12 1.2q2.72 2.856 2.72 4.216a2.72 2.584 0 0 1 -5.44 0q0 -1.36 2.72 -4.216Z"/></g>
+  <g id="part-case"><rect x="5.4" y="8.6" width="13.2" height="13.8" rx="3"/></g>
+  <g id="part-screen"><rect x="7.6" y="10.8" width="8.8" height="5" rx="0.8"/></g>
+  <g id="part-value"><g transform="rotate(-37.875 9 14)"><rect x="8.3" y="13.3" width="3.68" height="1.4" rx="0.7"/></g><g transform="rotate(41.634 10.8 12.6)"><rect x="10.1" y="11.9" width="3.808" height="1.4" rx="0.7"/></g><g transform="rotate(-39.806 12.6 14.2)"><rect x="11.9" y="13.5" width="4.524" height="1.4" rx="0.7"/></g></g>
+  <g id="part-key"><circle cx="12" cy="19" r="1.5"/></g>
+</svg>

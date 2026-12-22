@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-blade-1"><rect x="2.3" y="4.2" width="3.7" height="2" rx="0.8"/></g>
+  <g id="part-blade-2"><rect x="6.3" y="4.2" width="3.7" height="2" rx="0.8"/></g>
+  <g id="part-blade-3"><rect x="10.3" y="4.2" width="3.7" height="2" rx="0.8"/></g>
+  <g id="part-blade-4"><rect x="14.3" y="4.2" width="3.7" height="2" rx="0.8"/></g>
+  <g id="part-blade-5"><rect x="18.3" y="4.2" width="3.7" height="2" rx="0.8"/></g>
+  <g id="part-frame"><rect x="1.4" y="7.4" width="21.2" height="2.4" rx="0.8"/><rect x="3" y="9" width="2.2" height="13.4" rx="0.6"/><rect x="18.8" y="9" width="2.2" height="13.4" rx="0.6"/></g>
+  <g id="part-ray-1"><g transform="rotate(20 8 15.6)"><rect x="7.05" y="11.4" width="1.9" height="8" rx="0.95"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(20 12 15.6)"><rect x="11.05" y="11.4" width="1.9" height="8" rx="0.95"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(20 16 15.6)"><rect x="15.05" y="11.4" width="1.9" height="8" rx="0.95"/></g></g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "picture-light",
+  "title": "Picture light",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffbf5e","light":"#a35c00"},
+  "parts": {
+    "frame": {},
+    "canvas": {"fill":{"from":"ink"}},
+    "scene": {"pivot":[12,19.4],"pose":{"off":{"sy":0.8},"on":{"c":1}}},
+    "sun": {"pivot":[15.6,11.6],"pose":{"off":{"a":0,"y":3}},"fill":{"from":"accent"}},
+    "lamp": {"pose":{"on":{"c":1}}},
+    "wash": {"pivot":[12,4],"pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lamp"],"preset":"ignite","at":0,"ms":420},
+      {"parts":["wash"],"preset":"pour","at":200,"ms":380},
+      {"parts":["scene"],"preset":"ignite","at":260,"ms":500},
+      {"parts":["sun"],"preset":"hoist","at":420,"ms":480}
+    ],
+    "off": [
+      {"parts":["sun"],"preset":"lower","at":0,"ms":340},
+      {"parts":["wash"],"preset":"shade","at":0,"ms":260},
+      {"parts":["scene"],"preset":"drain","at":100,"ms":560},
+      {"parts":["lamp"],"preset":"drain","at":260,"ms":520}
+    ]
+  }
+}

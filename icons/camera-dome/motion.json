@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "camera-dome",
+  "title": "Dome camera",
+  "ha": {"domain":"camera"},
+  "states": ["idle","recording"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "mount": {},
+    "dome": {"pivot":[12,8.2],"pose":{"recording":{"c":1}}},
+    "lens": {"pivot":[12,11.8],"pose":{"idle":{"x":-2.6,"y":-0.4}},"fill":{"from":"ink"}},
+    "glass": {"pivot":[12,11.8],"pose":{"idle":{"x":-2.6,"y":-0.4},"recording":{"sx":1.15,"sy":1.15,"c":1}}},
+    "scan": {"pivot":[12,20],"pose":{"idle":{"a":0,"y":-3,"sx":0.6}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "recording": [
+      {"parts":["lens","glass"],"preset":"swing","at":0,"ms":620},
+      {"parts":["dome"],"preset":"ignite","at":120,"ms":520},
+      {"parts":["scan"],"preset":"pour","at":380,"ms":480}
+    ],
+    "idle": [
+      {"parts":["scan"],"preset":"shade","at":0,"ms":280},
+      {"parts":["dome"],"preset":"drain","at":80,"ms":620},
+      {"parts":["lens","glass"],"preset":"reset","at":160,"ms":760}
+    ]
+  }
+}

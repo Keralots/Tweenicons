@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cassette",
+  "title": "Cassette",
+  "ha": {"domain":"media_player"},
+  "states": ["idle","playing"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "shell": {},
+    "label": {"pose":{"playing":{"c":1}}},
+    "window": {"fill":{"from":"ink"}},
+    "reel-1": {"pivot":[8,10.7],"symmetry":60,"pose":{"idle":{"sx":0.55,"sy":0.55}}},
+    "reel-2": {"pivot":[16,10.7],"symmetry":60,"pose":{"idle":{"sx":0.55,"sy":0.55}}},
+    "foot": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "playing": [
+      {"parts":["label"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["reel-1","reel-2"],"preset":"spin-up","at":60,"ms":1000}
+    ],
+    "idle": [
+      {"parts":["reel-1","reel-2"],"preset":"spin-down","at":0,"ms":1000},
+      {"parts":["label"],"preset":"drain","at":160,"ms":620}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["reel-1","reel-2"],"preset":"spin","at":0,"ms":2400,"ease":"linear"}
+    ]
+  }
+}

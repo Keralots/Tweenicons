@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-stand"><rect x="12.6" y="20.2" width="9.4" height="2.4" rx="1"/><rect x="16.9" y="9" width="2" height="12"/><path d="M5.117 8.919A6.9 6.9 0 0 1 18.9 9.4A1 1 0 0 1 16.9 9.4A4.9 4.9 0 0 0 7.112 9.058A1 1 0 0 1 5.117 8.919Z"/></g>
+  <g id="part-shade"><path d="M1.200 14.200a4.900 4.900 0 0 1 9.800 0q0 .6-.6.600H1.800q-.6 0-.6-.6Z"/></g>
+  <g id="part-pool"><path d="M2.600 16h7l1.700 5.600q.2.800-.6.800H1.500q-.8 0-.6-.8Z"/></g>
+</svg>

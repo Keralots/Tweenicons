@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tram",
+  "title": "Tram",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "wire": {},
+    "pantograph": {"pivot":[12,7.6],"pose":{"off":{"sy":0.35},"on":{"c":1}}},
+    "rails": {},
+    "body": {"pivot":[12,20],"pose":{"on":{"c":1}}},
+    "window": {"fill":{"from":"ink"}},
+    "lamps": {"pose":{"on":{"c":1}},"fill":{"from":"ink","to":"white"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["pantograph"],"preset":"roll-up","at":0,"ms":560},
+      {"parts":["body"],"preset":"ignite","at":260,"ms":480},
+      {"parts":["lamps"],"preset":"flare","at":420,"ms":420}
+    ],
+    "off": [
+      {"parts":["lamps"],"preset":"tint","at":0,"ms":260},
+      {"parts":["body"],"preset":"drain","at":80,"ms":560},
+      {"parts":["pantograph"],"preset":"slam","at":260,"ms":460}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":2000}
+    ]
+  }
+}

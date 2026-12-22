@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-item"><g transform="translate(13.6 5) scale(0.95)"><path fill-rule="evenodd" d="M-3-4h4l2 2.200V4h-6ZM-1.600-1.200v1.100h3.200v-1.100ZM-1.600 1v1.100h3.200V1Z"/></g></g>
+  <g id="part-body"><path d="M4.800 9.400h14.4l-1.200 11.600q-.2 1.400-1.600 1.400H7.600q-1.400 0-1.600-1.400Z"/></g>
+  <g id="part-glyph"><g transform="translate(12 16) scale(1)"><path fill-rule="evenodd" d="M-3-4h4l2 2.200V4h-6ZM-1.600-1.200v1.100h3.200v-1.100ZM-1.600 1v1.100h3.200V1Z"/></g></g>
+  <g id="part-lid"><rect x="3.2" y="6.2" width="17.6" height="2.6" rx="1.1"/><rect x="9.6" y="4.6" width="4.8" height="2.2" rx="0.8"/></g>
+</svg>

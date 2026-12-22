@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "curtain-stage",
+  "title": "Stage curtain",
+  "ha": {"domain":"cover","device_class":"curtain"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "star": {"pivot":[12,12.8],"pose":{"closed":{"a":0,"sx":0.2,"sy":0.2}},"fill":{"from":"#ffd54f"}},
+    "floor": {},
+    "left": {"pivot":[2.4,12],"pose":{"open":{"sx":0.4,"c":1}}},
+    "right": {"pivot":[21.6,12],"pose":{"open":{"sx":0.4,"c":1}}},
+    "folds-1": {"parent":"left","fill":{"from":"ink"}},
+    "folds-2": {"parent":"right","fill":{"from":"ink"}},
+    "valance": {"pose":{"open":{"c":1}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["valance"],"preset":"tint","at":0,"ms":420},
+      {"parts":["left","right"],"preset":"swing","at":0,"ms":760},
+      {"parts":["star"],"preset":"flare","at":480,"ms":520}
+    ],
+    "closed": [
+      {"parts":["star"],"preset":"shade","at":0,"ms":260},
+      {"parts":["left","right"],"preset":"glide","at":160,"ms":820},
+      {"parts":["valance"],"preset":"drain","at":260,"ms":600}
+    ]
+  }
+}

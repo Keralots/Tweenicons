@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "firewall",
+  "title": "Firewall",
+  "ha": {"domain":"binary_sensor","device_class":"problem"},
+  "states": ["off","on"],
+  "labels": ["OK","Attack"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "wall": {},
+    "joints": {"fill":{"from":"ink"}},
+    "gap": {"pivot":[12,22.4],"pose":{"off":{"a":0,"sy":0.1,"sx":0.6}},"fill":{"from":"ink"}},
+    "flame": {"pivot":[12,22],"pose":{"off":{"a":0,"sy":0.1,"sx":0.6}},"fill":{"from":"accent"}},
+    "core": {"pivot":[12,21.4],"pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"#ffe08a"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["wall","joints"],"preset":"thud","at":0,"ms":360},
+      {"parts":["gap","flame"],"preset":"kindle","at":120,"ms":660},
+      {"parts":["core"],"preset":"reveal","at":460,"ms":400}
+    ],
+    "off": [
+      {"parts":["core"],"preset":"shade","at":0,"ms":260},
+      {"parts":["flame","gap"],"preset":"ember","at":0,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["flame","core"],"preset":"flicker","at":0,"ms":1600,"stagger":200}
+    ]
+  }
+}

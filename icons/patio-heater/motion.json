@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "patio-heater",
+  "title": "Patio heater",
+  "ha": {"domain":"switch"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "pole": {},
+    "hood": {},
+    "burner": {"pivot":[12,6.8],"pose":{"off":{"sy":0.7},"on":{"c":1}}},
+    "heat-1": {"pivot":[4.6,8.6],"pose":{"off":{"a":0,"y":-3,"sy":0.3}},"fill":{"from":"accent"}},
+    "heat-2": {"pivot":[19.4,8.6],"pose":{"off":{"a":0,"y":-3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["burner"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["heat-1","heat-2"],"preset":"kindle","at":260,"ms":560}
+    ],
+    "off": [
+      {"parts":["heat-1","heat-2"],"preset":"ember","at":0,"ms":420},
+      {"parts":["burner"],"preset":"drain","at":140,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["heat-1","heat-2"],"preset":"flicker","at":0,"ms":2400,"stagger":600}
+    ]
+  }
+}

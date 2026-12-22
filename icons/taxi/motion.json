@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "taxi",
+  "title": "Taxi",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "accent": {"dark":"#ffd24a","light":"#946c00"},
+  "parts": {
+    "sign": {"pivot":[11.7,7],"pose":{"off":{"sy":0.4},"on":{"c":1}}},
+    "car": {"pivot":[12,18.4],"pose":{"on":{"c":1}}},
+    "glass": {"fill":{"from":"ink"}},
+    "checks": {"fill":{"from":"ink"}},
+    "arches": {"fill":{"from":"ink"}},
+    "wheels": {},
+    "wind": {"pivot":[4,7],"pose":{"off":{"a":0,"x":3,"sx":0.4}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["car"],"preset":"ignite","at":0,"ms":460},
+      {"parts":["sign"],"preset":"flare","at":120,"ms":480},
+      {"parts":["wind"],"preset":"shoot","at":380,"ms":420}
+    ],
+    "off": [
+      {"parts":["wind"],"preset":"retract","at":0,"ms":280},
+      {"parts":["sign"],"preset":"fold","at":60,"ms":420},
+      {"parts":["car"],"preset":"drain","at":120,"ms":600}
+    ]
+  }
+}

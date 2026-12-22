@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-spool"><rect x="14" y="1.4" width="4" height="3.4" rx="0.7"/></g>
+  <g id="part-machine"><path d="M4.600 5h15.800q1.600 0 1.600 1.600V18h-5.600v-5.800H9.200q-1 0-1 1v.4H3.400V6.200Q3.400 5 4.600 5Z"/><rect x="1.4" y="18.2" width="21.2" height="3.6" rx="1.2"/></g>
+  <g id="part-wheel"><circle cx="19.2" cy="9" r="1.6"/></g>
+  <g id="part-needle"><rect x="5" y="13" width="1.6" height="4.2" rx="0.6"/></g>
+  <g id="part-cloth"><path d="M1.400 16.200q2.600-1.200 5.200 0t5.200 0 3.600.4v1.500H1.400Z"/></g>
+</svg>

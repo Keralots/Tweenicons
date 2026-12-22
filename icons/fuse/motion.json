@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fuse",
+  "title": "Fuse",
+  "ha": {"domain":"binary_sensor","device_class":"problem"},
+  "states": ["off","on"],
+  "labels": ["OK","Blown"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "caps": {},
+    "glass": {},
+    "bore": {"fill":{"from":"ink"}},
+    "wire-1": {"pivot":[6.4,12],"pose":{"on":{"sx":0.5,"r":14,"c":1}}},
+    "wire-2": {"pivot":[17.6,12],"pose":{"on":{"sx":0.5,"r":14,"c":1}}},
+    "burst": {"pivot":[12,12],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["wire-1","wire-2"],"preset":"slam","at":0,"ms":420},
+      {"parts":["burst"],"preset":"shoot","at":120,"ms":480}
+    ],
+    "off": [
+      {"parts":["burst"],"preset":"retract","at":0,"ms":300},
+      {"parts":["wire-1","wire-2"],"preset":"latch","at":160,"ms":560}
+    ]
+  }
+}

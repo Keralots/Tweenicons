@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cat",
+  "title": "Cat",
+  "ha": {"domain":"binary_sensor","device_class":"motion"},
+  "states": ["off","on"],
+  "labels": ["Sleeping","Moving"],
+  "accent": {"dark":"#ff9a5c","light":"#b84f0a"},
+  "parts": {
+    "tail": {"pivot":[16.4,21.4],"pose":{"off":{"r":52,"sx":0.8,"sy":0.8},"on":{"c":1}}},
+    "body": {"pivot":[12,22.4],"pose":{"off":{"sy":0.62,"sx":1.1},"on":{"c":1}}},
+    "gap": {"pivot":[12,8],"pose":{"off":{"y":6.4}},"fill":{"from":"ink"}},
+    "head": {"pivot":[12,8],"pose":{"off":{"y":6.4},"on":{"c":1}}},
+    "shut": {"parent":"head","pose":{"on":{"a":0}},"fill":{"from":"ink"}},
+    "eyes": {"pivot":[12,7.6],"parent":"head","pose":{"off":{"a":0,"sy":0.2}},"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["gap","head"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["body","tail"],"preset":"swing","at":0,"ms":640},
+      {"parts":["shut"],"preset":"shade","at":100,"ms":200},
+      {"parts":["eyes"],"preset":"reveal","at":260,"ms":300}
+    ],
+    "off": [
+      {"parts":["eyes"],"preset":"shade","at":0,"ms":240},
+      {"parts":["shut"],"preset":"reveal","at":160,"ms":300},
+      {"parts":["head","gap"],"preset":"lower","at":60,"ms":660},
+      {"parts":["body","tail"],"preset":"reset","at":60,"ms":720}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["tail"],"preset":"sweep","at":0,"ms":2800}
+    ]
+  }
+}

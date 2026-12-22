@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tv-backlight",
+  "title": "TV backlight",
+  "ha": {"domain":"light"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "glow-1": {"pivot":[12,2],"pose":{"off":{"a":0,"y":3,"sx":0.3}},"fill":{"from":"#ff7ab8"}},
+    "glow-2": {"pivot":[1.6,11],"pose":{"off":{"a":0,"x":3,"sy":0.3}},"fill":{"from":"accent"}},
+    "glow-3": {"pivot":[22.4,11],"pose":{"off":{"a":0,"x":-3,"sy":0.3}},"fill":{"from":"#7fd4ff"}},
+    "tv": {},
+    "screen": {"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tv"],"preset":"thud","at":0,"ms":380},
+      {"parts":["glow-1","glow-2","glow-3"],"preset":"shoot","at":160,"ms":480,"stagger":120}
+    ],
+    "off": [
+      {"parts":["glow-3","glow-2","glow-1"],"preset":"retract","at":0,"ms":340,"stagger":80}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["glow-1","glow-2","glow-3"],"preset":"blink","at":0,"ms":5400,"stagger":900}
+    ]
+  }
+}

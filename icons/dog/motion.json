@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "dog",
+  "title": "Dog",
+  "ha": {"domain":"binary_sensor","device_class":"motion"},
+  "states": ["off","on"],
+  "labels": ["Sleeping","Moving"],
+  "accent": {"dark":"#e0a872","light":"#8a5418"},
+  "parts": {
+    "tail": {"pivot":[17,19.6],"pose":{"off":{"r":58},"on":{"c":1}}},
+    "body": {"pivot":[12,22.4],"pose":{"off":{"sy":0.62,"sx":1.1},"on":{"c":1}}},
+    "gap": {"pose":{"off":{"y":6}},"fill":{"from":"ink"}},
+    "head": {"pivot":[12,8],"pose":{"off":{"y":6},"on":{"c":1}}},
+    "ears-gap": {"pose":{"off":{"y":6}},"fill":{"from":"ink"}},
+    "ears": {"pose":{"off":{"y":6},"on":{"c":1}}},
+    "face": {"parent":"head","fill":{"from":"ink"}},
+    "shut": {"parent":"head","pose":{"on":{"a":0}},"fill":{"from":"ink"}},
+    "eyes": {"parent":"head","pose":{"off":{"a":0}},"fill":{"from":"ink"}},
+    "tongue": {"pivot":[12,10.8],"parent":"head","pose":{"off":{"a":0,"sy":0.1}},"fill":{"from":"#ff7a8c"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["gap","head","ears-gap","ears"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["body","tail"],"preset":"swing","at":0,"ms":640},
+      {"parts":["shut"],"preset":"shade","at":100,"ms":200},
+      {"parts":["eyes"],"preset":"reveal","at":240,"ms":280},
+      {"parts":["tongue"],"preset":"pour","at":480,"ms":360}
+    ],
+    "off": [
+      {"parts":["tongue"],"preset":"retract","at":0,"ms":240},
+      {"parts":["eyes"],"preset":"shade","at":0,"ms":220},
+      {"parts":["shut"],"preset":"reveal","at":160,"ms":280},
+      {"parts":["ears","ears-gap","head","gap"],"preset":"lower","at":60,"ms":660},
+      {"parts":["body","tail"],"preset":"reset","at":60,"ms":720}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["tail"],"preset":"sweep","at":0,"ms":900}
+    ]
+  }
+}
