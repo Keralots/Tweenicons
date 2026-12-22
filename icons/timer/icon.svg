@@ -3,5 +3,6 @@
   <g id="part-knob"><g transform="rotate(45 19.8 5.8)"><rect x="18.1" y="4.7" width="3.4" height="2.2" rx="0.6"/></g></g>
   <g id="part-dial"><circle cx="12" cy="13.6" r="9"/></g>
   <g id="part-face"><circle cx="12" cy="13.6" r="6.8"/></g>
+  <g id="part-sector"><path d="M12 13.6V8a5.600 5.600 0 0 1 4.850 8.400Z"/></g>
   <g id="part-hand"><path d="M10.9 13.6V8.4a1.1 1.1 0 0 1 2.2 0v5.2Z"/><circle cx="12" cy="13.6" r="1.7"/></g>
 </svg>

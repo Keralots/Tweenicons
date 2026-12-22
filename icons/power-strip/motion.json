@@ -11,15 +11,17 @@
     "holes": {"fill":{"from":"ink"}},
     "pins-1": {"pivot":[5.3,14.6],"pose":{"on":{"c":1}}},
     "pins-2": {"pivot":[12,14.6],"pose":{"on":{"c":1}}},
-    "pins-3": {"pivot":[18.7,14.6],"pose":{"on":{"c":1}}}
+    "rocker": {"pivot":[18.7,16],"pose":{"on":{"y":-2.8,"c":1}}}
   },
   "transitions": {
     "on": [
+      {"parts":["rocker"],"preset":"snap","at":0,"ms":360},
       {"parts":["body"],"preset":"tint","at":0,"ms":460},
-      {"parts":["pins-1","pins-2","pins-3"],"preset":"flare","at":160,"ms":420,"stagger":150}
+      {"parts":["pins-1","pins-2"],"preset":"flare","at":160,"ms":420,"stagger":150}
     ],
     "off": [
-      {"parts":["pins-3","pins-2","pins-1"],"preset":"shade","at":0,"ms":320,"stagger":100},
+      {"parts":["rocker"],"preset":"snap","at":0,"ms":360},
+      {"parts":["pins-2","pins-1"],"preset":"shade","at":0,"ms":320,"stagger":100},
       {"parts":["body"],"preset":"drain","at":220,"ms":680}
     ]
   }

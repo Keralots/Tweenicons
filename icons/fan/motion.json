@@ -2,23 +2,31 @@
   "$schema": "../../schema/motion.schema.json",
   "id": "fan",
   "title": "Fan",
-  "ha": {"domain": "fan"},
-  "states": ["off", "on"],
-  "accent": {"dark": "#54d4e5", "light": "#007d94"},
+  "ha": {"domain":"fan"},
+  "states": ["off","on"],
+  "accent": {"dark":"#54d4e5","light":"#007d94"},
   "parts": {
-    "blades": {"pose": {"on": {"r": 240, "c": 1}}, "symmetry": 120},
-    "hub": {"fill": {"from": "ink"}},
-    "motor": {"pose": {"on": {"c": 1}}}
+    "swirl": {"pivot":[12,12],"symmetry":120,"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.7,"sy":0.7}}},
+    "blades": {"pose":{"on":{"r":240,"c":1,"sx":0.8,"sy":0.8}},"symmetry":120},
+    "hub": {"fill":{"from":"ink"}},
+    "motor": {"pose":{"on":{"c":1}}}
   },
   "transitions": {
     "on": [
-      {"parts": ["motor"], "preset": "flare", "at": 0, "ms": 490},
-      {"parts": ["blades"], "preset": "spin-up", "at": 0, "ms": 935, "ease": "in"}
+      {"parts":["motor"],"preset":"flare","at":0,"ms":490},
+      {"parts":["blades"],"preset":"spin-up","at":0,"ms":935,"ease":"in"},
+      {"parts":["swirl"],"preset":"flare","at":360,"ms":560}
     ],
     "off": [
-      {"parts": ["blades"], "preset": "spin-down", "at": 0, "ms": 1050, "ease": "out"},
-      {"parts": ["motor"], "preset": "bank", "at": 415, "ms": 625}
+      {"parts":["swirl"],"preset":"shade","at":0,"ms":360},
+      {"parts":["blades"],"preset":"spin-down","at":0,"ms":1050,"ease":"out"},
+      {"parts":["motor"],"preset":"bank","at":415,"ms":625}
     ]
   },
-  "loop": {"on": [{"parts": ["blades"], "preset": "spin", "at": 0, "ms": 600, "ease": "linear"}]}
+  "loop": {
+    "on": [
+      {"parts":["blades"],"preset":"spin","at":0,"ms":600,"ease":"linear"},
+      {"parts":["swirl"],"preset":"spin","at":0,"ms":1800,"ease":"linear"}
+    ]
+  }
 }

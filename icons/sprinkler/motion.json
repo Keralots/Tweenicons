@@ -3,32 +3,32 @@
   "id": "sprinkler",
   "title": "Sprinkler",
   "ha": {"domain":"valve","device_class":"water"},
-  "states": ["off","on"],
+  "states": ["closed","open"],
   "accent": {"dark":"#63c9ff","light":"#0b73b3"},
   "parts": {
     "stake": {},
-    "head": {"pivot":[12,14.6],"pose":{"on":{"c":1}}},
-    "ray-1": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
-    "ray-2": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
-    "ray-3": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
-    "ray-4": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
-    "ray-5": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
-    "drops": {"pivot":[12,13],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
+    "head": {"pivot":[12,14.6],"pose":{"open":{"c":1}}},
+    "ray-1": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-2": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-3": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-4": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "ray-5": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.5,"sy":0.5}},"fill":{"from":"accent"}},
+    "drops": {"pivot":[12,13],"pose":{"closed":{"a":0,"sx":0.3,"sy":0.3}},"fill":{"from":"accent"}}
   },
   "transitions": {
-    "on": [
+    "open": [
       {"parts":["head"],"preset":"ignite","at":0,"ms":440},
       {"parts":["ray-1","ray-2","ray-3","ray-4","ray-5"],"preset":"shoot","at":180,"ms":440,"stagger":60},
       {"parts":["drops"],"preset":"shoot","at":420,"ms":480}
     ],
-    "off": [
+    "closed": [
       {"parts":["drops"],"preset":"retract","at":0,"ms":300},
       {"parts":["ray-5","ray-4","ray-3","ray-2","ray-1"],"preset":"retract","at":60,"ms":320,"stagger":40},
       {"parts":["head"],"preset":"drain","at":260,"ms":560}
     ]
   },
   "loop": {
-    "on": [
+    "open": [
       {"parts":["drops"],"preset":"blink","at":0,"ms":1500}
     ]
   }

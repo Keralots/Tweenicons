@@ -7,25 +7,28 @@
   "labels": ["Away","Home"],
   "accent": {"dark":"#7db4ff","light":"#2766c0"},
   "parts": {
-    "body": {"pivot":[12,18],"pose":{"not_home":{"x":-0.8},"home":{"c":1}}},
+    "roof": {"pivot":[12,1],"fill":{"from":"accent"},"pose":{"not_home":{"a":0,"y":-3}}},
+    "body": {"pivot":[12,21.1],"pose":{"home":{"sx":0.8,"sy":0.8,"c":1}}},
     "windows": {"parent":"body","fill":{"from":"ink"}},
     "light": {"parent":"body","pivot":[22.6,13.2],"fill":{"from":"ink","to":"white"},"pose":{"home":{"c":1}}},
     "arches": {"parent":"body","fill":{"from":"ink"}},
-    "wheel-1": {"pivot":[6.7,17.7],"pose":{"not_home":{"x":-0.8}}},
-    "wheel-2": {"pivot":[17.3,17.7],"pose":{"not_home":{"x":-0.8}}},
-    "hub-1": {"pivot":[6.7,17.7],"symmetry":180,"pose":{"not_home":{"x":-0.8},"home":{"r":180}},"fill":{"from":"ink"}},
-    "hub-2": {"pivot":[17.3,17.7],"symmetry":180,"pose":{"not_home":{"x":-0.8},"home":{"r":180}},"fill":{"from":"ink"}}
+    "wheel-1": {"pivot":[6.7,17.7],"parent":"body"},
+    "wheel-2": {"pivot":[17.3,17.7],"parent":"body"},
+    "hub-1": {"pivot":[6.7,17.7],"symmetry":180,"pose":{"home":{"r":180}},"fill":{"from":"ink"},"parent":"body"},
+    "hub-2": {"pivot":[17.3,17.7],"symmetry":180,"pose":{"home":{"r":180}},"fill":{"from":"ink"},"parent":"body"}
   },
   "transitions": {
     "home": [
-      {"parts":["body"],"preset":"thud","at":0,"ms":760},
-      {"parts":["wheel-1","wheel-2","hub-1","hub-2"],"preset":"thud","at":0,"ms":760},
-      {"parts":["light"],"preset":"flare","at":420,"ms":480}
+      {"parts":["body"],"preset":"thud","at":0,"ms":720},
+      {"parts":["hub-1","hub-2"],"preset":"turn","at":0,"ms":720},
+      {"parts":["roof"],"preset":"drop","at":240,"ms":560},
+      {"parts":["light"],"preset":"flare","at":520,"ms":440}
     ],
     "not_home": [
-      {"parts":["light"],"preset":"shade","at":0,"ms":300},
-      {"parts":["body"],"preset":"reset","at":100,"ms":760},
-      {"parts":["wheel-1","wheel-2","hub-1","hub-2"],"preset":"reset","at":100,"ms":760}
+      {"parts":["light"],"preset":"shade","at":0,"ms":260},
+      {"parts":["roof"],"preset":"hoist","at":0,"ms":480},
+      {"parts":["body"],"preset":"reset","at":140,"ms":760},
+      {"parts":["hub-1","hub-2"],"preset":"reset","at":140,"ms":760}
     ]
   }
 }

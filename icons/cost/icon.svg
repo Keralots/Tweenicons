@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-back"><circle cx="14.4" cy="9.4" r="8.3"/></g>
+  <g id="part-halo"><circle cx="9.6" cy="14.3" r="9.6"/></g>
   <g id="part-coin"><circle cx="12" cy="12" r="10.4"/></g>
   <g id="part-sign"><path d="M15.375 14.638A1.05 1.05 0 0 1 16.781 16.199A5.65 5.65 0 1 1 16.781 7.801A1.05 1.05 0 0 1 15.375 9.362A3.55 3.55 0 1 0 15.375 14.638Z"/><rect x="6.2" y="9.6" width="7" height="1.7" rx="0.8"/><rect x="6.2" y="12.8" width="7" height="1.7" rx="0.8"/></g>
 </svg>

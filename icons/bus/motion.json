@@ -10,15 +10,18 @@
     "body": {"pivot":[12,18],"pose":{"on":{"c":1}}},
     "windows": {"parent":"body","fill":{"from":"ink"}},
     "line": {"parent":"body","fill":{"from":"ink"}},
+    "door": {"parent":"body","pivot":[18.1,6.2],"fill":{"from":"ink"},"pose":{"off":{"sy":0.5}}},
     "arches": {"parent":"body","fill":{"from":"ink"}},
     "wheel-1": {"pivot":[6.6,18.4]},
     "wheel-2": {"pivot":[17.4,18.4]}
   },
   "transitions": {
     "on": [
-      {"parts":["body"],"preset":"thud","at":0,"ms":700}
+      {"parts":["body"],"preset":"thud","at":0,"ms":700},
+      {"parts":["door"],"preset":"unfold","at":420,"ms":480}
     ],
     "off": [
+      {"parts":["door"],"preset":"fold","at":0,"ms":420},
       {"parts":["body"],"preset":"drain","at":0,"ms":700}
     ]
   },

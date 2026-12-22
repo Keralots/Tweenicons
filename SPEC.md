@@ -189,6 +189,12 @@ icon can loop on one tile and stand still on another.
 - With `once`, a player has nothing to draw after the transition, so it can stop
   its timer. Prefer it as the default on slow devices and on pages with many
   looping icons.
+- Every icon must work in every mode. With the motion over, its two rest poses
+  must look different without colour: at least 4% of the picture changes
+  (`npm run check` measures it; turning a symmetric part does not count).
+- `loop` stays optional. Give one only to things that keep doing something (a
+  fan, a flame, a running machine). An icon without a loop looks the same in
+  `continuous` and `once`.
 - `lib/engine.js` has the table as `MODES` and the choice as
   `motion(own, fallback, reduced)`.
 

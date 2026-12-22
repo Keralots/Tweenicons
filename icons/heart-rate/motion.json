@@ -8,13 +8,18 @@
   "accent": {"dark":"#ff7f92","light":"#c92f4c"},
   "parts": {
     "heart": {"pivot":[12,12.5],"pose":{"off":{"sx":0.9,"sy":0.9},"on":{"c":1}}},
-    "pulse": {"parent":"heart","fill":{"from":"ink"}}
+    "pulse": {"parent":"heart","fill":{"from":"ink"},"pivot":[12,11.4],"pose":{"off":{"a":0,"sy":0.2}}},
+    "flat": {"parent":"heart","fill":{"from":"ink"},"pivot":[12,11.4],"pose":{"on":{"a":0}}}
   },
   "transitions": {
     "on": [
-      {"parts":["heart"],"preset":"heat-up","at":0,"ms":760}
+      {"parts":["heart"],"preset":"heat-up","at":0,"ms":760},
+      {"parts":["flat"],"preset":"shade","at":60,"ms":240},
+      {"parts":["pulse"],"preset":"unfold","at":120,"ms":520}
     ],
     "off": [
+      {"parts":["pulse"],"preset":"fold","at":0,"ms":360},
+      {"parts":["flat"],"preset":"tint","at":260,"ms":240},
       {"parts":["heart"],"preset":"cool","at":0,"ms":760}
     ]
   },

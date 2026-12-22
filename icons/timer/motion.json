@@ -10,16 +10,19 @@
     "knob": {"pose":{"active":{"c":1}}},
     "dial": {"pivot":[12,13.6],"pose":{"active":{"c":1}}},
     "face": {"parent":"dial","fill":{"from":"ink"}},
-    "hand": {"pivot":[12,13.6],"pose":{"active":{"c":1}}}
+    "sector": {"pivot":[12,13.6],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3}}},
+    "hand": {"pivot":[12,13.6],"pose":{"active":{"r":120}},"fill":{"from":"off"}}
   },
   "transitions": {
     "active": [
       {"parts":["crown"],"preset":"tug","at":0,"ms":300},
       {"parts":["dial"],"preset":"ignite","at":100,"ms":480},
       {"parts":["hand"],"preset":"spin-up","at":160,"ms":520},
-      {"parts":["knob"],"preset":"tint","at":100,"ms":300}
+      {"parts":["knob"],"preset":"tint","at":100,"ms":300},
+      {"parts":["sector"],"preset":"flare","at":420,"ms":520}
     ],
     "idle": [
+      {"parts":["sector"],"preset":"shade","at":0,"ms":320},
       {"parts":["hand"],"preset":"spin-down","at":0,"ms":900},
       {"parts":["dial"],"preset":"drain","at":200,"ms":700},
       {"parts":["crown","knob"],"preset":"drain","at":200,"ms":600}

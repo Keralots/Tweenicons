@@ -7,6 +7,8 @@
   "labels": ["Home","At school"],
   "accent": {"dark":"#63c9ff","light":"#0b73b3"},
   "parts": {
+    "ruler": {"pivot":[6,10],"fill":{"from":"accent"},"pose":{"off":{"y":5.6,"a":0}}},
+    "pencil": {"pivot":[18,10],"fill":{"from":"#ffd05d"},"pose":{"off":{"y":5.6,"a":0}}},
     "strap": {},
     "bag": {"pivot":[12,22],"pose":{"on":{"c":1}}},
     "pocket": {"parent":"bag","fill":{"from":"ink"}},
@@ -14,9 +16,11 @@
   },
   "transitions": {
     "on": [
-      {"parts":["bag"],"preset":"lift-swing","at":0,"ms":720}
+      {"parts":["bag"],"preset":"lift-swing","at":0,"ms":720},
+      {"parts":["ruler","pencil"],"preset":"hoist","at":260,"ms":520,"stagger":110}
     ],
     "off": [
+      {"parts":["pencil","ruler"],"preset":"lower","at":0,"ms":420,"stagger":70},
       {"parts":["bag"],"preset":"drain","at":0,"ms":700}
     ]
   }

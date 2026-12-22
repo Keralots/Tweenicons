@@ -4,6 +4,9 @@
 const fs = require('fs');
 const path = require('path');
 const Ajv = require('ajv/dist/2020');
+const Engine = require('../lib/engine');
+const shape = require('../lib/shape');
+const parts = require('../lib/svg-parts');
 
 const root = path.join(__dirname, '..');
 const schema = JSON.parse(fs.readFileSync(path.join(root, 'schema/motion.schema.json'), 'utf8'));
@@ -15,6 +18,9 @@ const SHAPES = new Set(['g', 'path', 'rect', 'circle', 'ellipse', 'polygon']);
 const ATTRS = new Set(['id', 'd', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r',
   'points', 'fill-rule', 'transform']);
 const MAX_TRANSITION_MS = 1200;
+const MIN_SHAPE_CHANGE = 4;  // percent of the picture, colour ignored (SPEC 4.1)
+// State words Home Assistant sends for these domains; other domains vary too much to check.
+const HA_STATES = { cover: ['closed', 'open'], valve: ['closed', 'open'], lock: ['locked', 'unlocked'], binary_sensor: ['off', 'on'], light: ['off', 'on'], switch: ['off', 'on'] };
 
 // Small tag scanner: icon SVGs are plain shapes, no text content or CDATA.
 function scanSvg(text, err) {
@@ -100,6 +106,10 @@ function checkIcon(dir) {
       if (!m.states.includes(s)) err(`part "${n}": pose for unknown state "${s}"`);
   }
 
+  const words = HA_STATES[m.ha.domain];
+  if (words && !m.ha.state_from && words.join() !== m.states.join())
+    err(`"states" for a ${m.ha.domain} are ${JSON.stringify(words)}, found ${JSON.stringify(m.states)}`);
+
   const keys = Object.keys(m.transitions);
   if (!keys.includes(s0) || !keys.includes(s1)) err(`"transitions" needs exactly the states "${s0}" and "${s1}"`);
   for (const s of Object.keys(m.loop || {})) if (!m.states.includes(s)) err(`"loop" for unknown state "${s}"`);
@@ -122,6 +132,13 @@ function checkIcon(dir) {
     for (const s of [s0, s1])
       if (!(m.transitions[s] || []).some(st => st.parts.includes(n)))
         err(`part "${n}" rests differently in "${s0}" and "${s1}" but has no step in the transition to "${s}"`);
+  }
+
+  // With the motion over (mode "once") the states must still look different without colour.
+  if (!errors.length) {
+    const change = shape.change(Engine.icon(m, parts.svgParts(fs.readFileSync(svgFile, 'utf8'))));
+    if (change < MIN_SHAPE_CHANGE)
+      err(`the two rest poses differ by ${change.toFixed(1)}% without colour, at least ${MIN_SHAPE_CHANGE}% is needed: change a shape, not only the colour`);
   }
   return errors;
 }

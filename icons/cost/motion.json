@@ -7,14 +7,18 @@
   "labels": ["Low","High"],
   "accent": {"dark":"#ffd05d","light":"#ac6600"},
   "parts": {
-    "coin": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"sx":0.9,"sy":0.9}}},
+    "back": {"pivot":[14.4,9.4],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}}},
+    "halo": {"pivot":[9.6,14.3],"fill":{"from":"ink"},"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}}},
+    "coin": {"pivot":[12,12],"pose":{"on":{"c":1,"sx":0.8,"sy":0.8,"x":-2.4,"y":2.3},"off":{"sx":0.9,"sy":0.9}}},
     "sign": {"parent":"coin","fill":{"from":"ink"}}
   },
   "transitions": {
     "on": [
-      {"parts":["coin"],"preset":"ignite","at":0,"ms":640}
+      {"parts":["coin"],"preset":"turn","at":0,"ms":640},
+      {"parts":["back","halo"],"preset":"flare","at":240,"ms":520}
     ],
     "off": [
+      {"parts":["halo","back"],"preset":"shade","at":0,"ms":300},
       {"parts":["coin"],"preset":"drain","at":0,"ms":660}
     ]
   }

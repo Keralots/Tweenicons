@@ -3,18 +3,21 @@
   "id": "dice",
   "title": "Random",
   "ha": {"domain":"input_button"},
-  "states": ["off","on"],
+  "states": ["idle","pressed"],
   "labels": ["Ready","Rolled"],
   "accent": {"dark":"#ff7a66","light":"#c93620"},
   "parts": {
-    "body": {"pivot":[12,12],"symmetry":90,"pose":{"on":{"r":180,"c":1},"off":{"sx":0.92,"sy":0.92}}},
-    "pips": {"parent":"body","fill":{"from":"ink"}}
+    "body": {"pivot":[12,12],"symmetry":90,"pose":{"pressed":{"r":180,"c":1},"idle":{"sx":0.92,"sy":0.92}}},
+    "pips": {"parent":"body","fill":{"from":"ink"}},
+    "corners": {"pivot":[12,12],"parent":"body","fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}}}
   },
   "transitions": {
-    "on": [
-      {"parts":["body"],"preset":"turn","at":0,"ms":900}
+    "pressed": [
+      {"parts":["body"],"preset":"turn","at":0,"ms":900},
+      {"parts":["corners"],"preset":"flare","at":420,"ms":460}
     ],
-    "off": [
+    "idle": [
+      {"parts":["corners"],"preset":"bank","at":0,"ms":420},
       {"parts":["body"],"preset":"reset","at":0,"ms":860}
     ]
   }

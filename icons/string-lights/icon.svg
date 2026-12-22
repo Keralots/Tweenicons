@@ -4,4 +4,8 @@
   <g id="part-bulb-2"><rect x="8.4" y="9.7" width="2" height="2" rx="0.4"/><ellipse cx="9.4" cy="14.2" rx="2" ry="2.9"/></g>
   <g id="part-bulb-3"><rect x="13.6" y="9.7" width="2" height="2" rx="0.4"/><ellipse cx="14.6" cy="14.2" rx="2" ry="2.9"/></g>
   <g id="part-bulb-4"><rect x="19" y="7.4" width="2" height="2" rx="0.4"/><ellipse cx="20" cy="11.9" rx="2" ry="2.9"/></g>
+  <g id="part-glow-1"><rect x="3.2" y="15.9" width="1.6" height="3" rx="0.8"/></g>
+  <g id="part-glow-2"><rect x="8.6" y="18.2" width="1.6" height="3" rx="0.8"/></g>
+  <g id="part-glow-3"><rect x="13.8" y="18.2" width="1.6" height="3" rx="0.8"/></g>
+  <g id="part-glow-4"><rect x="19.2" y="15.9" width="1.6" height="3" rx="0.8"/></g>
 </svg>

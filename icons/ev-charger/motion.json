@@ -10,7 +10,7 @@
     "base": {},
     "post": {"pivot":[8.1,19.4],"pose":{"on":{"c":1}}},
     "screen": {"parent":"post","fill":{"from":"ink"}},
-    "bolt": {"pivot":[8.1,8.4],"pose":{"on":{"c":1,"sx":1.1,"sy":1.1}}},
+    "bolt": {"pivot":[8.1,8.4],"pose":{"off":{"a":0,"sx":0.3,"sy":0.3},"on":{"c":1,"sx":1.1,"sy":1.1}}},
     "cable": {},
     "plug": {"pivot":[19.3,11],"pose":{"on":{"c":1}}}
   },

@@ -10,18 +10,18 @@
     "knobs": {"parent":"body","fill":{"from":"ink"}},
     "window": {"parent":"body","fill":{"from":"ink"}},
     "heater": {"pivot":[12,17.8],"pose":{"on":{"c":1}},"fill":{"from":"off","to":"#ff5a3c"}},
-    "dish": {"pivot":[12,14.1]}
+    "dish": {"pivot":[12,14.1],"pose":{"off":{"a":0,"sy":0.3}}}
   },
   "transitions": {
     "on": [
       {"parts":["knobs"],"preset":"tint","at":0,"ms":200},
       {"parts":["body"],"preset":"pour","at":60,"ms":680},
       {"parts":["heater"],"preset":"flare","at":240,"ms":600},
-      {"parts":["dish"],"preset":"ignite","at":520,"ms":560}
+      {"parts":["dish"],"preset":"unfold","at":420,"ms":560}
     ],
     "off": [
       {"parts":["heater"],"preset":"bank","at":0,"ms":760},
-      {"parts":["dish"],"preset":"cool","at":120,"ms":520},
+      {"parts":["dish"],"preset":"fold","at":0,"ms":520},
       {"parts":["body"],"preset":"drain","at":260,"ms":840}
     ]
   },

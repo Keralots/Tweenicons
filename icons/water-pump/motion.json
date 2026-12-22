@@ -9,21 +9,25 @@
     "pipe": {},
     "case": {"pivot":[9.4,20],"pose":{"on":{"c":1}}},
     "well": {"parent":"case","fill":{"from":"ink"}},
-    "rotor": {"pivot":[9.4,12.6],"symmetry":120,"pose":{"on":{"c":1}}}
+    "rotor": {"pivot":[9.4,12.6],"symmetry":120,"pose":{"on":{"c":1}}},
+    "stream": {"pivot":[21,13.2],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.1}}}
   },
   "transitions": {
     "on": [
       {"parts":["case"],"preset":"jiggle","at":0,"ms":640},
-      {"parts":["rotor"],"preset":"spin-up","at":80,"ms":960}
+      {"parts":["rotor"],"preset":"spin-up","at":80,"ms":960},
+      {"parts":["stream"],"preset":"reveal","at":420,"ms":520}
     ],
     "off": [
+      {"parts":["stream"],"preset":"retract","at":0,"ms":360},
       {"parts":["rotor"],"preset":"spin-down","at":0,"ms":1000},
       {"parts":["case"],"preset":"drain","at":260,"ms":680}
     ]
   },
   "loop": {
     "on": [
-      {"parts":["rotor"],"preset":"spin","at":0,"ms":1400,"ease":"linear"}
+      {"parts":["rotor"],"preset":"spin","at":0,"ms":1400,"ease":"linear"},
+      {"parts":["stream"],"preset":"flicker","at":0,"ms":1600}
     ]
   }
 }

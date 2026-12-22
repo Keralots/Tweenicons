@@ -3,20 +3,19 @@
   "id": "awning",
   "title": "Awning",
   "ha": {"domain":"cover","device_class":"awning"},
-  "states": ["off","on"],
-  "labels": ["closed","open"],
+  "states": ["closed","open"],
   "accent": {"dark":"#ff9a63","light":"#bf4d12"},
   "parts": {
     "posts": {},
-    "canopy": {"pivot":[12,5.2],"pose":{"on":{"c":1},"off":{"sy":0.3}}},
+    "canopy": {"pivot":[12,5.2],"pose":{"open":{"c":1},"closed":{"sy":0.3}}},
     "stripes": {"parent":"canopy","fill":{"from":"ink"}},
     "bar": {}
   },
   "transitions": {
-    "on": [
+    "open": [
       {"parts":["canopy"],"preset":"unfold","at":0,"ms":900}
     ],
-    "off": [
+    "closed": [
       {"parts":["canopy"],"preset":"fold","at":0,"ms":820}
     ]
   }

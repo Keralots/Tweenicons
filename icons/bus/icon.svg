@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <g id="part-body"><rect x="1.2" y="3.6" width="21.6" height="14.8" rx="2.8"/></g>
-  <g id="part-windows"><rect x="3.4" y="6.2" width="5" height="4.8" rx="0.8"/><rect x="9.4" y="6.2" width="5" height="4.8" rx="0.8"/><rect x="15.4" y="6.2" width="5" height="4.8" rx="0.8"/></g>
-  <g id="part-line"><rect x="3.4" y="13.2" width="17" height="1.5" rx="0.7"/></g>
+  <g id="part-windows"><rect x="3.4" y="6.2" width="5" height="4.8" rx="0.8"/><rect x="9.4" y="6.2" width="5" height="4.8" rx="0.8"/></g>
+  <g id="part-line"><rect x="3.4" y="13.2" width="11" height="1.5" rx="0.7"/></g>
+  <g id="part-door"><rect x="15.6" y="6.2" width="5" height="9.6" rx="0.8"/></g>
   <g id="part-arches"><circle cx="6.6" cy="18.4" r="3.4"/><circle cx="17.4" cy="18.4" r="3.4"/></g>
   <g id="part-wheel-1"><circle cx="6.6" cy="18.4" r="2.3"/></g>
   <g id="part-wheel-2"><circle cx="17.4" cy="18.4" r="2.3"/></g>

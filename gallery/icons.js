@@ -1267,7 +1267,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"3.6\" y=\"1.6\" width=\"16.8\" height=\"20.6\" rx=\"5\"/></g>\n  <g id=\"part-gap\"><rect x=\"3.6\" y=\"12.2\" width=\"16.8\" height=\"1.6\"/></g>\n  <g id=\"part-handle\"><rect x=\"8.6\" y=\"15.6\" width=\"6.8\" height=\"2.4\" rx=\"1.2\"/></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"7.2\" r=\"3.6\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 12 7.2)\"><ellipse cx=\"12\" cy=\"5.605\" rx=\"0.95\" ry=\"1.45\"/></g><g transform=\"rotate(120 12 7.2)\"><ellipse cx=\"12\" cy=\"5.605\" rx=\"0.95\" ry=\"1.45\"/></g><g transform=\"rotate(240 12 7.2)\"><ellipse cx=\"12\" cy=\"5.605\" rx=\"0.95\" ry=\"1.45\"/></g></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"3.6\" y=\"6\" width=\"16.8\" height=\"16.4\" rx=\"4.4\"/></g>\n  <g id=\"part-gap\"><rect x=\"3.6\" y=\"14.6\" width=\"16.8\" height=\"1.5\"/></g>\n  <g id=\"part-handle\"><rect x=\"8.4\" y=\"17.6\" width=\"7.2\" height=\"2.2\" rx=\"1.1\"/></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"10.4\" r=\"3.1\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 12 10.4)\"><ellipse cx=\"12\" cy=\"9\" rx=\"0.85\" ry=\"1.25\"/></g><g transform=\"rotate(120 12 10.4)\"><ellipse cx=\"12\" cy=\"9\" rx=\"0.85\" ry=\"1.25\"/></g><g transform=\"rotate(240 12 10.4)\"><ellipse cx=\"12\" cy=\"9\" rx=\"0.85\" ry=\"1.25\"/></g></g>\n  <g id=\"part-steam-1\"><path d=\"M6.8 0.8c1 0.714 1 1.386 0 2.1s-1 1.386 0 2.1h1.6c-1 -0.714 -1 -1.386 0 -2.1s1 -1.386 0 -2.1Z\"/></g>\n  <g id=\"part-steam-2\"><path d=\"M11.2 0.8c1 0.714 1 1.386 0 2.1s-1 1.386 0 2.1h1.6c-1 -0.714 -1 -1.386 0 -2.1s1 -1.386 0 -2.1Z\"/></g>\n  <g id=\"part-steam-3\"><path d=\"M15.6 0.8c1 0.714 1 1.386 0 2.1s-1 1.386 0 2.1h1.6c-1 -0.714 -1 -1.386 0 -2.1s1 -1.386 0 -2.1Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "air-fryer",
@@ -1316,13 +1316,58 @@ window.TWEENICONS = {
      "rotor": {
       "pivot": [
        12,
-       7.2
+       10.4
       ],
       "parent": "body",
       "symmetry": 120,
       "pose": {
        "on": {
         "c": 1
+       }
+      }
+     },
+     "steam-1": {
+      "pivot": [
+       7.6,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-2": {
+      "pivot": [
+       12,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-3": {
+      "pivot": [
+       16.4,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
        }
       }
      }
@@ -1344,9 +1389,31 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 100,
        "ms": 900
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "kindle",
+       "at": 300,
+       "ms": 560,
+       "stagger": 110
       }
      ],
      "off": [
+      {
+       "parts": [
+        "steam-3",
+        "steam-2",
+        "steam-1"
+       ],
+       "preset": "ember",
+       "at": 0,
+       "ms": 480,
+       "stagger": 70
+      },
       {
        "parts": [
         "rotor"
@@ -1375,6 +1442,17 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 1800,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "flicker",
+       "at": 0,
+       "ms": 2600,
+       "stagger": 300
       }
      ]
     }
@@ -1881,7 +1959,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-bell-1\"><g transform=\"rotate(-36 5.4 5.8)\"><path d=\"M1.700 5.800a3.700 3.700 0 0 1 7.400 0Z\"/></g></g>\n  <g id=\"part-bell-2\"><g transform=\"rotate(36 18.6 5.8)\"><path d=\"M14.900 5.800a3.700 3.700 0 0 1 7.400 0Z\"/></g></g>\n  <g id=\"part-legs\"><g transform=\"rotate(129.289 6.6 19.4)\"><rect x=\"5.6\" y=\"18.4\" width=\"4.843\" height=\"2\" rx=\"1\"/></g><g transform=\"rotate(50.711 17.4 19.4)\"><rect x=\"16.4\" y=\"18.4\" width=\"4.843\" height=\"2\" rx=\"1\"/></g></g>\n  <g id=\"part-body\"><circle cx=\"12\" cy=\"13.4\" r=\"8.8\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"13.4\" r=\"6.5\"/></g>\n  <g id=\"part-hands\"><rect x=\"11.05\" y=\"9\" width=\"1.9\" height=\"5.4\" rx=\"0.95\"/><rect x=\"11.05\" y=\"12.5\" width=\"5\" height=\"1.9\" rx=\"0.95\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-bell-1\"><g transform=\"rotate(-36 5.4 5.8)\"><path d=\"M1.700 5.800a3.700 3.700 0 0 1 7.400 0Z\"/></g></g>\n  <g id=\"part-bell-2\"><g transform=\"rotate(36 18.6 5.8)\"><path d=\"M14.900 5.800a3.700 3.700 0 0 1 7.400 0Z\"/></g></g>\n  <g id=\"part-legs\"><g transform=\"rotate(129.289 6.6 19.4)\"><rect x=\"5.6\" y=\"18.4\" width=\"4.843\" height=\"2\" rx=\"1\"/></g><g transform=\"rotate(50.711 17.4 19.4)\"><rect x=\"16.4\" y=\"18.4\" width=\"4.843\" height=\"2\" rx=\"1\"/></g></g>\n  <g id=\"part-body\"><circle cx=\"12\" cy=\"13.4\" r=\"8.8\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"13.4\" r=\"6.5\"/></g>\n  <g id=\"part-hands\"><rect x=\"11.05\" y=\"9\" width=\"1.9\" height=\"5.4\" rx=\"0.95\"/><rect x=\"11.05\" y=\"12.5\" width=\"5\" height=\"1.9\" rx=\"0.95\"/></g>\n  <g id=\"part-ring-1\"><path d=\"M0.912 17.436A11.8 11.8 0 0 1 0.912 9.364A0.8 0.8 0 0 1 2.415 9.911A10.2 10.2 0 0 0 2.415 16.889A0.8 0.8 0 0 1 0.912 17.436Z\"/></g>\n  <g id=\"part-ring-2\"><path d=\"M23.088 9.364A11.8 11.8 0 0 1 23.088 17.436A0.8 0.8 0 0 1 21.585 16.889A10.2 10.2 0 0 0 21.585 9.911A0.8 0.8 0 0 1 23.088 9.364Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "alarm-clock",
@@ -1909,7 +1987,9 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
-        "c": 1
+        "c": 1,
+        "x": -0.5,
+        "y": -0.7
        }
       }
      },
@@ -1920,7 +2000,9 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
-        "c": 1
+        "c": 1,
+        "x": 0.5,
+        "y": -0.7
        }
       }
      },
@@ -1950,7 +2032,40 @@ window.TWEENICONS = {
       "parent": "body",
       "pose": {
        "on": {
+        "r": -120,
         "c": 1
+       }
+      }
+     },
+     "ring-1": {
+      "pivot": [
+       4,
+       13.4
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.5
+       }
+      }
+     },
+     "ring-2": {
+      "pivot": [
+       20,
+       13.4
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.5
        }
       }
      }
@@ -1979,12 +2094,30 @@ window.TWEENICONS = {
        "parts": [
         "hands"
        ],
-       "preset": "tint",
+       "preset": "turn",
        "at": 160,
        "ms": 400
+      },
+      {
+       "parts": [
+        "ring-1",
+        "ring-2"
+       ],
+       "preset": "flare",
+       "at": 280,
+       "ms": 440
       }
      ],
      "off": [
+      {
+       "parts": [
+        "ring-1",
+        "ring-2"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 260
+      },
       {
        "parts": [
         "bell-2",
@@ -1999,7 +2132,7 @@ window.TWEENICONS = {
        "parts": [
         "hands"
        ],
-       "preset": "drain",
+       "preset": "reset",
        "at": 80,
        "ms": 460
       },
@@ -2029,6 +2162,15 @@ window.TWEENICONS = {
         "bell-2"
        ],
        "preset": "jiggle",
+       "at": 0,
+       "ms": 1300
+      },
+      {
+       "parts": [
+        "ring-1",
+        "ring-2"
+       ],
+       "preset": "blink",
        "at": 0,
        "ms": 1300
       }
@@ -2334,10 +2476,6 @@ window.TWEENICONS = {
      "device_class": "awning"
     },
     "states": [
-     "off",
-     "on"
-    ],
-    "labels": [
      "closed",
      "open"
     ],
@@ -2353,10 +2491,10 @@ window.TWEENICONS = {
        5.2
       ],
       "pose": {
-       "on": {
+       "open": {
         "c": 1
        },
-       "off": {
+       "closed": {
         "sy": 0.3
        }
       }
@@ -2370,7 +2508,7 @@ window.TWEENICONS = {
      "bar": {}
     },
     "transitions": {
-     "on": [
+     "open": [
       {
        "parts": [
         "canopy"
@@ -2380,7 +2518,7 @@ window.TWEENICONS = {
        "ms": 900
       }
      ],
-     "off": [
+     "closed": [
       {
        "parts": [
         "canopy"
@@ -2467,7 +2605,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-strap\"><path d=\"M8 6.400V4.200q0-2.800 2.800-2.800h2.400Q16 1.400 16 4.200v2.200h-2.200V4.400q0-.8-.8-.8h-2q-.8 0-.8.8v2Z\"/></g>\n  <g id=\"part-bag\"><path d=\"M9.600 5h4.800Q20 5 20 11v9q0 2.600-2.600 2.600H6.600Q4 22.600 4 20v-9q0-6 5.600-6Z\"/><rect x=\"1.6\" y=\"12.4\" width=\"1.8\" height=\"7.6\" rx=\"0.9\"/><rect x=\"20.6\" y=\"12.4\" width=\"1.8\" height=\"7.6\" rx=\"0.9\"/></g>\n  <g id=\"part-pocket\"><path fill-rule=\"evenodd\" d=\"M8.2 13h7.6a1.6 1.6 0 0 1 1.6 1.6v4.2a1.6 1.6 0 0 1 -1.6 1.6h-7.6a1.6 1.6 0 0 1 -1.6 -1.6v-4.2a1.6 1.6 0 0 1 1.6 -1.6ZM8.8 14.6h6.4a0.6 0.6 0 0 1 0.6 0.6v3a0.6 0.6 0 0 1 -0.6 0.6h-6.4a0.6 0.6 0 0 1 -0.6 -0.6v-3a0.6 0.6 0 0 1 0.6 -0.6Z\"/></g>\n  <g id=\"part-line\"><rect x=\"8.6\" y=\"8.8\" width=\"6.8\" height=\"1.7\" rx=\"0.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-ruler\"><rect x=\"4.6\" y=\"0.8\" width=\"2.9\" height=\"10\" rx=\"0.6\"/></g>\n  <g id=\"part-pencil\"><path d=\"M16.6 10V3.6L18.1.8 19.6 3.6V10Z\"/></g>\n  <g id=\"part-strap\"><path d=\"M8 6.400V4.200q0-2.800 2.800-2.800h2.400Q16 1.400 16 4.200v2.200h-2.200V4.400q0-.8-.8-.8h-2q-.8 0-.8.8v2Z\"/></g>\n  <g id=\"part-bag\"><path d=\"M9.600 5h4.800Q20 5 20 11v9q0 2.600-2.600 2.600H6.600Q4 22.600 4 20v-9q0-6 5.600-6Z\"/><rect x=\"1.6\" y=\"12.4\" width=\"1.8\" height=\"7.6\" rx=\"0.9\"/><rect x=\"20.6\" y=\"12.4\" width=\"1.8\" height=\"7.6\" rx=\"0.9\"/></g>\n  <g id=\"part-pocket\"><path fill-rule=\"evenodd\" d=\"M8.2 13h7.6a1.6 1.6 0 0 1 1.6 1.6v4.2a1.6 1.6 0 0 1 -1.6 1.6h-7.6a1.6 1.6 0 0 1 -1.6 -1.6v-4.2a1.6 1.6 0 0 1 1.6 -1.6ZM8.8 14.6h6.4a0.6 0.6 0 0 1 0.6 0.6v3a0.6 0.6 0 0 1 -0.6 0.6h-6.4a0.6 0.6 0 0 1 -0.6 -0.6v-3a0.6 0.6 0 0 1 0.6 -0.6Z\"/></g>\n  <g id=\"part-line\"><rect x=\"8.6\" y=\"8.8\" width=\"6.8\" height=\"1.7\" rx=\"0.8\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "backpack",
@@ -2488,6 +2626,36 @@ window.TWEENICONS = {
      "light": "#0b73b3"
     },
     "parts": {
+     "ruler": {
+      "pivot": [
+       6,
+       10
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "y": 5.6,
+        "a": 0
+       }
+      }
+     },
+     "pencil": {
+      "pivot": [
+       18,
+       10
+      ],
+      "fill": {
+       "from": "#ffd05d"
+      },
+      "pose": {
+       "off": {
+        "y": 5.6,
+        "a": 0
+       }
+      }
+     },
      "strap": {},
      "bag": {
       "pivot": [
@@ -2522,9 +2690,29 @@ window.TWEENICONS = {
        "preset": "lift-swing",
        "at": 0,
        "ms": 720
+      },
+      {
+       "parts": [
+        "ruler",
+        "pencil"
+       ],
+       "preset": "hoist",
+       "at": 260,
+       "ms": 520,
+       "stagger": 110
       }
      ],
      "off": [
+      {
+       "parts": [
+        "pencil",
+        "ruler"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 420,
+       "stagger": 70
+      },
       {
        "parts": [
         "bag"
@@ -2902,10 +3090,6 @@ window.TWEENICONS = {
      "device_class": "gate"
     },
     "states": [
-     "off",
-     "on"
-    ],
-    "labels": [
      "closed",
      "open"
     ],
@@ -2920,7 +3104,7 @@ window.TWEENICONS = {
        15
       ],
       "pose": {
-       "on": {
+       "open": {
         "r": -48,
         "c": 1
        }
@@ -2944,7 +3128,7 @@ window.TWEENICONS = {
      }
     },
     "transitions": {
-     "on": [
+     "open": [
       {
        "parts": [
         "arm"
@@ -2954,7 +3138,7 @@ window.TWEENICONS = {
        "ms": 1000
       }
      ],
-     "off": [
+     "closed": [
       {
        "parts": [
         "arm"
@@ -3512,7 +3696,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-wheel-1\"><path fill-rule=\"evenodd\" d=\"M1 16a4.8 4.8 0 1 0 9.6 0 4.8 4.8 0 1 0 -9.6 0ZM2.7 16a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0 -6.2 0Z\"/><rect x=\"1.7999999999999998\" y=\"15.2\" width=\"8\" height=\"1.6\"/></g>\n  <g id=\"part-wheel-2\"><path fill-rule=\"evenodd\" d=\"M13.4 16a4.8 4.8 0 1 0 9.6 0 4.8 4.8 0 1 0 -9.6 0ZM15.1 16a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0 -6.2 0Z\"/><rect x=\"14.2\" y=\"15.2\" width=\"8\" height=\"1.6\"/></g>\n  <g id=\"part-frame\"><g transform=\"rotate(-62.745 5.8 16)\"><rect x=\"4.95\" y=\"15.15\" width=\"9.124\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 9.2 9.4)\"><rect x=\"8.35\" y=\"8.55\" width=\"7.9\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(70.769 8.6 7.4)\"><rect x=\"7.75\" y=\"6.55\" width=\"10.808\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-60.068 11.6 16)\"><rect x=\"10.75\" y=\"15.15\" width=\"9.316\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 5.8 16)\"><rect x=\"4.95\" y=\"15.15\" width=\"7.5\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(69.928 14.4 5.6)\"><rect x=\"13.55\" y=\"4.75\" width=\"12.772\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-14.036 14.4 5.6)\"><rect x=\"13.55\" y=\"4.75\" width=\"4.998\" height=\"1.7\" rx=\"0.85\"/></g><rect x=\"6.2\" y=\"6.2\" width=\"4.8\" height=\"1.9\" rx=\"0.9\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-wheel-1\"><path fill-rule=\"evenodd\" d=\"M1 16a4.8 4.8 0 1 0 9.6 0 4.8 4.8 0 1 0 -9.6 0ZM2.7 16a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0 -6.2 0Z\"/><rect x=\"1.7999999999999998\" y=\"15.2\" width=\"8\" height=\"1.6\"/></g>\n  <g id=\"part-wheel-2\"><path fill-rule=\"evenodd\" d=\"M13.4 16a4.8 4.8 0 1 0 9.6 0 4.8 4.8 0 1 0 -9.6 0ZM15.1 16a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0 -6.2 0Z\"/><rect x=\"14.2\" y=\"15.2\" width=\"8\" height=\"1.6\"/></g>\n  <g id=\"part-frame\"><g transform=\"rotate(-62.745 5.8 16)\"><rect x=\"4.95\" y=\"15.15\" width=\"9.124\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 9.2 9.4)\"><rect x=\"8.35\" y=\"8.55\" width=\"7.9\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(70.769 8.6 7.4)\"><rect x=\"7.75\" y=\"6.55\" width=\"10.808\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-60.068 11.6 16)\"><rect x=\"10.75\" y=\"15.15\" width=\"9.316\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 5.8 16)\"><rect x=\"4.95\" y=\"15.15\" width=\"7.5\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(69.928 14.4 5.6)\"><rect x=\"13.55\" y=\"4.75\" width=\"12.772\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-14.036 14.4 5.6)\"><rect x=\"13.55\" y=\"4.75\" width=\"4.998\" height=\"1.7\" rx=\"0.85\"/></g><rect x=\"6.2\" y=\"6.2\" width=\"4.8\" height=\"1.9\" rx=\"0.9\"/></g>\n  <g id=\"part-wind-1\"><rect x=\"0.8\" y=\"3.4\" width=\"6.2\" height=\"1.6\" rx=\"0.8\"/></g>\n  <g id=\"part-wind-2\"><rect x=\"0.8\" y=\"8\" width=\"4\" height=\"1.6\" rx=\"0.8\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "bicycle",
@@ -3558,6 +3742,36 @@ window.TWEENICONS = {
         "c": 1
        }
       }
+     },
+     "wind-1": {
+      "pivot": [
+       7,
+       4.2
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     },
+     "wind-2": {
+      "pivot": [
+       4.8,
+       8.8
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
      }
     },
     "transitions": {
@@ -3578,9 +3792,29 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 0,
        "ms": 1000
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-2"
+       ],
+       "preset": "shoot",
+       "at": 300,
+       "ms": 420,
+       "stagger": 90
       }
      ],
      "off": [
+      {
+       "parts": [
+        "wind-2",
+        "wind-1"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 320,
+       "stagger": 50
+      },
       {
        "parts": [
         "wheel-1",
@@ -3619,6 +3853,16 @@ window.TWEENICONS = {
        "preset": "thud",
        "at": 0,
        "ms": 2400
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-2"
+       ],
+       "preset": "breeze",
+       "at": 0,
+       "ms": 2400,
+       "stagger": 300
       }
      ]
     }
@@ -4327,7 +4571,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"1.2\" y=\"3.6\" width=\"21.6\" height=\"14.8\" rx=\"2.8\"/></g>\n  <g id=\"part-windows\"><rect x=\"3.4\" y=\"6.2\" width=\"5\" height=\"4.8\" rx=\"0.8\"/><rect x=\"9.4\" y=\"6.2\" width=\"5\" height=\"4.8\" rx=\"0.8\"/><rect x=\"15.4\" y=\"6.2\" width=\"5\" height=\"4.8\" rx=\"0.8\"/></g>\n  <g id=\"part-line\"><rect x=\"3.4\" y=\"13.2\" width=\"17\" height=\"1.5\" rx=\"0.7\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6.6\" cy=\"18.4\" r=\"3.4\"/><circle cx=\"17.4\" cy=\"18.4\" r=\"3.4\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6.6\" cy=\"18.4\" r=\"2.3\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"17.4\" cy=\"18.4\" r=\"2.3\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"1.2\" y=\"3.6\" width=\"21.6\" height=\"14.8\" rx=\"2.8\"/></g>\n  <g id=\"part-windows\"><rect x=\"3.4\" y=\"6.2\" width=\"5\" height=\"4.8\" rx=\"0.8\"/><rect x=\"9.4\" y=\"6.2\" width=\"5\" height=\"4.8\" rx=\"0.8\"/></g>\n  <g id=\"part-line\"><rect x=\"3.4\" y=\"13.2\" width=\"11\" height=\"1.5\" rx=\"0.7\"/></g>\n  <g id=\"part-door\"><rect x=\"15.6\" y=\"6.2\" width=\"5\" height=\"9.6\" rx=\"0.8\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6.6\" cy=\"18.4\" r=\"3.4\"/><circle cx=\"17.4\" cy=\"18.4\" r=\"3.4\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6.6\" cy=\"18.4\" r=\"2.3\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"17.4\" cy=\"18.4\" r=\"2.3\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "bus",
@@ -4371,6 +4615,21 @@ window.TWEENICONS = {
        "from": "ink"
       }
      },
+     "door": {
+      "parent": "body",
+      "pivot": [
+       18.1,
+       6.2
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "sy": 0.5
+       }
+      }
+     },
      "arches": {
       "parent": "body",
       "fill": {
@@ -4399,9 +4658,25 @@ window.TWEENICONS = {
        "preset": "thud",
        "at": 0,
        "ms": 700
+      },
+      {
+       "parts": [
+        "door"
+       ],
+       "preset": "unfold",
+       "at": 420,
+       "ms": 480
       }
      ],
      "off": [
+      {
+       "parts": [
+        "door"
+       ],
+       "preset": "fold",
+       "at": 0,
+       "ms": 420
+      },
       {
        "parts": [
         "body"
@@ -4632,8 +4907,8 @@ window.TWEENICONS = {
      },
      "event": {
       "pivot": [
-       16.5,
-       17.1
+       17.9,
+       18.4
       ],
       "fill": {
        "from": "off",
@@ -4641,8 +4916,8 @@ window.TWEENICONS = {
       },
       "pose": {
        "on": {
-        "sx": 1.3,
-        "sy": 1.3,
+        "sx": 2.6,
+        "sy": 2.7,
         "c": 1
        }
       }
@@ -4662,7 +4937,7 @@ window.TWEENICONS = {
        "parts": [
         "event"
        ],
-       "preset": "flare",
+       "preset": "expand",
        "at": 240,
        "ms": 560
       }
@@ -4672,7 +4947,7 @@ window.TWEENICONS = {
        "parts": [
         "event"
        ],
-       "preset": "drain",
+       "preset": "join",
        "at": 0,
        "ms": 480
       },
@@ -5000,7 +5275,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><path d=\"M3 18Q1.4 18 1.4 16.4V13Q1.4 11.4 3 11.1L5 10.7 7.4 6.2Q8.1 5 9.5 5h4q1.3 0 2.1 1l3.3 4.3 2.1.6q1.6.4 1.6 2v3.5Q22.6 18 21 18Z\"/></g>\n  <g id=\"part-windows\"><path d=\"M9.1 6.9q.2-.3.6-.3h2v4H7.2Z\"/><path d=\"M13.2 6.6h.3q.5 0 .8.4l2.8 3.6h-3.9Z\"/></g>\n  <g id=\"part-light\"><rect x=\"20\" y=\"12.3\" width=\"2.6\" height=\"1.8\" rx=\"0.7\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6.7\" cy=\"17.7\" r=\"3.5\"/><circle cx=\"17.3\" cy=\"17.7\" r=\"3.5\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6.7\" cy=\"17.7\" r=\"2.4\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"17.3\" cy=\"17.7\" r=\"2.4\"/></g>\n  <g id=\"part-hub-1\"><rect x=\"5.2\" y=\"17.2\" width=\"3\" height=\"1\" rx=\"0.4\"/></g>\n  <g id=\"part-hub-2\"><rect x=\"15.8\" y=\"17.2\" width=\"3\" height=\"1\" rx=\"0.4\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-roof\"><path d=\"M11.200 1.300q.8-.6 1.600 0l10 7.200q.9.700.2 1.600t-1.600.3L12 3.800 2.600 10.400q-.9.600-1.600-.3t.2-1.600Z\"/></g>\n  <g id=\"part-body\"><path d=\"M3 18Q1.4 18 1.4 16.4V13Q1.4 11.4 3 11.1L5 10.7 7.4 6.2Q8.1 5 9.5 5h4q1.3 0 2.1 1l3.3 4.3 2.1.6q1.6.4 1.6 2v3.5Q22.6 18 21 18Z\"/></g>\n  <g id=\"part-windows\"><path d=\"M9.1 6.9q.2-.3.6-.3h2v4H7.2Z\"/><path d=\"M13.2 6.6h.3q.5 0 .8.4l2.8 3.6h-3.9Z\"/></g>\n  <g id=\"part-light\"><rect x=\"20\" y=\"12.3\" width=\"2.6\" height=\"1.8\" rx=\"0.7\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6.7\" cy=\"17.7\" r=\"3.5\"/><circle cx=\"17.3\" cy=\"17.7\" r=\"3.5\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6.7\" cy=\"17.7\" r=\"2.4\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"17.3\" cy=\"17.7\" r=\"2.4\"/></g>\n  <g id=\"part-hub-1\"><rect x=\"5.2\" y=\"17.2\" width=\"3\" height=\"1\" rx=\"0.4\"/></g>\n  <g id=\"part-hub-2\"><rect x=\"15.8\" y=\"17.2\" width=\"3\" height=\"1\" rx=\"0.4\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "car",
@@ -5021,16 +5296,30 @@ window.TWEENICONS = {
      "light": "#2766c0"
     },
     "parts": {
+     "roof": {
+      "pivot": [
+       12,
+       1
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "not_home": {
+        "a": 0,
+        "y": -3
+       }
+      }
+     },
      "body": {
       "pivot": [
        12,
-       18
+       21.1
       ],
       "pose": {
-       "not_home": {
-        "x": -0.8
-       },
        "home": {
+        "sx": 0.8,
+        "sy": 0.8,
         "c": 1
        }
       }
@@ -5068,22 +5357,14 @@ window.TWEENICONS = {
        6.7,
        17.7
       ],
-      "pose": {
-       "not_home": {
-        "x": -0.8
-       }
-      }
+      "parent": "body"
      },
      "wheel-2": {
       "pivot": [
        17.3,
        17.7
       ],
-      "pose": {
-       "not_home": {
-        "x": -0.8
-       }
-      }
+      "parent": "body"
      },
      "hub-1": {
       "pivot": [
@@ -5092,16 +5373,14 @@ window.TWEENICONS = {
       ],
       "symmetry": 180,
       "pose": {
-       "not_home": {
-        "x": -0.8
-       },
        "home": {
         "r": 180
        }
       },
       "fill": {
        "from": "ink"
-      }
+      },
+      "parent": "body"
      },
      "hub-2": {
       "pivot": [
@@ -5110,16 +5389,14 @@ window.TWEENICONS = {
       ],
       "symmetry": 180,
       "pose": {
-       "not_home": {
-        "x": -0.8
-       },
        "home": {
         "r": 180
        }
       },
       "fill": {
        "from": "ink"
-      }
+      },
+      "parent": "body"
      }
     },
     "transitions": {
@@ -5130,26 +5407,32 @@ window.TWEENICONS = {
        ],
        "preset": "thud",
        "at": 0,
-       "ms": 760
+       "ms": 720
       },
       {
        "parts": [
-        "wheel-1",
-        "wheel-2",
         "hub-1",
         "hub-2"
        ],
-       "preset": "thud",
+       "preset": "turn",
        "at": 0,
-       "ms": 760
+       "ms": 720
+      },
+      {
+       "parts": [
+        "roof"
+       ],
+       "preset": "drop",
+       "at": 240,
+       "ms": 560
       },
       {
        "parts": [
         "light"
        ],
        "preset": "flare",
-       "at": 420,
-       "ms": 480
+       "at": 520,
+       "ms": 440
       }
      ],
      "not_home": [
@@ -5159,25 +5442,31 @@ window.TWEENICONS = {
        ],
        "preset": "shade",
        "at": 0,
-       "ms": 300
+       "ms": 260
+      },
+      {
+       "parts": [
+        "roof"
+       ],
+       "preset": "hoist",
+       "at": 0,
+       "ms": 480
       },
       {
        "parts": [
         "body"
        ],
        "preset": "reset",
-       "at": 100,
+       "at": 140,
        "ms": 760
       },
       {
        "parts": [
-        "wheel-1",
-        "wheel-2",
         "hub-1",
         "hub-2"
        ],
        "preset": "reset",
-       "at": 100,
+       "at": 140,
        "ms": 760
       }
      ]
@@ -6573,11 +6862,27 @@ window.TWEENICONS = {
       "pivot": [
        14.7,
        18.1
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "x": 5
+       }
+      }
      },
      "coffee": {
       "fill": {
        "from": "ink"
+      },
+      "parent": "cup",
+      "pivot": [
+       14.7,
+       18.1
+      ],
+      "pose": {
+       "off": {
+        "a": 0
+       }
       }
      }
     },
@@ -6604,16 +6909,24 @@ window.TWEENICONS = {
         "stream"
        ],
        "preset": "pour",
-       "at": 300,
+       "at": 560,
        "ms": 420
       },
       {
        "parts": [
         "cup"
        ],
-       "preset": "ignite",
-       "at": 520,
-       "ms": 520
+       "preset": "glide",
+       "at": 60,
+       "ms": 560
+      },
+      {
+       "parts": [
+        "coffee"
+       ],
+       "preset": "reveal",
+       "at": 300,
+       "ms": 300
       }
      ],
      "off": [
@@ -6629,9 +6942,9 @@ window.TWEENICONS = {
        "parts": [
         "cup"
        ],
-       "preset": "tug",
-       "at": 220,
-       "ms": 420
+       "preset": "glide",
+       "at": 300,
+       "ms": 520
       },
       {
        "parts": [
@@ -6640,6 +6953,14 @@ window.TWEENICONS = {
        "preset": "drain",
        "at": 200,
        "ms": 760
+      },
+      {
+       "parts": [
+        "coffee"
+       ],
+       "preset": "shade",
+       "at": 260,
+       "ms": 220
       }
      ]
     },
@@ -7317,7 +7638,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-coin\"><circle cx=\"12\" cy=\"12\" r=\"10.4\"/></g>\n  <g id=\"part-sign\"><path d=\"M15.375 14.638A1.05 1.05 0 0 1 16.781 16.199A5.65 5.65 0 1 1 16.781 7.801A1.05 1.05 0 0 1 15.375 9.362A3.55 3.55 0 1 0 15.375 14.638Z\"/><rect x=\"6.2\" y=\"9.6\" width=\"7\" height=\"1.7\" rx=\"0.8\"/><rect x=\"6.2\" y=\"12.8\" width=\"7\" height=\"1.7\" rx=\"0.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-back\"><circle cx=\"14.4\" cy=\"9.4\" r=\"8.3\"/></g>\n  <g id=\"part-halo\"><circle cx=\"9.6\" cy=\"14.3\" r=\"9.6\"/></g>\n  <g id=\"part-coin\"><circle cx=\"12\" cy=\"12\" r=\"10.4\"/></g>\n  <g id=\"part-sign\"><path d=\"M15.375 14.638A1.05 1.05 0 0 1 16.781 16.199A5.65 5.65 0 1 1 16.781 7.801A1.05 1.05 0 0 1 15.375 9.362A3.55 3.55 0 1 0 15.375 14.638Z\"/><rect x=\"6.2\" y=\"9.6\" width=\"7\" height=\"1.7\" rx=\"0.8\"/><rect x=\"6.2\" y=\"12.8\" width=\"7\" height=\"1.7\" rx=\"0.8\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "cost",
@@ -7339,6 +7660,38 @@ window.TWEENICONS = {
      "light": "#ac6600"
     },
     "parts": {
+     "back": {
+      "pivot": [
+       14.4,
+       9.4
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.6,
+        "sy": 0.6
+       }
+      }
+     },
+     "halo": {
+      "pivot": [
+       9.6,
+       14.3
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.6,
+        "sy": 0.6
+       }
+      }
+     },
      "coin": {
       "pivot": [
        12,
@@ -7346,7 +7699,11 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
-        "c": 1
+        "c": 1,
+        "sx": 0.8,
+        "sy": 0.8,
+        "x": -2.4,
+        "y": 2.3
        },
        "off": {
         "sx": 0.9,
@@ -7367,12 +7724,30 @@ window.TWEENICONS = {
        "parts": [
         "coin"
        ],
-       "preset": "ignite",
+       "preset": "turn",
        "at": 0,
        "ms": 640
+      },
+      {
+       "parts": [
+        "back",
+        "halo"
+       ],
+       "preset": "flare",
+       "at": 240,
+       "ms": 520
       }
      ],
      "off": [
+      {
+       "parts": [
+        "halo",
+        "back"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 300
+      },
       {
        "parts": [
         "coin"
@@ -7543,6 +7918,9 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "y": 5.6
        }
       }
      },
@@ -7554,6 +7932,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "y": 5.6,
+        "a": 0
        }
       }
      },
@@ -7585,27 +7967,49 @@ window.TWEENICONS = {
       {
        "parts": [
         "disk-4",
-        "disk-3",
-        "disk-2",
+        "disk-3"
+       ],
+       "preset": "tint",
+       "at": 0,
+       "ms": 360,
+       "stagger": 80
+      },
+      {
+       "parts": [
+        "disk-2"
+       ],
+       "preset": "hoist",
+       "at": 160,
+       "ms": 520
+      },
+      {
+       "parts": [
         "disk-1"
        ],
-       "preset": "snap",
-       "at": 0,
-       "ms": 520,
-       "stagger": 120
+       "preset": "hoist",
+       "at": 120,
+       "ms": 600
       }
      ],
      "off": [
       {
        "parts": [
         "disk-1",
-        "disk-2",
+        "disk-2"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 520,
+       "stagger": 40
+      },
+      {
+       "parts": [
         "disk-3",
         "disk-4"
        ],
        "preset": "drain",
-       "at": 0,
-       "ms": 560,
+       "at": 240,
+       "ms": 520,
        "stagger": 90
       }
      ]
@@ -8004,7 +8408,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2.6\" y=\"2.6\" width=\"18.8\" height=\"18.8\" rx=\"5\"/></g>\n  <g id=\"part-pips\"><circle cx=\"7.4\" cy=\"7.4\" r=\"1.8\"/><circle cx=\"16.6\" cy=\"7.4\" r=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/><circle cx=\"7.4\" cy=\"16.6\" r=\"1.8\"/><circle cx=\"16.6\" cy=\"16.6\" r=\"1.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2.6\" y=\"2.6\" width=\"18.8\" height=\"18.8\" rx=\"5\"/></g>\n  <g id=\"part-pips\"><circle cx=\"12\" cy=\"12\" r=\"1.9\"/></g>\n  <g id=\"part-corners\"><circle cx=\"7.2\" cy=\"7.2\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"7.2\" r=\"1.9\"/><circle cx=\"7.2\" cy=\"16.8\" r=\"1.9\"/><circle cx=\"16.8\" cy=\"16.8\" r=\"1.9\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "dice",
@@ -8013,8 +8417,8 @@ window.TWEENICONS = {
      "domain": "input_button"
     },
     "states": [
-     "off",
-     "on"
+     "idle",
+     "pressed"
     ],
     "labels": [
      "Ready",
@@ -8032,11 +8436,11 @@ window.TWEENICONS = {
       ],
       "symmetry": 90,
       "pose": {
-       "on": {
+       "pressed": {
         "r": 180,
         "c": 1
        },
-       "off": {
+       "idle": {
         "sx": 0.92,
         "sy": 0.92
        }
@@ -8047,10 +8451,27 @@ window.TWEENICONS = {
       "fill": {
        "from": "ink"
       }
+     },
+     "corners": {
+      "pivot": [
+       12,
+       12
+      ],
+      "parent": "body",
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "idle": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
      }
     },
     "transitions": {
-     "on": [
+     "pressed": [
       {
        "parts": [
         "body"
@@ -8058,9 +8479,25 @@ window.TWEENICONS = {
        "preset": "turn",
        "at": 0,
        "ms": 900
+      },
+      {
+       "parts": [
+        "corners"
+       ],
+       "preset": "flare",
+       "at": 420,
+       "ms": 460
       }
      ],
-     "off": [
+     "idle": [
+      {
+       "parts": [
+        "corners"
+       ],
+       "preset": "bank",
+       "at": 0,
+       "ms": 420
+      },
       {
        "parts": [
         "body"
@@ -9201,7 +9638,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2.5\" y=\"1.5\" width=\"19\" height=\"21\" rx=\"2\"/></g>\n  <g id=\"part-vents\"><rect x=\"4.6\" y=\"3.6\" width=\"6.5\" height=\"1.6\" rx=\"0.7\"/></g>\n  <g id=\"part-knob\"><circle cx=\"17.6\" cy=\"4.4\" r=\"1.5\"/></g>\n  <g id=\"part-glass\"><circle cx=\"12\" cy=\"14.4\" r=\"6.5\"/></g>\n  <g id=\"part-heat-1\"><path d=\"M7.7 11c1 1.156 1 2.244 0 3.4s-1 2.244 0 3.4h1.6c-1 -1.156 -1 -2.244 0 -3.4s1 -2.244 0 -3.4Z\"/></g>\n  <g id=\"part-heat-2\"><path d=\"M11.2 10c1 1.496 1 2.904 0 4.4s-1 2.904 0 4.4h1.6c-1 -1.496 -1 -2.904 0 -4.4s1 -2.904 0 -4.4Z\"/></g>\n  <g id=\"part-heat-3\"><path d=\"M14.7 11c1 1.156 1 2.244 0 3.4s-1 2.244 0 3.4h1.6c-1 -1.156 -1 -2.244 0 -3.4s1 -2.244 0 -3.4Z\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2.5\" y=\"1.5\" width=\"19\" height=\"21\" rx=\"2\"/></g>\n  <g id=\"part-vents\"><rect x=\"4.6\" y=\"3.6\" width=\"6.5\" height=\"1.6\" rx=\"0.7\"/></g>\n  <g id=\"part-knob\"><circle cx=\"17.6\" cy=\"4.4\" r=\"1.5\"/></g>\n  <g id=\"part-glass\"><circle cx=\"12\" cy=\"14.4\" r=\"6.5\"/></g>\n  <g id=\"part-clothes\"><path d=\"M9.900 10.600q2.100 1.700 4.200 0l3 1.700-1.300 2.500-1.300-.6v4.100q0 .6-.6.600h-3.800q-.6 0-.6-.6v-4.100l-1.300.6-1.300-2.500Z\"/></g>\n  <g id=\"part-heat-1\"><path d=\"M7.7 11c1 1.156 1 2.244 0 3.4s-1 2.244 0 3.4h1.6c-1 -1.156 -1 -2.244 0 -3.4s1 -2.244 0 -3.4Z\"/></g>\n  <g id=\"part-heat-2\"><path d=\"M11.2 10c1 1.496 1 2.904 0 4.4s-1 2.904 0 4.4h1.6c-1 -1.496 -1 -2.904 0 -4.4s1 -2.904 0 -4.4Z\"/></g>\n  <g id=\"part-heat-3\"><path d=\"M14.7 11c1 1.156 1 2.244 0 3.4s-1 2.244 0 3.4h1.6c-1 -1.156 -1 -2.244 0 -3.4s1 -2.244 0 -3.4Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "dryer",
@@ -9260,6 +9697,18 @@ window.TWEENICONS = {
        "from": "ink"
       }
      },
+     "clothes": {
+      "pivot": [
+       12,
+       14.4
+      ],
+      "pose": {
+       "on": {
+        "a": 0,
+        "sy": 0.4
+       }
+      }
+     },
      "heat-1": {
       "pivot": [
        8.5,
@@ -9268,6 +9717,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "a": 0,
+        "sy": 0.3
        }
       }
      },
@@ -9279,6 +9732,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "a": 0,
+        "sy": 0.3
        }
       }
      },
@@ -9290,6 +9747,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "a": 0,
+        "sy": 0.3
        }
       }
      }
@@ -9322,6 +9783,14 @@ window.TWEENICONS = {
        "at": 260,
        "ms": 620,
        "stagger": 110
+      },
+      {
+       "parts": [
+        "clothes"
+       ],
+       "preset": "dim",
+       "at": 0,
+       "ms": 300
       }
      ],
      "off": [
@@ -9351,6 +9820,14 @@ window.TWEENICONS = {
        "preset": "tug",
        "at": 60,
        "ms": 320
+      },
+      {
+       "parts": [
+        "clothes"
+       ],
+       "preset": "drop",
+       "at": 420,
+       "ms": 480
       }
      ]
     },
@@ -10003,7 +10480,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"3.6\"/></g>\n  <g id=\"part-port\"><path d=\"M5.400 9.400q0-.8.8-.8h2.400V6.400q0-.8.8-.8h5.200q.8 0 .8.8v2.200h2.400q.8 0 .8.8v8.400q0 .8-.8.8H6.200q-.8 0-.8-.8Z\"/></g>\n  <g id=\"part-pin-1\"><rect x=\"6.8\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-2\"><rect x=\"9.600000000000001\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-3\"><rect x=\"12.4\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-4\"><rect x=\"15.200000000000001\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"3.6\"/></g>\n  <g id=\"part-port\"><path d=\"M5.400 9.400q0-.8.8-.8h2.400V6.400q0-.8.8-.8h5.200q.8 0 .8.8v2.200h2.400q.8 0 .8.8v8.400q0 .8-.8.8H6.200q-.8 0-.8-.8Z\"/></g>\n  <g id=\"part-pin-1\"><rect x=\"6.8\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-2\"><rect x=\"9.600000000000001\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-3\"><rect x=\"12.4\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-pin-4\"><rect x=\"15.200000000000001\" y=\"13.2\" width=\"1.7\" height=\"5.4\" rx=\"0.3\"/></g>\n  <g id=\"part-slot\"><rect x=\"8.9\" y=\"17\" width=\"6.2\" height=\"5.6\"/></g>\n  <g id=\"part-plug\"><rect x=\"7\" y=\"10.4\" width=\"10\" height=\"7.2\" rx=\"1\"/><rect x=\"10.4\" y=\"17\" width=\"3.2\" height=\"6.2\" rx=\"0.6\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "ethernet",
@@ -10097,6 +10574,36 @@ window.TWEENICONS = {
         "c": 1
        }
       }
+     },
+     "slot": {
+      "fill": {
+       "from": "ink"
+      },
+      "pivot": [
+       12,
+       22
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "y": 3
+       }
+      }
+     },
+     "plug": {
+      "pivot": [
+       12,
+       22
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "y": 7
+       }
+      }
      }
     },
     "transitions": {
@@ -10120,9 +10627,41 @@ window.TWEENICONS = {
        "at": 120,
        "ms": 420,
        "stagger": 90
+      },
+      {
+       "parts": [
+        "slot"
+       ],
+       "preset": "hoist",
+       "at": 260,
+       "ms": 480
+      },
+      {
+       "parts": [
+        "plug"
+       ],
+       "preset": "hoist",
+       "at": 260,
+       "ms": 520
       }
      ],
      "off": [
+      {
+       "parts": [
+        "plug"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 420
+      },
+      {
+       "parts": [
+        "slot"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 420
+      },
       {
        "parts": [
         "pin-4",
@@ -10194,6 +10733,11 @@ window.TWEENICONS = {
        8.4
       ],
       "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.3,
+        "sy": 0.3
+       },
        "on": {
         "c": 1,
         "sx": 1.1,
@@ -10283,7 +10827,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-blades\"><g transform=\"rotate(0 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g><g transform=\"rotate(120 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g><g transform=\"rotate(240 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g></g>\n  <g id=\"part-hub\"><circle cx=\"12\" cy=\"12\" r=\"3.55\"/></g>\n  <g id=\"part-motor\"><circle cx=\"12\" cy=\"12\" r=\"2.25\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-swirl\"><path d=\"M16.019 0.959A11.75 11.75 0 0 1 23.636 10.365A0.85 0.85 0 0 1 21.952 10.601A10.05 10.05 0 0 0 15.437 2.556A0.85 0.85 0 0 1 16.019 0.959Z\"/><path d=\"M19.553 21.001A11.75 11.75 0 0 1 7.598 22.894A0.85 0.85 0 0 1 8.235 21.318A10.05 10.05 0 0 0 18.46 19.699A0.85 0.85 0 0 1 19.553 21.001Z\"/><path d=\"M0.429 14.04A11.75 11.75 0 0 1 4.766 2.741A0.85 0.85 0 0 1 5.813 4.08A10.05 10.05 0 0 0 2.103 13.745A0.85 0.85 0 0 1 0.429 14.04Z\"/></g>\n  <g id=\"part-blades\"><g transform=\"rotate(0 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g><g transform=\"rotate(120 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g><g transform=\"rotate(240 12 12)\"><path fill-rule=\"evenodd\" d=\"M10.45 10.5C8.8 7.8 9.4 2 13.3 1.65c3.4-.3 6.1 3.8 4.45 5.84-1.2 1.5-3.34.95-4.45 3.21Z\"/></g></g>\n  <g id=\"part-hub\"><circle cx=\"12\" cy=\"12\" r=\"3.55\"/></g>\n  <g id=\"part-motor\"><circle cx=\"12\" cy=\"12\" r=\"2.25\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "fan",
@@ -10300,11 +10844,30 @@ window.TWEENICONS = {
      "light": "#007d94"
     },
     "parts": {
+     "swirl": {
+      "pivot": [
+       12,
+       12
+      ],
+      "symmetry": 120,
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.7,
+        "sy": 0.7
+       }
+      }
+     },
      "blades": {
       "pose": {
        "on": {
         "r": 240,
-        "c": 1
+        "c": 1,
+        "sx": 0.8,
+        "sy": 0.8
        }
       },
       "symmetry": 120
@@ -10340,9 +10903,25 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 935,
        "ease": "in"
+      },
+      {
+       "parts": [
+        "swirl"
+       ],
+       "preset": "flare",
+       "at": 360,
+       "ms": 560
       }
      ],
      "off": [
+      {
+       "parts": [
+        "swirl"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 360
+      },
       {
        "parts": [
         "blades"
@@ -10372,13 +10951,22 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 600,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "swirl"
+       ],
+       "preset": "spin",
+       "at": 0,
+       "ms": 1800,
+       "ease": "linear"
       }
      ]
     }
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-line-1\"><path d=\"M3.733 9.03A1 1 0 0 1 1.811 8.478A10.6 10.6 0 0 1 22.189 8.478A1 1 0 0 1 20.267 9.03A8.6 8.6 0 0 0 3.733 9.03Z\"/></g>\n  <g id=\"part-line-2\"><path d=\"M6.8 11.4A1 1 0 0 1 4.8 11.4A7.2 7.2 0 0 1 19.2 11.4A1 1 0 0 1 17.2 11.4A5.2 5.2 0 0 0 6.8 11.4Z\"/><rect x=\"4.8\" y=\"11\" width=\"2\" height=\"6.6\" rx=\"1\"/><rect x=\"17.2\" y=\"11\" width=\"2\" height=\"8.4\" rx=\"1\"/></g>\n  <g id=\"part-line-3\"><path d=\"M10.2 11.4A1 1 0 0 1 8.2 11.4A3.8 3.8 0 0 1 15.8 11.4A1 1 0 0 1 13.8 11.4A1.8 1.8 0 0 0 10.2 11.4Z\"/><rect x=\"8.2\" y=\"11\" width=\"2\" height=\"9.6\" rx=\"1\"/><rect x=\"13.8\" y=\"11\" width=\"2\" height=\"11.4\" rx=\"1\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-line-1\"><path d=\"M3.733 9.03A1 1 0 0 1 1.811 8.478A10.6 10.6 0 0 1 22.189 8.478A1 1 0 0 1 20.267 9.03A8.6 8.6 0 0 0 3.733 9.03Z\"/></g>\n  <g id=\"part-line-2\"><path d=\"M6.8 11.4A1 1 0 0 1 4.8 11.4A7.2 7.2 0 0 1 19.2 11.4A1 1 0 0 1 17.2 11.4A5.2 5.2 0 0 0 6.8 11.4Z\"/><rect x=\"4.8\" y=\"11\" width=\"2\" height=\"6.6\" rx=\"1\"/><rect x=\"17.2\" y=\"11\" width=\"2\" height=\"8.4\" rx=\"1\"/></g>\n  <g id=\"part-line-3\"><path d=\"M10.2 11.4A1 1 0 0 1 8.2 11.4A3.8 3.8 0 0 1 15.8 11.4A1 1 0 0 1 13.8 11.4A1.8 1.8 0 0 0 10.2 11.4Z\"/><rect x=\"8.2\" y=\"11\" width=\"2\" height=\"9.6\" rx=\"1\"/><rect x=\"13.8\" y=\"11\" width=\"2\" height=\"11.4\" rx=\"1\"/></g>\n  <g id=\"part-halo\"><circle cx=\"16.8\" cy=\"16.8\" r=\"6.3\"/></g>\n  <g id=\"part-tick\"><g transform=\"rotate(45 12.8 17)\"><rect x=\"11.6\" y=\"15.8\" width=\"6.36\" height=\"2.4\" rx=\"1.2\"/></g><g transform=\"rotate(-48.013 15.6 19.8)\"><rect x=\"14.4\" y=\"18.6\" width=\"10.472\" height=\"2.4\" rx=\"1.2\"/></g></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "fingerprint",
@@ -10431,6 +11019,38 @@ window.TWEENICONS = {
         "c": 1
        }
       }
+     },
+     "halo": {
+      "pivot": [
+       16.8,
+       16.8
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "sx": 0.1,
+        "sy": 0.1,
+        "a": 0
+       }
+      }
+     },
+     "tick": {
+      "pivot": [
+       16.8,
+       16.8
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "sx": 0.2,
+        "sy": 0.2,
+        "a": 0
+       }
+      }
      }
     },
     "transitions": {
@@ -10445,9 +11065,41 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 520,
        "stagger": 160
+      },
+      {
+       "parts": [
+        "halo"
+       ],
+       "preset": "reveal",
+       "at": 420,
+       "ms": 360
+      },
+      {
+       "parts": [
+        "tick"
+       ],
+       "preset": "flare",
+       "at": 540,
+       "ms": 460
       }
      ],
      "off": [
+      {
+       "parts": [
+        "tick"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 240
+      },
+      {
+       "parts": [
+        "halo"
+       ],
+       "preset": "shade",
+       "at": 60,
+       "ms": 300
+      },
       {
        "parts": [
         "line-1",
@@ -10676,7 +11328,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-handle\"><path d=\"M7.400 7V4.400q0-2.600 2.600-2.600h4q2.600 0 2.600 2.600V7h-2.200V4.800q0-.8-.8-.8h-3.200q-.8 0-.8.8V7Z\"/></g>\n  <g id=\"part-case\"><rect x=\"1.4\" y=\"6.6\" width=\"21.2\" height=\"15.4\" rx=\"3.2\"/></g>\n  <g id=\"part-cross\"><rect x=\"10.4\" y=\"9.4\" width=\"3.2\" height=\"9.8\" rx=\"0.8\"/><rect x=\"7.1\" y=\"12.7\" width=\"9.8\" height=\"3.2\" rx=\"0.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-handle\"><path d=\"M7.400 8.600V6.600q0-2.400 2.600-2.400h4q2.600 0 2.600 2.400v2h-2.200V7q0-.7-.8-.7h-3.200q-.8 0-.8.7v1.600Z\"/></g>\n  <g id=\"part-lid\"><path d=\"M4 8.200h16q2.600 0 2.600 2.600v1.200H1.400v-1.200q0-2.600 2.600-2.600Z\"/></g>\n  <g id=\"part-case\"><path d=\"M1.400 12.800h21.200v6.400q0 3.200-3.200 3.200H4.600q-3.200 0-3.200-3.200Z\"/></g>\n  <g id=\"part-cross\"><rect x=\"10.5\" y=\"13.7\" width=\"3\" height=\"7.4\" rx=\"0.7\"/><rect x=\"8.3\" y=\"15.9\" width=\"7.4\" height=\"3\" rx=\"0.7\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "first-aid",
@@ -10697,7 +11349,29 @@ window.TWEENICONS = {
      "light": "#c93620"
     },
     "parts": {
-     "handle": {},
+     "handle": {
+      "pivot": [
+       2,
+       12
+      ],
+      "pose": {
+       "on": {
+        "r": -15
+       }
+      }
+     },
+     "lid": {
+      "pivot": [
+       2,
+       12
+      ],
+      "pose": {
+       "on": {
+        "r": -15,
+        "c": 1
+       }
+      }
+     },
      "case": {
       "pivot": [
        12,
@@ -10722,7 +11396,7 @@ window.TWEENICONS = {
       "parent": "case",
       "pivot": [
        12,
-       14.3
+       17.4
       ]
      }
     },
@@ -10743,9 +11417,27 @@ window.TWEENICONS = {
        "preset": "flare",
        "at": 240,
        "ms": 480
+      },
+      {
+       "parts": [
+        "lid",
+        "handle"
+       ],
+       "preset": "swing",
+       "at": 160,
+       "ms": 640
       }
      ],
      "off": [
+      {
+       "parts": [
+        "lid",
+        "handle"
+       ],
+       "preset": "slam",
+       "at": 0,
+       "ms": 560
+      },
       {
        "parts": [
         "cross"
@@ -11853,7 +12545,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pump\"><rect x=\"2.6\" y=\"1.6\" width=\"12\" height=\"20.8\" rx=\"2.2\"/></g>\n  <g id=\"part-hose\"><path d=\"M15.400 9.400h1.200q2.200 0 2.200 2.200v5.200a.9.9 0 0 0 1.800 0V8.800l-2.600-2.600 1.400-1.400 3 3q.4.4.4 1v8a3 3 0 0 1-6 0v-5q0-.4-.4-.4h-1Z\"/></g>\n  <g id=\"part-screen\"><rect x=\"4.8\" y=\"4.2\" width=\"7.6\" height=\"5.8\" rx=\"1\"/></g>\n  <g id=\"part-level\"><rect x=\"5.8\" y=\"7\" width=\"5.6\" height=\"1.9\" rx=\"0.6\"/></g>\n  <g id=\"part-drop\"><path d=\"M8.6 13.2C8.6 13.2 10.8 16.06 10.8 17.6A2.2 2.2 0 0 1 6.4 17.6C6.4 16.06 8.6 13.2 8.6 13.2Z\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pump\"><rect x=\"2.6\" y=\"1.6\" width=\"12\" height=\"20.8\" rx=\"2.2\"/></g>\n  <g id=\"part-hose\"><path d=\"M15.400 9.400h1.200q2.200 0 2.200 2.200v5.200a.9.9 0 0 0 1.800 0V8.800l-2.600-2.600 1.400-1.400 3 3q.4.4.4 1v8a3 3 0 0 1-6 0v-5q0-.4-.4-.4h-1Z\"/></g>\n  <g id=\"part-screen\"><rect x=\"4.8\" y=\"3.8\" width=\"7.6\" height=\"8.4\" rx=\"1\"/></g>\n  <g id=\"part-level\"><rect x=\"6\" y=\"5\" width=\"5.2\" height=\"6\" rx=\"0.6\"/></g>\n  <g id=\"part-drop\"><path d=\"M8.600 13.600q2.200 2.700 2.200 4.200a2.200 2.200 0 0 1-4.400 0q0-1.500 2.200-4.200Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "fuel",
@@ -11894,13 +12586,13 @@ window.TWEENICONS = {
      },
      "level": {
       "pivot": [
-       5.8,
-       8
+       8.6,
+       11
       ],
       "parent": "pump",
       "pose": {
        "off": {
-        "sx": 0.3
+        "sy": 0.28
        },
        "on": {
         "c": 1
@@ -13492,7 +14184,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-heart\"><path d=\"M12 21.900C5 16.600 1.200 13 1.200 8.300A5.800 5.800 0 0 1 12 5.300 5.800 5.800 0 0 1 22.800 8.300c0 4.700-3.800 8.300-10.800 13.600Z\"/></g>\n  <g id=\"part-pulse\"><g transform=\"rotate(0 4.6 11.4)\"><rect x=\"3.75\" y=\"10.55\" width=\"5.3\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-62.103 8.2 11.4)\"><rect x=\"7.35\" y=\"10.55\" width=\"5.547\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(66.194 10 8)\"><rect x=\"9.15\" y=\"7.15\" width=\"9.132\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-62.103 13 14.8)\"><rect x=\"12.15\" y=\"13.95\" width=\"5.547\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 14.8 11.4)\"><rect x=\"13.95\" y=\"10.55\" width=\"6.3\" height=\"1.7\" rx=\"0.85\"/></g></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-heart\"><path d=\"M12 21.900C5 16.600 1.200 13 1.200 8.300A5.800 5.800 0 0 1 12 5.300 5.800 5.800 0 0 1 22.800 8.300c0 4.700-3.800 8.300-10.800 13.600Z\"/></g>\n  <g id=\"part-pulse\"><g transform=\"rotate(0 4.6 11.4)\"><rect x=\"3.75\" y=\"10.55\" width=\"5.3\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-62.103 8.2 11.4)\"><rect x=\"7.35\" y=\"10.55\" width=\"5.547\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(66.194 10 8)\"><rect x=\"9.15\" y=\"7.15\" width=\"9.132\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(-62.103 13 14.8)\"><rect x=\"12.15\" y=\"13.95\" width=\"5.547\" height=\"1.7\" rx=\"0.85\"/></g><g transform=\"rotate(0 14.8 11.4)\"><rect x=\"13.95\" y=\"10.55\" width=\"6.3\" height=\"1.7\" rx=\"0.85\"/></g></g>\n  <g id=\"part-flat\"><rect x=\"4\" y=\"10.5\" width=\"16\" height=\"1.7\" rx=\"0.85\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "heart-rate",
@@ -13532,6 +14224,31 @@ window.TWEENICONS = {
       "parent": "heart",
       "fill": {
        "from": "ink"
+      },
+      "pivot": [
+       12,
+       11.4
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.2
+       }
+      }
+     },
+     "flat": {
+      "parent": "heart",
+      "fill": {
+       "from": "ink"
+      },
+      "pivot": [
+       12,
+       11.4
+      ],
+      "pose": {
+       "on": {
+        "a": 0
+       }
       }
      }
     },
@@ -13544,9 +14261,41 @@ window.TWEENICONS = {
        "preset": "heat-up",
        "at": 0,
        "ms": 760
+      },
+      {
+       "parts": [
+        "flat"
+       ],
+       "preset": "shade",
+       "at": 60,
+       "ms": 240
+      },
+      {
+       "parts": [
+        "pulse"
+       ],
+       "preset": "unfold",
+       "at": 120,
+       "ms": 520
       }
      ],
      "off": [
+      {
+       "parts": [
+        "pulse"
+       ],
+       "preset": "fold",
+       "at": 0,
+       "ms": 360
+      },
+      {
+       "parts": [
+        "flat"
+       ],
+       "preset": "tint",
+       "at": 260,
+       "ms": 240
+      },
       {
        "parts": [
         "heart"
@@ -13572,7 +14321,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-feet\"><rect x=\"3.6\" y=\"20\" width=\"3.6\" height=\"2\" rx=\"0.5\"/><rect x=\"16.8\" y=\"20\" width=\"3.6\" height=\"2\" rx=\"0.5\"/></g>\n  <g id=\"part-box\"><rect x=\"1\" y=\"3\" width=\"22\" height=\"17\" rx=\"1.6\"/></g>\n  <g id=\"part-well\"><circle cx=\"8.75\" cy=\"11.5\" r=\"6.4\"/></g>\n  <g id=\"part-blades\"><g transform=\"rotate(0 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><g transform=\"rotate(120 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><g transform=\"rotate(240 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><circle cx=\"8.75\" cy=\"11.5\" r=\"1.5\"/></g>\n  <g id=\"part-vents\"><rect x=\"16.9\" y=\"6\" width=\"4\" height=\"1.6\" rx=\"0.6\"/><rect x=\"16.9\" y=\"9\" width=\"4\" height=\"1.6\" rx=\"0.6\"/><rect x=\"16.9\" y=\"12\" width=\"4\" height=\"1.6\" rx=\"0.6\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-feet\"><rect x=\"3.6\" y=\"20\" width=\"3.6\" height=\"2\" rx=\"0.5\"/><rect x=\"16.8\" y=\"20\" width=\"3.6\" height=\"2\" rx=\"0.5\"/></g>\n  <g id=\"part-box\"><rect x=\"1\" y=\"6.6\" width=\"22\" height=\"13.6\" rx=\"1.6\"/></g>\n  <g id=\"part-well\"><circle cx=\"8.75\" cy=\"13.4\" r=\"5.4\"/></g>\n  <g id=\"part-blades\"><g transform=\"translate(1.31 3.625) scale(0.85)\"><g transform=\"rotate(0 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><g transform=\"rotate(120 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><g transform=\"rotate(240 8.75 11.5)\"><path d=\"M7.6 10.4C6.4 8.6 7 6.4 9 6.2c2-.2 3.3 1.6 2.5 3-.6 1-1.7.8-2.2 2Z\"/></g><circle cx=\"8.75\" cy=\"11.5\" r=\"1.5\"/></g></g>\n  <g id=\"part-vents\"><rect x=\"16.6\" y=\"9.4\" width=\"4.2\" height=\"1.6\" rx=\"0.6\"/><rect x=\"16.6\" y=\"12.6\" width=\"4.2\" height=\"1.6\" rx=\"0.6\"/><rect x=\"16.6\" y=\"15.8\" width=\"4.2\" height=\"1.6\" rx=\"0.6\"/></g>\n  <g id=\"part-steam-1\"><path d=\"M5.2 0.8c1 0.782 1 1.518 0 2.3s-1 1.518 0 2.3h1.6c-1 -0.782 -1 -1.518 0 -2.3s1 -1.518 0 -2.3Z\"/></g>\n  <g id=\"part-steam-2\"><path d=\"M11.2 0.8c1 0.782 1 1.518 0 2.3s-1 1.518 0 2.3h1.6c-1 -0.782 -1 -1.518 0 -2.3s1 -1.518 0 -2.3Z\"/></g>\n  <g id=\"part-steam-3\"><path d=\"M17.2 0.8c1 0.782 1 1.518 0 2.3s-1 1.518 0 2.3h1.6c-1 -0.782 -1 -1.518 0 -2.3s1 -1.518 0 -2.3Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "heat-pump",
@@ -13614,8 +14363,8 @@ window.TWEENICONS = {
      },
      "blades": {
       "pivot": [
-       8.75,
-       11.5
+       8.748,
+       13.4
       ],
       "symmetry": 120,
       "pose": {
@@ -13629,6 +14378,51 @@ window.TWEENICONS = {
       "parent": "box",
       "fill": {
        "from": "ink"
+      }
+     },
+     "steam-1": {
+      "pivot": [
+       6,
+       5.3999999999999995
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-2": {
+      "pivot": [
+       12,
+       5.3999999999999995
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-3": {
+      "pivot": [
+       18,
+       5.3999999999999995
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
       }
      }
     },
@@ -13649,9 +14443,31 @@ window.TWEENICONS = {
        "preset": "jiggle",
        "at": 240,
        "ms": 560
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "kindle",
+       "at": 360,
+       "ms": 560,
+       "stagger": 110
       }
      ],
      "off": [
+      {
+       "parts": [
+        "steam-3",
+        "steam-2",
+        "steam-1"
+       ],
+       "preset": "ember",
+       "at": 0,
+       "ms": 480,
+       "stagger": 70
+      },
       {
        "parts": [
         "blades"
@@ -13680,6 +14496,17 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 1800,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "flicker",
+       "at": 0,
+       "ms": 2600,
+       "stagger": 300
       }
      ]
     }
@@ -16111,6 +16938,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.5,
+        "sy": 0.5
        }
       }
      },
@@ -16122,8 +16953,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       11.08,
+       3.25
+      ]
      },
      "led-2": {
       "fill": {
@@ -16133,8 +16972,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       17.54,
+       5.16
+      ]
      },
      "led-3": {
       "fill": {
@@ -16144,8 +16991,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       20.75,
+       11.08
+      ]
      },
      "led-4": {
       "fill": {
@@ -16155,8 +17010,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       18.84,
+       17.54
+      ]
      },
      "led-5": {
       "fill": {
@@ -16166,8 +17029,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       12.92,
+       20.75
+      ]
      },
      "led-6": {
       "fill": {
@@ -16177,8 +17048,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       6.46,
+       18.84
+      ]
      },
      "led-7": {
       "fill": {
@@ -16188,8 +17067,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       3.25,
+       12.92
+      ]
      },
      "led-8": {
       "fill": {
@@ -16199,8 +17086,16 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.55,
+        "sy": 0.55
        }
-      }
+      },
+      "pivot": [
+       5.16,
+       6.46
+      ]
      }
     },
     "transitions": {
@@ -16216,9 +17111,9 @@ window.TWEENICONS = {
         "led-7",
         "led-8"
        ],
-       "preset": "tint",
+       "preset": "flare",
        "at": 0,
-       "ms": 320,
+       "ms": 420,
        "stagger": 70
       },
       {
@@ -17568,6 +18463,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.86,
+        "sy": 0.86
        }
       }
      },
@@ -17579,7 +18478,14 @@ window.TWEENICONS = {
       "pivot": [
        7.2,
        11.7
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
      },
      "dot-2": {
       "parent": "bubble",
@@ -17589,7 +18495,14 @@ window.TWEENICONS = {
       "pivot": [
        12,
        11.7
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
      },
      "dot-3": {
       "parent": "bubble",
@@ -17599,7 +18512,14 @@ window.TWEENICONS = {
       "pivot": [
        16.8,
        11.7
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
      }
     },
     "transitions": {
@@ -17618,13 +18538,24 @@ window.TWEENICONS = {
         "dot-2",
         "dot-3"
        ],
-       "preset": "thud",
+       "preset": "flare",
        "at": 240,
        "ms": 460,
        "stagger": 120
       }
      ],
      "off": [
+      {
+       "parts": [
+        "dot-3",
+        "dot-2",
+        "dot-1"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 240,
+       "stagger": 60
+      },
       {
        "parts": [
         "bubble"
@@ -18447,7 +19378,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"5.2\" y=\"1.4\" width=\"13.6\" height=\"21.2\" rx=\"6.8\"/></g>\n  <g id=\"part-seam\"><rect x=\"5.2\" y=\"10.8\" width=\"13.6\" height=\"1.5\"/><rect x=\"11.25\" y=\"1.4\" width=\"1.5\" height=\"10\"/></g>\n  <g id=\"part-wheel\"><rect x=\"10.4\" y=\"4.2\" width=\"3.2\" height=\"5.2\" rx=\"1.6\"/></g>\n  <g id=\"part-dot\"><rect x=\"11.1\" y=\"5\" width=\"1.8\" height=\"2.2\" rx=\"0.9\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"5.2\" y=\"1.4\" width=\"13.6\" height=\"21.2\" rx=\"6.8\"/></g>\n  <g id=\"part-seam\"><rect x=\"5.2\" y=\"10.8\" width=\"13.6\" height=\"1.5\"/><rect x=\"11.25\" y=\"1.4\" width=\"1.5\" height=\"10\"/></g>\n  <g id=\"part-wheel\"><rect x=\"10.4\" y=\"4.2\" width=\"3.2\" height=\"5.2\" rx=\"1.6\"/></g>\n  <g id=\"part-dot\"><rect x=\"11.1\" y=\"5\" width=\"1.8\" height=\"2.2\" rx=\"0.9\"/></g>\n  <g id=\"part-ring-1\"><path d=\"M1.86 16.515A11.1 11.1 0 0 1 1.86 7.485A0.9 0.9 0 0 1 3.504 8.217A9.299999999999999 9.299999999999999 0 0 0 3.504 15.783A0.9 0.9 0 0 1 1.86 16.515Z\"/></g>\n  <g id=\"part-ring-2\"><path d=\"M22.14 7.485A11.1 11.1 0 0 1 22.14 16.515A0.9 0.9 0 0 1 20.496 15.783A9.299999999999999 9.299999999999999 0 0 0 20.496 8.217A0.9 0.9 0 0 1 22.14 7.485Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "mouse",
@@ -18502,6 +19433,38 @@ window.TWEENICONS = {
         "c": 1
        }
       }
+     },
+     "ring-1": {
+      "pivot": [
+       5,
+       12
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.5
+       }
+      }
+     },
+     "ring-2": {
+      "pivot": [
+       19,
+       12
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.5
+       }
+      }
      }
     },
     "transitions": {
@@ -18521,9 +19484,27 @@ window.TWEENICONS = {
        "preset": "lift-swing",
        "at": 160,
        "ms": 620
+      },
+      {
+       "parts": [
+        "ring-1",
+        "ring-2"
+       ],
+       "preset": "flare",
+       "at": 320,
+       "ms": 440
       }
      ],
      "off": [
+      {
+       "parts": [
+        "ring-1",
+        "ring-2"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 280
+      },
       {
        "parts": [
         "dot"
@@ -19525,7 +20506,13 @@ window.TWEENICONS = {
       "pivot": [
        12,
        14.1
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
      }
     },
     "transitions": {
@@ -19558,8 +20545,8 @@ window.TWEENICONS = {
        "parts": [
         "dish"
        ],
-       "preset": "ignite",
-       "at": 520,
+       "preset": "unfold",
+       "at": 420,
        "ms": 560
       }
      ],
@@ -19576,8 +20563,8 @@ window.TWEENICONS = {
        "parts": [
         "dish"
        ],
-       "preset": "cool",
-       "at": 120,
+       "preset": "fold",
+       "at": 0,
        "ms": 520
       },
       {
@@ -19753,7 +20740,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-sign\"><rect x=\"1.8\" y=\"1.8\" width=\"20.4\" height=\"20.4\" rx=\"5\"/></g>\n  <g id=\"part-letter\"><path fill-rule=\"evenodd\" d=\"M8 5.600h5.400a4.600 4.600 0 0 1 0 9.200h-2.600v3.600H8ZM10.800 8.200v4h2.400a2 2 0 0 0 0-4Z\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-sign\"><rect x=\"1.8\" y=\"1.8\" width=\"20.4\" height=\"20.4\" rx=\"5\"/></g>\n  <g id=\"part-letter\"><path fill-rule=\"evenodd\" d=\"M8 5.600h5.400a4.600 4.600 0 0 1 0 9.200h-2.600v3.600H8ZM10.800 8.200v4h2.400a2 2 0 0 0 0-4Z\"/></g>\n  <g id=\"part-car\"><path fill-rule=\"evenodd\" d=\"M8.700 6.600h6.600q.8 0 1.100.8l1.400 3.700q1.200.4 1.200 1.700v4.400q0 .6-.6.600h-1.600q-.6 0-.6-.6v-1H7.800v1q0 .6-.6.600H5.600q-.6 0-.6-.6v-4.400q0-1.300 1.200-1.700l1.400-3.700q.3-.8 1.100-.8ZM9.300 8.400l-.9 2.500h7.200l-.9-2.500Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "parking",
@@ -19794,6 +20781,35 @@ window.TWEENICONS = {
       "parent": "sign",
       "fill": {
        "from": "ink"
+      },
+      "pivot": [
+       12,
+       12
+      ],
+      "pose": {
+       "on": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.4
+       }
+      }
+     },
+     "car": {
+      "parent": "sign",
+      "pivot": [
+       12,
+       17
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "y": 4,
+        "sx": 0.6,
+        "sy": 0.6
+       }
       }
      }
     },
@@ -19801,14 +20817,38 @@ window.TWEENICONS = {
      "on": [
       {
        "parts": [
+        "letter"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 260
+      },
+      {
+       "parts": [
         "sign"
        ],
        "preset": "ignite",
        "at": 0,
        "ms": 640
+      },
+      {
+       "parts": [
+        "car"
+       ],
+       "preset": "hoist",
+       "at": 220,
+       "ms": 520
       }
      ],
      "off": [
+      {
+       "parts": [
+        "car"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 340
+      },
       {
        "parts": [
         "sign"
@@ -19816,6 +20856,14 @@ window.TWEENICONS = {
        "preset": "drain",
        "at": 0,
        "ms": 660
+      },
+      {
+       "parts": [
+        "letter"
+       ],
+       "preset": "flare",
+       "at": 280,
+       "ms": 460
       }
      ]
     }
@@ -20305,7 +21353,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pad\"><path d=\"M12 11.800c3.600 0 6.200 4 6.200 6.800 0 2.400-1.800 3.600-3.600 3.200q-2.600-.6-5.200 0c-1.800.4-3.600-.8-3.600-3.200 0-2.800 2.600-6.800 6.200-6.800Z\"/></g>\n  <g id=\"part-toe-1\"><ellipse cx=\"4.2\" cy=\"11\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-2\"><ellipse cx=\"8.8\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-3\"><ellipse cx=\"15.2\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-4\"><ellipse cx=\"19.8\" cy=\"11\" rx=\"2.2\" ry=\"3\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pad\"><path d=\"M12 11.800c3.600 0 6.200 4 6.200 6.800 0 2.400-1.800 3.600-3.600 3.200q-2.600-.6-5.200 0c-1.800.4-3.600-.8-3.600-3.200 0-2.800 2.600-6.800 6.200-6.800Z\"/></g>\n  <g id=\"part-toe-1\"><ellipse cx=\"4.2\" cy=\"11\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-2\"><ellipse cx=\"8.8\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-3\"><ellipse cx=\"15.2\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-toe-4\"><ellipse cx=\"19.8\" cy=\"11\" rx=\"2.2\" ry=\"3\"/></g>\n  <g id=\"part-trail\"><g transform=\"translate(-0.2 10.4) rotate(12 6 6) scale(0.5)\"><path d=\"M12 11.800c3.600 0 6.200 4 6.200 6.800 0 2.400-1.800 3.600-3.600 3.200q-2.600-.6-5.200 0c-1.800.4-3.600-.8-3.600-3.200 0-2.800 2.600-6.800 6.200-6.800Z\"/><ellipse cx=\"4.2\" cy=\"11\" rx=\"2.2\" ry=\"3\"/><ellipse cx=\"8.8\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/><ellipse cx=\"15.2\" cy=\"5.6\" rx=\"2.2\" ry=\"3\"/><ellipse cx=\"19.8\" cy=\"11\" rx=\"2.2\" ry=\"3\"/></g></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "pet",
@@ -20330,11 +21378,16 @@ window.TWEENICONS = {
      "pad": {
       "pivot": [
        12,
-       22
+       12
       ],
       "pose": {
        "on": {
-        "c": 1
+        "c": 1,
+        "x": 3.4,
+        "y": -3,
+        "sx": 0.74,
+        "sy": 0.74,
+        "r": 16
        }
       }
      },
@@ -20347,7 +21400,8 @@ window.TWEENICONS = {
        "on": {
         "c": 1
        }
-      }
+      },
+      "parent": "pad"
      },
      "toe-2": {
       "pivot": [
@@ -20358,7 +21412,8 @@ window.TWEENICONS = {
        "on": {
         "c": 1
        }
-      }
+      },
+      "parent": "pad"
      },
      "toe-3": {
       "pivot": [
@@ -20369,7 +21424,8 @@ window.TWEENICONS = {
        "on": {
         "c": 1
        }
-      }
+      },
+      "parent": "pad"
      },
      "toe-4": {
       "pivot": [
@@ -20380,6 +21436,23 @@ window.TWEENICONS = {
        "on": {
         "c": 1
        }
+      },
+      "parent": "pad"
+     },
+     "trail": {
+      "pivot": [
+       6,
+       17
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.4
+       }
       }
      }
     },
@@ -20389,7 +21462,7 @@ window.TWEENICONS = {
        "parts": [
         "pad"
        ],
-       "preset": "ignite",
+       "preset": "turn",
        "at": 0,
        "ms": 520
       },
@@ -20404,9 +21477,25 @@ window.TWEENICONS = {
        "at": 120,
        "ms": 460,
        "stagger": 90
+      },
+      {
+       "parts": [
+        "trail"
+       ],
+       "preset": "flare",
+       "at": 480,
+       "ms": 460
       }
      ],
      "off": [
+      {
+       "parts": [
+        "trail"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 260
+      },
       {
        "parts": [
         "toe-4",
@@ -20423,7 +21512,7 @@ window.TWEENICONS = {
        "parts": [
         "pad"
        ],
-       "preset": "drain",
+       "preset": "reset",
        "at": 160,
        "ms": 620
       }
@@ -20826,7 +21915,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-case\"><rect x=\"1.4\" y=\"3.6\" width=\"21.2\" height=\"16.8\" rx=\"2.6\"/></g>\n  <g id=\"part-hole\"><rect x=\"3.2\" y=\"8.6\" width=\"17.6\" height=\"9.8\" rx=\"0.8\"/></g>\n  <g id=\"part-key-1\"><rect x=\"3.7\" y=\"9.2\" width=\"2.8\" height=\"8.4\" rx=\"0.6\"/></g>\n  <g id=\"part-key-2\"><rect x=\"7.15\" y=\"9.2\" width=\"2.8\" height=\"8.4\" rx=\"0.6\"/></g>\n  <g id=\"part-key-3\"><rect x=\"10.6\" y=\"9.2\" width=\"2.8\" height=\"8.4\" rx=\"0.6\"/></g>\n  <g id=\"part-key-4\"><rect x=\"14.05\" y=\"9.2\" width=\"2.8\" height=\"8.4\" rx=\"0.6\"/></g>\n  <g id=\"part-key-5\"><rect x=\"17.5\" y=\"9.2\" width=\"2.8\" height=\"8.4\" rx=\"0.6\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-note-1\"><ellipse cx=\"6\" cy=\"5.6\" rx=\"1.9\" ry=\"1.5\"/><rect x=\"6.5\" y=\"0.8\" width=\"1.5\" height=\"4.9\" rx=\"0.4\"/><path d=\"M6.5 .8h2q1.600.4 1.600 2.600h-1.500q-.3-.8-2.100-.8Z\"/></g>\n  <g id=\"part-note-2\"><ellipse cx=\"15\" cy=\"5.6\" rx=\"1.9\" ry=\"1.5\"/><rect x=\"15.5\" y=\"0.8\" width=\"1.5\" height=\"4.9\" rx=\"0.4\"/><path d=\"M15.5 .8h2q1.600.4 1.600 2.600h-1.500q-.3-.8-2.100-.8Z\"/></g>\n  <g id=\"part-case\"><rect x=\"1.4\" y=\"8.6\" width=\"21.2\" height=\"13.4\" rx=\"2.2\"/></g>\n  <g id=\"part-hole\"><rect x=\"3.2\" y=\"11.8\" width=\"17.6\" height=\"8.4\" rx=\"0.8\"/></g>\n  <g id=\"part-key-1\"><rect x=\"3.7\" y=\"12.4\" width=\"2.8\" height=\"7\" rx=\"0.6\"/></g>\n  <g id=\"part-key-2\"><rect x=\"7.15\" y=\"12.4\" width=\"2.8\" height=\"7\" rx=\"0.6\"/></g>\n  <g id=\"part-key-3\"><rect x=\"10.6\" y=\"12.4\" width=\"2.8\" height=\"7\" rx=\"0.6\"/></g>\n  <g id=\"part-key-4\"><rect x=\"14.05\" y=\"12.4\" width=\"2.8\" height=\"7\" rx=\"0.6\"/></g>\n  <g id=\"part-key-5\"><rect x=\"17.5\" y=\"12.4\" width=\"2.8\" height=\"7\" rx=\"0.6\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "piano",
@@ -20847,6 +21936,40 @@ window.TWEENICONS = {
      "light": "#6a45c4"
     },
     "parts": {
+     "note-1": {
+      "pivot": [
+       6,
+       8
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "y": 3,
+        "sx": 0.5,
+        "sy": 0.5
+       }
+      }
+     },
+     "note-2": {
+      "pivot": [
+       15,
+       8
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "y": 3,
+        "sx": 0.5,
+        "sy": 0.5
+       }
+      }
+     },
      "case": {
       "pivot": [
        12,
@@ -20867,7 +21990,7 @@ window.TWEENICONS = {
      "key-1": {
       "pivot": [
        5.1,
-       9.2
+       12.4
       ],
       "pose": {
        "on": {
@@ -20878,7 +22001,7 @@ window.TWEENICONS = {
      "key-2": {
       "pivot": [
        8.55,
-       9.2
+       12.4
       ],
       "pose": {
        "on": {
@@ -20889,7 +22012,7 @@ window.TWEENICONS = {
      "key-3": {
       "pivot": [
        12,
-       9.2
+       12.4
       ],
       "pose": {
        "on": {
@@ -20899,8 +22022,8 @@ window.TWEENICONS = {
      },
      "key-4": {
       "pivot": [
-       15.450000000000001,
-       9.2
+       15.45,
+       12.4
       ],
       "pose": {
        "on": {
@@ -20911,7 +22034,7 @@ window.TWEENICONS = {
      "key-5": {
       "pivot": [
        18.9,
-       9.2
+       12.4
       ],
       "pose": {
        "on": {
@@ -20942,9 +22065,29 @@ window.TWEENICONS = {
        "at": 120,
        "ms": 420,
        "stagger": 110
+      },
+      {
+       "parts": [
+        "note-1",
+        "note-2"
+       ],
+       "preset": "hoist",
+       "at": 360,
+       "ms": 520,
+       "stagger": 160
       }
      ],
      "off": [
+      {
+       "parts": [
+        "note-2",
+        "note-1"
+       ],
+       "preset": "lower",
+       "at": 0,
+       "ms": 320,
+       "stagger": 60
+      },
       {
        "parts": [
         "key-5",
@@ -20982,6 +22125,16 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 1800,
        "stagger": 360
+      },
+      {
+       "parts": [
+        "note-1",
+        "note-2"
+       ],
+       "preset": "breeze",
+       "at": 0,
+       "ms": 2800,
+       "stagger": 500
       }
      ]
     }
@@ -21343,6 +22496,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "y": -4.4,
+        "a": 0
        }
       }
      }
@@ -21351,25 +22508,37 @@ window.TWEENICONS = {
      "on": [
       {
        "parts": [
-        "wave-1",
-        "wave-2"
+        "wave-1"
        ],
        "preset": "ignite",
        "at": 0,
-       "ms": 620,
-       "stagger": 160
+       "ms": 560
+      },
+      {
+       "parts": [
+        "wave-2"
+       ],
+       "preset": "drop",
+       "at": 140,
+       "ms": 620
       }
      ],
      "off": [
       {
        "parts": [
-        "wave-2",
+        "wave-2"
+       ],
+       "preset": "hoist",
+       "at": 0,
+       "ms": 560
+      },
+      {
+       "parts": [
         "wave-1"
        ],
        "preset": "drain",
-       "at": 0,
-       "ms": 760,
-       "stagger": 140
+       "at": 160,
+       "ms": 700
       }
      ]
     },
@@ -21390,7 +22559,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"1.8\" y=\"2.6\" width=\"20.4\" height=\"16.8\" rx=\"3\"/><rect x=\"4\" y=\"19\" width=\"4\" height=\"3\" rx=\"0.9\"/><rect x=\"16\" y=\"19\" width=\"4\" height=\"3\" rx=\"0.9\"/></g>\n  <g id=\"part-well\"><rect x=\"4\" y=\"4.8\" width=\"16\" height=\"9.8\" rx=\"1.2\"/></g>\n  <g id=\"part-coil-1\"><rect x=\"5.6\" y=\"6.2\" width=\"12.8\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-coil-2\"><rect x=\"5.6\" y=\"8.9\" width=\"12.8\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-coil-3\"><rect x=\"5.6\" y=\"11.6\" width=\"12.8\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-knobs\"><circle cx=\"17.6\" cy=\"17\" r=\"1.2\"/><rect x=\"5.6\" y=\"16.2\" width=\"5.6\" height=\"1.6\" rx=\"0.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\"><rect x=\"1.8\" y=\"6.4\" width=\"20.4\" height=\"13.4\" rx=\"2.8\"/><rect x=\"4\" y=\"19\" width=\"4\" height=\"3\" rx=\"0.9\"/><rect x=\"16\" y=\"19\" width=\"4\" height=\"3\" rx=\"0.9\"/></g>\n  <g id=\"part-well\"><rect x=\"4\" y=\"8.4\" width=\"16\" height=\"7\" rx=\"1.1\"/></g>\n  <g id=\"part-coil-1\"><rect x=\"5.6\" y=\"9.7\" width=\"12.8\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-coil-2\"><rect x=\"5.6\" y=\"12.4\" width=\"12.8\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-knobs\"><circle cx=\"17.6\" cy=\"17.6\" r=\"1.1\"/><rect x=\"5.6\" y=\"16.8\" width=\"5.6\" height=\"1.6\" rx=\"0.8\"/></g>\n  <g id=\"part-steam-1\"><path d=\"M6.2 0.8c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n  <g id=\"part-steam-2\"><path d=\"M11.2 0.8c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n  <g id=\"part-steam-3\"><path d=\"M16.2 0.8c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "portable-heater",
@@ -21416,7 +22585,7 @@ window.TWEENICONS = {
      "coil-1": {
       "pivot": [
        12,
-       7.05
+       10.55
       ],
       "pose": {
        "on": {
@@ -21427,18 +22596,7 @@ window.TWEENICONS = {
      "coil-2": {
       "pivot": [
        12,
-       9.75
-      ],
-      "pose": {
-       "on": {
-        "c": 1
-       }
-      }
-     },
-     "coil-3": {
-      "pivot": [
-       12,
-       12.45
+       13.25
       ],
       "pose": {
        "on": {
@@ -21450,6 +22608,51 @@ window.TWEENICONS = {
       "fill": {
        "from": "ink"
       }
+     },
+     "steam-1": {
+      "pivot": [
+       7,
+       5.2
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-2": {
+      "pivot": [
+       12,
+       5.2
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-3": {
+      "pivot": [
+       17,
+       5.2
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
      }
     },
     "transitions": {
@@ -21457,19 +22660,39 @@ window.TWEENICONS = {
       {
        "parts": [
         "coil-1",
-        "coil-2",
-        "coil-3"
+        "coil-2"
        ],
        "preset": "heat-up",
        "at": 0,
        "ms": 620,
        "stagger": 170
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "kindle",
+       "at": 300,
+       "ms": 560,
+       "stagger": 110
       }
      ],
      "off": [
       {
        "parts": [
-        "coil-3",
+        "steam-3",
+        "steam-2",
+        "steam-1"
+       ],
+       "preset": "ember",
+       "at": 0,
+       "ms": 480,
+       "stagger": 70
+      },
+      {
+       "parts": [
         "coil-2",
         "coil-1"
        ],
@@ -21485,13 +22708,23 @@ window.TWEENICONS = {
       {
        "parts": [
         "coil-1",
-        "coil-2",
-        "coil-3"
+        "coil-2"
        ],
        "preset": "blink",
        "at": 0,
        "ms": 4000,
        "stagger": 400
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "flicker",
+       "at": 0,
+       "ms": 2600,
+       "stagger": 300
       }
      ]
     }
@@ -21562,7 +22795,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cord\"><path d=\"M3 12V8.200Q3 4.200 7 4.200h6.500v2H7q-2 0-2 2V12Z\"/><path d=\"M13 2.200h2.400q3 0 3 3t-3 3H13q-.8 0-.8-.8V3q0-.8.8-.8Z\"/><rect x=\"17.6\" y=\"2.9\" width=\"4\" height=\"1.5\" rx=\"0.6\"/><rect x=\"17.6\" y=\"6\" width=\"4\" height=\"1.5\" rx=\"0.6\"/></g>\n  <g id=\"part-body\"><rect x=\"1\" y=\"9.6\" width=\"22\" height=\"10\" rx=\"2.8\"/></g>\n  <g id=\"part-holes\"><circle cx=\"5.3\" cy=\"14.6\" r=\"2.95\"/><circle cx=\"12\" cy=\"14.6\" r=\"2.95\"/><circle cx=\"18.7\" cy=\"14.6\" r=\"2.95\"/></g>\n  <g id=\"part-pins-1\"><rect x=\"3.55\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/><rect x=\"5.85\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/></g>\n  <g id=\"part-pins-2\"><rect x=\"10.25\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/><rect x=\"12.55\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/></g>\n  <g id=\"part-pins-3\"><rect x=\"16.95\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/><rect x=\"19.25\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cord\"><path d=\"M3 12V8.200Q3 4.200 7 4.200h6.500v2H7q-2 0-2 2V12Z\"/><path d=\"M13 2.200h2.400q3 0 3 3t-3 3H13q-.8 0-.8-.8V3q0-.8.8-.8Z\"/><rect x=\"17.6\" y=\"2.9\" width=\"4\" height=\"1.5\" rx=\"0.6\"/><rect x=\"17.6\" y=\"6\" width=\"4\" height=\"1.5\" rx=\"0.6\"/></g>\n  <g id=\"part-body\"><rect x=\"1\" y=\"9.6\" width=\"22\" height=\"10\" rx=\"2.8\"/></g>\n  <g id=\"part-holes\"><circle cx=\"5.3\" cy=\"14.6\" r=\"2.95\"/><circle cx=\"12\" cy=\"14.6\" r=\"2.95\"/><rect x=\"16.2\" y=\"11\" width=\"5\" height=\"7.2\" rx=\"1.3\"/></g>\n  <g id=\"part-pins-1\"><rect x=\"3.55\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/><rect x=\"5.85\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/></g>\n  <g id=\"part-pins-2\"><rect x=\"10.25\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/><rect x=\"12.55\" y=\"13.7\" width=\"1.2\" height=\"1.8\" rx=\"0.4\"/></g>\n  <g id=\"part-rocker\"><rect x=\"17.1\" y=\"14.6\" width=\"3.2\" height=\"2.8\" rx=\"0.6\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "power-strip",
@@ -21614,13 +22847,14 @@ window.TWEENICONS = {
        }
       }
      },
-     "pins-3": {
+     "rocker": {
       "pivot": [
        18.7,
-       14.6
+       16
       ],
       "pose": {
        "on": {
+        "y": -2.8,
         "c": 1
        }
       }
@@ -21628,6 +22862,14 @@ window.TWEENICONS = {
     },
     "transitions": {
      "on": [
+      {
+       "parts": [
+        "rocker"
+       ],
+       "preset": "snap",
+       "at": 0,
+       "ms": 360
+      },
       {
        "parts": [
         "body"
@@ -21639,8 +22881,7 @@ window.TWEENICONS = {
       {
        "parts": [
         "pins-1",
-        "pins-2",
-        "pins-3"
+        "pins-2"
        ],
        "preset": "flare",
        "at": 160,
@@ -21651,7 +22892,14 @@ window.TWEENICONS = {
      "off": [
       {
        "parts": [
-        "pins-3",
+        "rocker"
+       ],
+       "preset": "snap",
+       "at": 0,
+       "ms": 360
+      },
+      {
+       "parts": [
         "pins-2",
         "pins-1"
        ],
@@ -24528,7 +25776,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-frame\"><g transform=\"rotate(80.407 16.2 3.4)\"><rect x=\"15.1\" y=\"2.3\" width=\"16.601\" height=\"2.2\" rx=\"1.1\"/></g><g transform=\"rotate(0 12.4 3.2)\"><rect x=\"11.3\" y=\"2.1\" width=\"6.2\" height=\"2.2\" rx=\"1.1\"/></g><path d=\"M4.800 16.200h9.400l4 2.200-1 1.800H4.800Z\"/></g>\n  <g id=\"part-wheel-1\"><path fill-rule=\"evenodd\" d=\"M1.6 19a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0 -6.4 0ZM3.1 19a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z\"/><rect x=\"2.4\" y=\"18.3\" width=\"4.8\" height=\"1.4\"/></g>\n  <g id=\"part-wheel-2\"><path fill-rule=\"evenodd\" d=\"M15.8 19a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0 -6.4 0ZM17.3 19a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z\"/><rect x=\"16.6\" y=\"18.3\" width=\"4.8\" height=\"1.4\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-frame\"><g transform=\"rotate(80.407 16.2 3.4)\"><rect x=\"15.1\" y=\"2.3\" width=\"16.601\" height=\"2.2\" rx=\"1.1\"/></g><g transform=\"rotate(0 12.4 3.2)\"><rect x=\"11.3\" y=\"2.1\" width=\"6.2\" height=\"2.2\" rx=\"1.1\"/></g><path d=\"M4.800 16.200h9.400l4 2.200-1 1.800H4.800Z\"/></g>\n  <g id=\"part-wheel-1\"><path fill-rule=\"evenodd\" d=\"M1.6 19a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0 -6.4 0ZM3.1 19a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z\"/><rect x=\"2.4\" y=\"18.3\" width=\"4.8\" height=\"1.4\"/></g>\n  <g id=\"part-wheel-2\"><path fill-rule=\"evenodd\" d=\"M15.8 19a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0 -6.4 0ZM17.3 19a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0 -3.4 0Z\"/><rect x=\"16.6\" y=\"18.3\" width=\"4.8\" height=\"1.4\"/></g>\n  <g id=\"part-wind-1\"><rect x=\"2.6\" y=\"5\" width=\"6.6\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-wind-2\"><rect x=\"0.8\" y=\"8.8\" width=\"6.6\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-wind-3\"><rect x=\"3\" y=\"12.6\" width=\"5\" height=\"1.7\" rx=\"0.85\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "scooter",
@@ -24574,6 +25822,51 @@ window.TWEENICONS = {
        19
       ],
       "symmetry": 180
+     },
+     "wind-1": {
+      "pivot": [
+       9.2,
+       5.85
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     },
+     "wind-2": {
+      "pivot": [
+       7.3999999999999995,
+       9.65
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     },
+     "wind-3": {
+      "pivot": [
+       8,
+       13.45
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
      }
     },
     "transitions": {
@@ -24594,9 +25887,31 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 0,
        "ms": 1000
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-2",
+        "wind-3"
+       ],
+       "preset": "shoot",
+       "at": 260,
+       "ms": 420,
+       "stagger": 80
       }
      ],
      "off": [
+      {
+       "parts": [
+        "wind-3",
+        "wind-2",
+        "wind-1"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 320,
+       "stagger": 50
+      },
       {
        "parts": [
         "wheel-1",
@@ -24627,6 +25942,17 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 1800,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-2",
+        "wind-3"
+       ],
+       "preset": "breeze",
+       "at": 0,
+       "ms": 2100,
+       "stagger": 250
       }
      ]
     }
@@ -24861,7 +26187,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-shield\"><path d=\"M11.500 1.400q.5-.2 1 0l8.100 3q.8.300.8 1.200v5.600q0 7.600-8.900 11.300-.5.200-1 0Q2.600 18.800 2.600 11.200V5.600q0-.9.8-1.200Z\"/></g>\n  <g id=\"part-tick\"><g transform=\"rotate(45 7.8 11.8)\"><rect x=\"6.65\" y=\"10.65\" width=\"6.543\" height=\"2.3\" rx=\"1.15\"/></g><g transform=\"rotate(-47.911 10.8 14.8)\"><rect x=\"9.65\" y=\"13.65\" width=\"10.655\" height=\"2.3\" rx=\"1.15\"/></g></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-shield\"><path d=\"M11.500 1.400q.5-.2 1 0l8.100 3q.8.300.8 1.200v5.600q0 7.600-8.900 11.300-.5.200-1 0Q2.600 18.800 2.600 11.200V5.600q0-.9.8-1.200Z\"/></g>\n  <g id=\"part-tick\"><g transform=\"rotate(45 7.8 11.8)\"><rect x=\"6.65\" y=\"10.65\" width=\"6.543\" height=\"2.3\" rx=\"1.15\"/></g><g transform=\"rotate(-47.911 10.8 14.8)\"><rect x=\"9.65\" y=\"13.65\" width=\"10.655\" height=\"2.3\" rx=\"1.15\"/></g></g>\n  <g id=\"part-mark\"><rect x=\"10.6\" y=\"5.6\" width=\"2.8\" height=\"8\" rx=\"1.4\"/><circle cx=\"12\" cy=\"17\" r=\"1.7\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "shield",
@@ -24875,12 +26201,12 @@ window.TWEENICONS = {
      "on"
     ],
     "labels": [
-     "Off",
-     "Protected"
+     "Safe",
+     "Unsafe"
     ],
     "accent": {
-     "dark": "#7ddc9a",
-     "light": "#1a7c45"
+     "dark": "#ff7a66",
+     "light": "#c93620"
     },
     "parts": {
      "shield": {
@@ -24891,10 +26217,6 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
-       },
-       "off": {
-        "sx": 0.9,
-        "sy": 0.9
        }
       }
      },
@@ -24905,7 +26227,7 @@ window.TWEENICONS = {
        12
       ],
       "pose": {
-       "off": {
+       "on": {
         "a": 0,
         "sx": 0.4,
         "sy": 0.4
@@ -24914,43 +26236,76 @@ window.TWEENICONS = {
       "fill": {
        "from": "ink"
       }
+     },
+     "mark": {
+      "parent": "shield",
+      "pivot": [
+       12,
+       12
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.4,
+        "sy": 0.4
+       }
+      }
      }
     },
     "transitions": {
      "on": [
       {
        "parts": [
-        "shield"
+        "tick"
        ],
-       "preset": "ignite",
+       "preset": "shade",
        "at": 0,
-       "ms": 600
+       "ms": 240
       },
       {
        "parts": [
-        "tick"
+        "shield"
+       ],
+       "preset": "jiggle",
+       "at": 60,
+       "ms": 640
+      },
+      {
+       "parts": [
+        "mark"
        ],
        "preset": "flare",
-       "at": 260,
+       "at": 220,
        "ms": 480
       }
      ],
      "off": [
       {
        "parts": [
-        "tick"
+        "mark"
        ],
        "preset": "shade",
        "at": 0,
-       "ms": 280
+       "ms": 260
       },
       {
        "parts": [
         "shield"
        ],
        "preset": "drain",
-       "at": 100,
-       "ms": 660
+       "at": 80,
+       "ms": 640
+      },
+      {
+       "parts": [
+        "tick"
+       ],
+       "preset": "flare",
+       "at": 300,
+       "ms": 480
       }
      ]
     }
@@ -27021,8 +28376,8 @@ window.TWEENICONS = {
      "device_class": "water"
     },
     "states": [
-     "off",
-     "on"
+     "closed",
+     "open"
     ],
     "accent": {
      "dark": "#63c9ff",
@@ -27036,7 +28391,7 @@ window.TWEENICONS = {
        14.6
       ],
       "pose": {
-       "on": {
+       "open": {
         "c": 1
        }
       }
@@ -27047,7 +28402,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.5,
         "sy": 0.5
@@ -27063,7 +28418,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.5,
         "sy": 0.5
@@ -27079,7 +28434,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.5,
         "sy": 0.5
@@ -27095,7 +28450,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.5,
         "sy": 0.5
@@ -27111,7 +28466,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.5,
         "sy": 0.5
@@ -27127,7 +28482,7 @@ window.TWEENICONS = {
        13
       ],
       "pose": {
-       "off": {
+       "closed": {
         "a": 0,
         "sx": 0.3,
         "sy": 0.3
@@ -27139,7 +28494,7 @@ window.TWEENICONS = {
      }
     },
     "transitions": {
-     "on": [
+     "open": [
       {
        "parts": [
         "head"
@@ -27170,7 +28525,7 @@ window.TWEENICONS = {
        "ms": 480
       }
      ],
-     "off": [
+     "closed": [
       {
        "parts": [
         "drops"
@@ -27203,7 +28558,7 @@ window.TWEENICONS = {
      ]
     },
     "loop": {
-     "on": [
+     "open": [
       {
        "parts": [
         "drops"
@@ -27633,7 +28988,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-wire\"><path d=\"M.8 6.3 1.9 4.8Q12 13 22.1 4.8l1.1 1.5Q12 15.4.8 6.3Z\"/></g>\n  <g id=\"part-bulb-1\"><rect x=\"3\" y=\"7.4\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"4\" cy=\"11.9\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-2\"><rect x=\"8.4\" y=\"9.7\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"9.4\" cy=\"14.2\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-3\"><rect x=\"13.6\" y=\"9.7\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"14.6\" cy=\"14.2\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-4\"><rect x=\"19\" y=\"7.4\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"20\" cy=\"11.9\" rx=\"2\" ry=\"2.9\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-wire\"><path d=\"M.8 6.3 1.9 4.8Q12 13 22.1 4.8l1.1 1.5Q12 15.4.8 6.3Z\"/></g>\n  <g id=\"part-bulb-1\"><rect x=\"3\" y=\"7.4\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"4\" cy=\"11.9\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-2\"><rect x=\"8.4\" y=\"9.7\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"9.4\" cy=\"14.2\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-3\"><rect x=\"13.6\" y=\"9.7\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"14.6\" cy=\"14.2\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-bulb-4\"><rect x=\"19\" y=\"7.4\" width=\"2\" height=\"2\" rx=\"0.4\"/><ellipse cx=\"20\" cy=\"11.9\" rx=\"2\" ry=\"2.9\"/></g>\n  <g id=\"part-glow-1\"><rect x=\"3.2\" y=\"15.9\" width=\"1.6\" height=\"3\" rx=\"0.8\"/></g>\n  <g id=\"part-glow-2\"><rect x=\"8.6\" y=\"18.2\" width=\"1.6\" height=\"3\" rx=\"0.8\"/></g>\n  <g id=\"part-glow-3\"><rect x=\"13.8\" y=\"18.2\" width=\"1.6\" height=\"3\" rx=\"0.8\"/></g>\n  <g id=\"part-glow-4\"><rect x=\"19.2\" y=\"15.9\" width=\"1.6\" height=\"3\" rx=\"0.8\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "string-lights",
@@ -27663,6 +29018,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.78,
+        "sy": 0.78
        }
       }
      },
@@ -27678,6 +29037,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.78,
+        "sy": 0.78
        }
       }
      },
@@ -27693,6 +29056,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.78,
+        "sy": 0.78
        }
       }
      },
@@ -27708,6 +29075,70 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.78,
+        "sy": 0.78
+       }
+      }
+     },
+     "glow-1": {
+      "pivot": [
+       4,
+       14.9
+      ],
+      "fill": {
+       "from": "#ff6f6f"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.2
+       }
+      }
+     },
+     "glow-2": {
+      "pivot": [
+       9.4,
+       17.2
+      ],
+      "fill": {
+       "from": "#ffc94f"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.2
+       }
+      }
+     },
+     "glow-3": {
+      "pivot": [
+       14.6,
+       17.2
+      ],
+      "fill": {
+       "from": "#62d98b"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.2
+       }
+      }
+     },
+     "glow-4": {
+      "pivot": [
+       20,
+       14.9
+      ],
+      "fill": {
+       "from": "#58b4ff"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.2
        }
       }
      }
@@ -27725,9 +29156,33 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 640,
        "stagger": 120
+      },
+      {
+       "parts": [
+        "glow-1",
+        "glow-2",
+        "glow-3",
+        "glow-4"
+       ],
+       "preset": "shoot",
+       "at": 300,
+       "ms": 400,
+       "stagger": 120
       }
      ],
      "off": [
+      {
+       "parts": [
+        "glow-4",
+        "glow-3",
+        "glow-2",
+        "glow-1"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 280,
+       "stagger": 50
+      },
       {
        "parts": [
         "bulb-4",
@@ -28918,7 +30373,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-crown\"><rect x=\"9.2\" y=\"1\" width=\"5.6\" height=\"2.3\" rx=\"0.7\"/><rect x=\"10.9\" y=\"2.6\" width=\"2.2\" height=\"3\"/></g>\n  <g id=\"part-knob\"><g transform=\"rotate(45 19.8 5.8)\"><rect x=\"18.1\" y=\"4.7\" width=\"3.4\" height=\"2.2\" rx=\"0.6\"/></g></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"13.6\" r=\"9\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"13.6\" r=\"6.8\"/></g>\n  <g id=\"part-hand\"><path d=\"M10.9 13.6V8.4a1.1 1.1 0 0 1 2.2 0v5.2Z\"/><circle cx=\"12\" cy=\"13.6\" r=\"1.7\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-crown\"><rect x=\"9.2\" y=\"1\" width=\"5.6\" height=\"2.3\" rx=\"0.7\"/><rect x=\"10.9\" y=\"2.6\" width=\"2.2\" height=\"3\"/></g>\n  <g id=\"part-knob\"><g transform=\"rotate(45 19.8 5.8)\"><rect x=\"18.1\" y=\"4.7\" width=\"3.4\" height=\"2.2\" rx=\"0.6\"/></g></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"13.6\" r=\"9\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"13.6\" r=\"6.8\"/></g>\n  <g id=\"part-sector\"><path d=\"M12 13.6V8a5.600 5.600 0 0 1 4.850 8.400Z\"/></g>\n  <g id=\"part-hand\"><path d=\"M10.9 13.6V8.4a1.1 1.1 0 0 1 2.2 0v5.2Z\"/><circle cx=\"12\" cy=\"13.6\" r=\"1.7\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "timer",
@@ -28970,6 +30425,22 @@ window.TWEENICONS = {
        "from": "ink"
       }
      },
+     "sector": {
+      "pivot": [
+       12,
+       13.6
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "idle": {
+        "a": 0,
+        "sx": 0.3,
+        "sy": 0.3
+       }
+      }
+     },
      "hand": {
       "pivot": [
        12,
@@ -28977,8 +30448,11 @@ window.TWEENICONS = {
       ],
       "pose": {
        "active": {
-        "c": 1
+        "r": 120
        }
+      },
+      "fill": {
+       "from": "off"
       }
      }
     },
@@ -29015,9 +30489,25 @@ window.TWEENICONS = {
        "preset": "tint",
        "at": 100,
        "ms": 300
+      },
+      {
+       "parts": [
+        "sector"
+       ],
+       "preset": "flare",
+       "at": 420,
+       "ms": 520
       }
      ],
      "idle": [
+      {
+       "parts": [
+        "sector"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 320
+      },
       {
        "parts": [
         "hand"
@@ -29105,8 +30595,9 @@ window.TWEENICONS = {
         "c": 1
        },
        "off": {
-        "sx": 0.7,
-        "sy": 0.7
+        "a": 0,
+        "sx": 0.3,
+        "sy": 0.3
        }
       }
      }
@@ -29710,7 +31201,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-rails\"><rect x=\"2.4\" y=\"1.6\" width=\"2.2\" height=\"20.8\" rx=\"1\"/><rect x=\"19.4\" y=\"1.6\" width=\"2.2\" height=\"20.8\" rx=\"1\"/><rect x=\"3\" y=\"3.4\" width=\"18\" height=\"2\" rx=\"0.9\"/><rect x=\"3\" y=\"18.6\" width=\"18\" height=\"2\" rx=\"0.9\"/><rect x=\"3\" y=\"14.8\" width=\"18\" height=\"2\" rx=\"0.9\"/></g>\n  <g id=\"part-towel\"><rect x=\"6.6\" y=\"2.6\" width=\"10.8\" height=\"10.6\" rx=\"1.4\"/></g>\n  <g id=\"part-stripe\"><rect x=\"6.6\" y=\"9.4\" width=\"10.8\" height=\"1.6\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-rails\"><rect x=\"2.4\" y=\"5.8\" width=\"2.2\" height=\"16.8\" rx=\"1\"/><rect x=\"19.4\" y=\"5.8\" width=\"2.2\" height=\"16.8\" rx=\"1\"/><rect x=\"3\" y=\"7.4\" width=\"18\" height=\"2\" rx=\"0.9\"/><rect x=\"3\" y=\"15.6\" width=\"18\" height=\"1.8\" rx=\"0.9\"/><rect x=\"3\" y=\"18.8\" width=\"18\" height=\"1.8\" rx=\"0.9\"/></g>\n  <g id=\"part-towel\"><rect x=\"6.6\" y=\"6.6\" width=\"10.8\" height=\"7.8\" rx=\"1.3\"/></g>\n  <g id=\"part-stripe\"><rect x=\"6.6\" y=\"11.2\" width=\"10.8\" height=\"1.5\"/></g>\n  <g id=\"part-steam-1\"><path d=\"M7.2 0.6c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n  <g id=\"part-steam-2\"><path d=\"M11.2 0.6c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n  <g id=\"part-steam-3\"><path d=\"M15.2 0.6c1 0.748 1 1.452 0 2.2s-1 1.452 0 2.2h1.6c-1 -0.748 -1 -1.452 0 -2.2s1 -1.452 0 -2.2Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "towel-warmer",
@@ -29741,13 +31232,58 @@ window.TWEENICONS = {
      "towel": {
       "pivot": [
        12,
-       2.6
+       6.6
       ]
      },
      "stripe": {
       "parent": "towel",
       "fill": {
        "from": "ink"
+      }
+     },
+     "steam-1": {
+      "pivot": [
+       8,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-2": {
+      "pivot": [
+       12,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
+      }
+     },
+     "steam-3": {
+      "pivot": [
+       16,
+       5
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.3
+       }
       }
      }
     },
@@ -29757,7 +31293,7 @@ window.TWEENICONS = {
        "parts": [
         "rails"
        ],
-       "preset": "heat-up",
+       "preset": "ignite",
        "at": 0,
        "ms": 760
       },
@@ -29768,14 +31304,36 @@ window.TWEENICONS = {
        "preset": "thud",
        "at": 160,
        "ms": 640
+      },
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "kindle",
+       "at": 320,
+       "ms": 560,
+       "stagger": 110
       }
      ],
      "off": [
       {
        "parts": [
+        "steam-3",
+        "steam-2",
+        "steam-1"
+       ],
+       "preset": "ember",
+       "at": 0,
+       "ms": 480,
+       "stagger": 70
+      },
+      {
+       "parts": [
         "rails"
        ],
-       "preset": "cool",
+       "preset": "drain",
        "at": 0,
        "ms": 800
       },
@@ -29786,6 +31344,21 @@ window.TWEENICONS = {
        "preset": "jiggle",
        "at": 80,
        "ms": 560
+      }
+     ]
+    },
+    "loop": {
+     "on": [
+      {
+       "parts": [
+        "steam-1",
+        "steam-2",
+        "steam-3"
+       ],
+       "preset": "flicker",
+       "at": 0,
+       "ms": 2600,
+       "stagger": 300
       }
      ]
     }
@@ -29822,6 +31395,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.7,
+        "sy": 0.7
        }
       }
      },
@@ -29870,9 +31447,9 @@ window.TWEENICONS = {
        "parts": [
         "body"
        ],
-       "preset": "ignite",
+       "preset": "unfold",
        "at": 0,
-       "ms": 620
+       "ms": 800
       },
       {
        "parts": [
@@ -30085,6 +31662,10 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       },
+       "off": {
+        "sx": 0.78,
+        "sy": 0.78
        }
       }
      },
@@ -30143,7 +31724,7 @@ window.TWEENICONS = {
        "parts": [
         "crown"
        ],
-       "preset": "ignite",
+       "preset": "unfold",
        "at": 0,
        "ms": 620
       },
@@ -30184,7 +31765,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cup\"><path d=\"M6.831 8.84A0.95 0.95 0 0 1 6.997 10.733A4.55 4.55 0 1 1 6.997 1.667A0.95 0.95 0 0 1 6.831 3.56A2.65 2.65 0 1 0 6.831 8.84Z\"/><path d=\"M17.169 3.56A0.95 0.95 0 0 1 17.003 1.667A4.55 4.55 0 1 1 17.003 10.733A0.95 0.95 0 0 1 17.169 8.84A2.65 2.65 0 1 0 17.169 3.56Z\"/><path d=\"M6 1.800h12q.6 0 .6.6v5.200q0 6.400-6.600 6.400T5.400 7.600V2.400q0-.6.6-.6Z\"/><rect x=\"10.8\" y=\"13.4\" width=\"2.4\" height=\"4.6\"/></g>\n  <g id=\"part-star\"><path d=\"M12 3.6l1.008 2.592 2.592 1.008 -2.592 1.008 -1.008 2.592 -1.008 -2.592 -2.592 -1.008 2.592 -1.008Z\"/></g>\n  <g id=\"part-base\"><rect x=\"6.4\" y=\"17.6\" width=\"11.2\" height=\"4.6\" rx=\"1.4\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cup\"><path d=\"M6.831 8.84A0.95 0.95 0 0 1 6.997 10.733A4.55 4.55 0 1 1 6.997 1.667A0.95 0.95 0 0 1 6.831 3.56A2.65 2.65 0 1 0 6.831 8.84Z\"/><path d=\"M17.169 3.56A0.95 0.95 0 0 1 17.003 1.667A4.55 4.55 0 1 1 17.003 10.733A0.95 0.95 0 0 1 17.169 8.84A2.65 2.65 0 1 0 17.169 3.56Z\"/><path d=\"M6 1.800h12q.6 0 .6.6v5.200q0 6.400-6.600 6.400T5.400 7.600V2.400q0-.6.6-.6Z\"/><rect x=\"10.8\" y=\"13.4\" width=\"2.4\" height=\"4.6\"/></g>\n  <g id=\"part-star\"><path d=\"M12 3.6l1.008 2.592 2.592 1.008 -2.592 1.008 -1.008 2.592 -1.008 -2.592 -2.592 -1.008 2.592 -1.008Z\"/></g>\n  <g id=\"part-base\"><rect x=\"6.4\" y=\"17.6\" width=\"11.2\" height=\"4.6\" rx=\"1.4\"/></g>\n  <g id=\"part-spark-1\"><path d=\"M3.6 13.5l0.812 2.088 2.088 0.812 -2.088 0.812 -0.812 2.088 -0.812 -2.088 -2.088 -0.812 2.088 -0.812Z\"/></g>\n  <g id=\"part-spark-2\"><path d=\"M20.4 12.7l0.812 2.088 2.088 0.812 -2.088 0.812 -0.812 2.088 -0.812 -2.088 -2.088 -0.812 2.088 -0.812Z\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "trophy",
@@ -30224,9 +31805,48 @@ window.TWEENICONS = {
       "pivot": [
        12,
        7.2
-      ]
+      ],
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
      },
-     "base": {}
+     "base": {},
+     "spark-1": {
+      "pivot": [
+       3.6,
+       16.4
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
+     },
+     "spark-2": {
+      "pivot": [
+       20.4,
+       15.6
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2,
+        "sy": 0.2
+       }
+      }
+     }
     },
     "transitions": {
      "on": [
@@ -30242,12 +31862,33 @@ window.TWEENICONS = {
        "parts": [
         "star"
        ],
-       "preset": "turn",
+       "preset": "flare",
        "at": 200,
        "ms": 700
+      },
+      {
+       "parts": [
+        "spark-1",
+        "spark-2"
+       ],
+       "preset": "flare",
+       "at": 420,
+       "ms": 460,
+       "stagger": 120
       }
      ],
      "off": [
+      {
+       "parts": [
+        "spark-2",
+        "spark-1",
+        "star"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 260,
+       "stagger": 40
+      },
       {
        "parts": [
         "cup"
@@ -30261,7 +31902,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cargo\"><rect x=\"0.8\" y=\"4.6\" width=\"13.6\" height=\"13.4\" rx=\"1.6\"/></g>\n  <g id=\"part-cab\"><path d=\"M15.400 8.600h3.800q.9 0 1.400.8l2.300 3.600q.3.500.3 1V17q0 1-1 1h-6.800Z\"/></g>\n  <g id=\"part-window\"><path d=\"M17 10.400h2.100l1.700 2.800H17Z\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6\" cy=\"18.4\" r=\"3.4\"/><circle cx=\"18\" cy=\"18.4\" r=\"3.4\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6\" cy=\"18.4\" r=\"2.3\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"18\" cy=\"18.4\" r=\"2.3\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-cargo\"><rect x=\"0.8\" y=\"4.6\" width=\"13.6\" height=\"13.4\" rx=\"1.6\"/></g>\n  <g id=\"part-arrow\"><path d=\"M3.2 10.100h4.600V7.300q0-.7.6-.2l4 3.600q.4.400 0 .8l-4 3.600q-.6.500-.6-.2V12.300H3.200Z\"/></g>\n  <g id=\"part-cab\"><path d=\"M15.400 8.600h3.800q.9 0 1.400.8l2.300 3.600q.3.500.3 1V17q0 1-1 1h-6.800Z\"/></g>\n  <g id=\"part-window\"><path d=\"M17 10.400h2.100l1.700 2.800H17Z\"/></g>\n  <g id=\"part-arches\"><circle cx=\"6\" cy=\"18.4\" r=\"3.4\"/><circle cx=\"18\" cy=\"18.4\" r=\"3.4\"/></g>\n  <g id=\"part-wheel-1\"><circle cx=\"6\" cy=\"18.4\" r=\"2.3\"/></g>\n  <g id=\"part-wheel-2\"><circle cx=\"18\" cy=\"18.4\" r=\"2.3\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "truck",
@@ -30290,6 +31931,22 @@ window.TWEENICONS = {
       "pose": {
        "on": {
         "c": 1
+       }
+      }
+     },
+     "arrow": {
+      "parent": "cargo",
+      "pivot": [
+       3.2,
+       11.2
+      ],
+      "fill": {
+       "from": "ink"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
        }
       }
      },
@@ -30340,9 +31997,25 @@ window.TWEENICONS = {
        "preset": "thud",
        "at": 60,
        "ms": 700
+      },
+      {
+       "parts": [
+        "arrow"
+       ],
+       "preset": "shoot",
+       "at": 320,
+       "ms": 480
       }
      ],
      "off": [
+      {
+       "parts": [
+        "arrow"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 320
+      },
       {
        "parts": [
         "cargo"
@@ -32548,7 +34221,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pipe\"><rect x=\"0.8\" y=\"8.8\" width=\"3.4\" height=\"6.4\" rx=\"0.9\"/><rect x=\"19.8\" y=\"8.8\" width=\"3.4\" height=\"6.4\" rx=\"0.9\"/><rect x=\"3\" y=\"10.2\" width=\"18\" height=\"3.6\"/></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"12\" r=\"8.8\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"12\" r=\"6.5\"/></g>\n  <g id=\"part-needle\"><path d=\"M11 12l.6-4.800q.4-.7.8 0L13 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pipe\"><rect x=\"0.8\" y=\"8.8\" width=\"3.4\" height=\"6.4\" rx=\"0.9\"/><rect x=\"19.8\" y=\"8.8\" width=\"3.4\" height=\"6.4\" rx=\"0.9\"/><rect x=\"3\" y=\"10.2\" width=\"18\" height=\"3.6\"/></g>\n  <g id=\"part-dial\"><circle cx=\"12\" cy=\"12\" r=\"8.8\"/></g>\n  <g id=\"part-face\"><circle cx=\"12\" cy=\"12\" r=\"6.5\"/></g>\n  <g id=\"part-flow\"><path d=\"M12.964 6.534A5.55 5.55 0 0 1 16.9 14.606A0.85 0.85 0 0 1 15.399 13.807A3.85 3.85 0 0 0 12.669 8.208A0.85 0.85 0 0 1 12.964 6.534Z\"/></g>\n  <g id=\"part-needle\"><path d=\"M11 12l.6-4.800q.4-.7.8 0L13 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "water-meter",
@@ -32588,6 +34261,22 @@ window.TWEENICONS = {
        "from": "ink"
       }
      },
+     "flow": {
+      "pivot": [
+       12,
+       12
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.6,
+        "sy": 0.6
+       }
+      }
+     },
      "needle": {
       "pivot": [
        12,
@@ -32595,6 +34284,7 @@ window.TWEENICONS = {
       ],
       "pose": {
        "on": {
+        "r": 135,
         "c": 1
        }
       }
@@ -32617,9 +34307,25 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 80,
        "ms": 960
+      },
+      {
+       "parts": [
+        "flow"
+       ],
+       "preset": "flare",
+       "at": 480,
+       "ms": 480
       }
      ],
      "off": [
+      {
+       "parts": [
+        "flow"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 300
+      },
       {
        "parts": [
         "needle"
@@ -32654,7 +34360,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pipe\"><rect x=\"12\" y=\"5.4\" width=\"9\" height=\"4.8\" rx=\"0.6\"/><rect x=\"20.2\" y=\"3.8\" width=\"2.6\" height=\"8\" rx=\"0.9\"/><rect x=\"2.6\" y=\"20\" width=\"13.6\" height=\"2.4\" rx=\"1\"/></g>\n  <g id=\"part-case\"><circle cx=\"9.4\" cy=\"12.6\" r=\"8\"/></g>\n  <g id=\"part-well\"><circle cx=\"9.4\" cy=\"12.6\" r=\"5.4\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><g transform=\"rotate(120 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><g transform=\"rotate(240 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><circle cx=\"9.4\" cy=\"12.6\" r=\"1.3\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-pipe\"><rect x=\"12\" y=\"5\" width=\"11\" height=\"4\" rx=\"1.4\"/><rect x=\"19.2\" y=\"6.6\" width=\"3.8\" height=\"4.6\"/><rect x=\"18.2\" y=\"10.4\" width=\"5.6\" height=\"2.2\" rx=\"0.7\"/><rect x=\"2.6\" y=\"20\" width=\"13.6\" height=\"2.4\" rx=\"1\"/></g>\n  <g id=\"part-case\"><circle cx=\"9.4\" cy=\"12.6\" r=\"8\"/></g>\n  <g id=\"part-well\"><circle cx=\"9.4\" cy=\"12.6\" r=\"5.4\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><g transform=\"rotate(120 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><g transform=\"rotate(240 9.4 12.6)\"><ellipse cx=\"9.4\" cy=\"10.07\" rx=\"1.4\" ry=\"2.3\"/></g><circle cx=\"9.4\" cy=\"12.6\" r=\"1.3\"/></g>\n  <g id=\"part-stream\"><rect x=\"19.5\" y=\"13.2\" width=\"3\" height=\"8.8\" rx=\"1.3\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "water-pump",
@@ -32700,6 +34406,21 @@ window.TWEENICONS = {
         "c": 1
        }
       }
+     },
+     "stream": {
+      "pivot": [
+       21,
+       13.2
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sy": 0.1
+       }
+      }
      }
     },
     "transitions": {
@@ -32719,9 +34440,25 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 80,
        "ms": 960
+      },
+      {
+       "parts": [
+        "stream"
+       ],
+       "preset": "reveal",
+       "at": 420,
+       "ms": 520
       }
      ],
      "off": [
+      {
+       "parts": [
+        "stream"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 360
+      },
       {
        "parts": [
         "rotor"
@@ -32750,6 +34487,14 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 1400,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "stream"
+       ],
+       "preset": "flicker",
+       "at": 0,
+       "ms": 1600
       }
      ]
     }
@@ -33108,7 +34853,7 @@ window.TWEENICONS = {
    }
   },
   {
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-tower\"><path d=\"M11.2 11h1.6l1.2 10.9q0 .7-.7.7h-2.6q-.7 0-.7-.7Z\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g><g transform=\"rotate(120 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g><g transform=\"rotate(240 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g></g>\n  <g id=\"part-hub\"><circle cx=\"12\" cy=\"9.6\" r=\"1.7\"/></g>\n</svg>\n",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-tower\"><path d=\"M11.2 11h1.6l1.2 10.9q0 .7-.7.7h-2.6q-.7 0-.7-.7Z\"/></g>\n  <g id=\"part-rotor\"><g transform=\"rotate(0 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g><g transform=\"rotate(120 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g><g transform=\"rotate(240 12 9.6)\"><path d=\"M12 9.6q-2.4-3.4-.4-8.4.4-.8.8 0 2 5-.4 8.4Z\"/></g></g>\n  <g id=\"part-hub\"><circle cx=\"12\" cy=\"9.6\" r=\"1.7\"/></g>\n  <g id=\"part-wind-1\"><rect x=\"0.8\" y=\"3.4\" width=\"6.4\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-wind-2\"><rect x=\"16.4\" y=\"5.6\" width=\"6.6\" height=\"1.7\" rx=\"0.85\"/></g>\n  <g id=\"part-wind-3\"><rect x=\"0.8\" y=\"7.2\" width=\"4.6\" height=\"1.7\" rx=\"0.85\"/></g>\n</svg>\n",
    "motion": {
     "$schema": "../../schema/motion.schema.json",
     "id": "wind-turbine",
@@ -33143,7 +34888,52 @@ window.TWEENICONS = {
        }
       }
      },
-     "hub": {}
+     "hub": {},
+     "wind-1": {
+      "pivot": [
+       0.8,
+       4.25
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     },
+     "wind-2": {
+      "pivot": [
+       16.4,
+       6.449999999999999
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     },
+     "wind-3": {
+      "pivot": [
+       0.8,
+       8.05
+      ],
+      "fill": {
+       "from": "accent"
+      },
+      "pose": {
+       "off": {
+        "a": 0,
+        "sx": 0.2
+       }
+      }
+     }
     },
     "transitions": {
      "on": [
@@ -33154,9 +34944,31 @@ window.TWEENICONS = {
        "preset": "spin-up",
        "at": 0,
        "ms": 1000
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-3",
+        "wind-2"
+       ],
+       "preset": "shoot",
+       "at": 340,
+       "ms": 460,
+       "stagger": 90
       }
      ],
      "off": [
+      {
+       "parts": [
+        "wind-2",
+        "wind-3",
+        "wind-1"
+       ],
+       "preset": "retract",
+       "at": 0,
+       "ms": 340,
+       "stagger": 50
+      },
       {
        "parts": [
         "rotor"
@@ -33177,6 +34989,17 @@ window.TWEENICONS = {
        "at": 0,
        "ms": 3600,
        "ease": "linear"
+      },
+      {
+       "parts": [
+        "wind-1",
+        "wind-3",
+        "wind-2"
+       ],
+       "preset": "breeze",
+       "at": 0,
+       "ms": 3600,
+       "stagger": 400
       }
      ]
     }

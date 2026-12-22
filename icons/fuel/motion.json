@@ -10,7 +10,7 @@
     "pump": {"pivot":[12,22],"pose":{"on":{"c":1}}},
     "hose": {},
     "screen": {"parent":"pump","fill":{"from":"ink"}},
-    "level": {"pivot":[5.8,8],"parent":"pump","pose":{"off":{"sx":0.3},"on":{"c":1}}},
+    "level": {"pivot":[8.6,11],"parent":"pump","pose":{"off":{"sy":0.28},"on":{"c":1}}},
     "drop": {"parent":"pump","fill":{"from":"ink"}}
   },
   "transitions": {

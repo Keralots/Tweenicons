@@ -6,19 +6,19 @@
   "states": ["off","on"],
   "accent": {"dark":"#b79bff","light":"#6a45c4"},
   "parts": {
-    "core": {"pose":{"on":{"c":1}}},
-    "led-1": {"fill":{"from":"off","to":"#ff6f6f"},"pose":{"on":{"c":1}}},
-    "led-2": {"fill":{"from":"off","to":"#ff9d4f"},"pose":{"on":{"c":1}}},
-    "led-3": {"fill":{"from":"off","to":"#ffd24f"},"pose":{"on":{"c":1}}},
-    "led-4": {"fill":{"from":"off","to":"#7fdc6a"},"pose":{"on":{"c":1}}},
-    "led-5": {"fill":{"from":"off","to":"#4fd6c0"},"pose":{"on":{"c":1}}},
-    "led-6": {"fill":{"from":"off","to":"#58b4ff"},"pose":{"on":{"c":1}}},
-    "led-7": {"fill":{"from":"off","to":"#9a86ff"},"pose":{"on":{"c":1}}},
-    "led-8": {"fill":{"from":"off","to":"#f07fd0"},"pose":{"on":{"c":1}}}
+    "core": {"pose":{"on":{"c":1},"off":{"sx":0.5,"sy":0.5}}},
+    "led-1": {"fill":{"from":"off","to":"#ff6f6f"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[11.08,3.25]},
+    "led-2": {"fill":{"from":"off","to":"#ff9d4f"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[17.54,5.16]},
+    "led-3": {"fill":{"from":"off","to":"#ffd24f"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[20.75,11.08]},
+    "led-4": {"fill":{"from":"off","to":"#7fdc6a"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[18.84,17.54]},
+    "led-5": {"fill":{"from":"off","to":"#4fd6c0"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[12.92,20.75]},
+    "led-6": {"fill":{"from":"off","to":"#58b4ff"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[6.46,18.84]},
+    "led-7": {"fill":{"from":"off","to":"#9a86ff"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[3.25,12.92]},
+    "led-8": {"fill":{"from":"off","to":"#f07fd0"},"pose":{"on":{"c":1},"off":{"sx":0.55,"sy":0.55}},"pivot":[5.16,6.46]}
   },
   "transitions": {
     "on": [
-      {"parts":["led-1","led-2","led-3","led-4","led-5","led-6","led-7","led-8"],"preset":"tint","at":0,"ms":320,"stagger":70},
+      {"parts":["led-1","led-2","led-3","led-4","led-5","led-6","led-7","led-8"],"preset":"flare","at":0,"ms":420,"stagger":70},
       {"parts":["core"],"preset":"ignite","at":420,"ms":480}
     ],
     "off": [

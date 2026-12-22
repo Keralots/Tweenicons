@@ -10,14 +10,18 @@
     "body": {"pivot":[12,12],"pose":{"on":{"c":1}}},
     "seam": {"parent":"body","fill":{"from":"ink"}},
     "wheel": {"parent":"body","fill":{"from":"ink"}},
-    "dot": {"parent":"body","pose":{"off":{"y":1.4},"on":{"c":1}}}
+    "dot": {"parent":"body","pose":{"off":{"y":1.4},"on":{"c":1}}},
+    "ring-1": {"pivot":[5,12],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.5}}},
+    "ring-2": {"pivot":[19,12],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.5}}}
   },
   "transitions": {
     "on": [
       {"parts":["body"],"preset":"jiggle","at":0,"ms":640},
-      {"parts":["dot"],"preset":"lift-swing","at":160,"ms":620}
+      {"parts":["dot"],"preset":"lift-swing","at":160,"ms":620},
+      {"parts":["ring-1","ring-2"],"preset":"flare","at":320,"ms":440}
     ],
     "off": [
+      {"parts":["ring-1","ring-2"],"preset":"shade","at":0,"ms":280},
       {"parts":["dot"],"preset":"lower","at":0,"ms":480},
       {"parts":["body"],"preset":"drain","at":120,"ms":640}
     ]

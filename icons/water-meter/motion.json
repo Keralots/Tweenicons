@@ -10,14 +10,17 @@
     "pipe": {},
     "dial": {"pivot":[12,12],"pose":{"on":{"c":1}}},
     "face": {"parent":"dial","fill":{"from":"ink"}},
-    "needle": {"pivot":[12,12],"pose":{"on":{"c":1}}}
+    "flow": {"pivot":[12,12],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.6,"sy":0.6}}},
+    "needle": {"pivot":[12,12],"pose":{"on":{"r":135,"c":1}}}
   },
   "transitions": {
     "on": [
       {"parts":["dial"],"preset":"ignite","at":0,"ms":560},
-      {"parts":["needle"],"preset":"spin-up","at":80,"ms":960}
+      {"parts":["needle"],"preset":"spin-up","at":80,"ms":960},
+      {"parts":["flow"],"preset":"flare","at":480,"ms":480}
     ],
     "off": [
+      {"parts":["flow"],"preset":"shade","at":0,"ms":300},
       {"parts":["needle"],"preset":"spin-down","at":0,"ms":960},
       {"parts":["dial"],"preset":"drain","at":240,"ms":680}
     ]

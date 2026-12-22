@@ -8,7 +8,7 @@
   "accent": {"dark":"#ff7a66","light":"#c93620"},
   "parts": {
     "tire": {"pivot":[12,22.4],"pose":{"on":{"sy":0.93,"c":1}}},
-    "mark": {"pivot":[12,14],"pose":{"on":{"c":1},"off":{"sx":0.7,"sy":0.7}}}
+    "mark": {"pivot":[12,14],"pose":{"on":{"c":1},"off":{"a":0,"sx":0.3,"sy":0.3}}}
   },
   "transitions": {
     "on": [

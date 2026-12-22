@@ -8,14 +8,16 @@
   "parts": {
     "ladder": {},
     "wave-1": {"pose":{"on":{"c":1}}},
-    "wave-2": {"pose":{"on":{"c":1}}}
+    "wave-2": {"pose":{"on":{"c":1},"off":{"y":-4.4,"a":0}}}
   },
   "transitions": {
     "on": [
-      {"parts":["wave-1","wave-2"],"preset":"ignite","at":0,"ms":620,"stagger":160}
+      {"parts":["wave-1"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["wave-2"],"preset":"drop","at":140,"ms":620}
     ],
     "off": [
-      {"parts":["wave-2","wave-1"],"preset":"drain","at":0,"ms":760,"stagger":140}
+      {"parts":["wave-2"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["wave-1"],"preset":"drain","at":160,"ms":700}
     ]
   },
   "loop": {

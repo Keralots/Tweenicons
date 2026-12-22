@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <g id="part-shield"><path d="M11.500 1.400q.5-.2 1 0l8.100 3q.8.300.8 1.200v5.600q0 7.600-8.900 11.300-.5.200-1 0Q2.600 18.800 2.600 11.200V5.600q0-.9.8-1.200Z"/></g>
   <g id="part-tick"><g transform="rotate(45 7.8 11.8)"><rect x="6.65" y="10.65" width="6.543" height="2.3" rx="1.15"/></g><g transform="rotate(-47.911 10.8 14.8)"><rect x="9.65" y="13.65" width="10.655" height="2.3" rx="1.15"/></g></g>
+  <g id="part-mark"><rect x="10.6" y="5.6" width="2.8" height="8" rx="1.4"/><circle cx="12" cy="17" r="1.7"/></g>
 </svg>

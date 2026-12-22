@@ -9,13 +9,19 @@
   "parts": {
     "line-1": {"pivot":[12,12],"pose":{"on":{"c":1}}},
     "line-2": {"pivot":[12,12],"pose":{"on":{"c":1}}},
-    "line-3": {"pivot":[12,12],"pose":{"on":{"c":1}}}
+    "line-3": {"pivot":[12,12],"pose":{"on":{"c":1}}},
+    "halo": {"pivot":[16.8,16.8],"fill":{"from":"ink"},"pose":{"off":{"sx":0.1,"sy":0.1,"a":0}}},
+    "tick": {"pivot":[16.8,16.8],"fill":{"from":"accent"},"pose":{"off":{"sx":0.2,"sy":0.2,"a":0}}}
   },
   "transitions": {
     "on": [
-      {"parts":["line-3","line-2","line-1"],"preset":"flare","at":0,"ms":520,"stagger":160}
+      {"parts":["line-3","line-2","line-1"],"preset":"flare","at":0,"ms":520,"stagger":160},
+      {"parts":["halo"],"preset":"reveal","at":420,"ms":360},
+      {"parts":["tick"],"preset":"flare","at":540,"ms":460}
     ],
     "off": [
+      {"parts":["tick"],"preset":"shade","at":0,"ms":240},
+      {"parts":["halo"],"preset":"shade","at":60,"ms":300},
       {"parts":["line-1","line-2","line-3"],"preset":"drain","at":0,"ms":560,"stagger":90}
     ]
   }

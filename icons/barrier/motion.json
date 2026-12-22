@@ -3,20 +3,19 @@
   "id": "barrier",
   "title": "Barrier",
   "ha": {"domain":"cover","device_class":"gate"},
-  "states": ["off","on"],
-  "labels": ["closed","open"],
+  "states": ["closed","open"],
   "accent": {"dark":"#ff7a66","light":"#c93620"},
   "parts": {
-    "arm": {"pivot":[5.4,15],"pose":{"on":{"r":-48,"c":1}}},
+    "arm": {"pivot":[5.4,15],"pose":{"open":{"r":-48,"c":1}}},
     "bands": {"parent":"arm","fill":{"from":"ink"},"pivot":[5.4,15]},
     "post": {},
     "pin": {"fill":{"from":"ink"}}
   },
   "transitions": {
-    "on": [
+    "open": [
       {"parts":["arm"],"preset":"swing","at":0,"ms":1000}
     ],
-    "off": [
+    "closed": [
       {"parts":["arm"],"preset":"slam","at":0,"ms":820}
     ]
   }

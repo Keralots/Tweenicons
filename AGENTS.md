@@ -42,6 +42,11 @@ order and do not skip the checks.
   round.
 - A part whose rest pose differs between the states needs a step in both
   transitions, or it jumps.
+- The two rest poses must differ in shape, not only in colour, so the icon
+  still reads in the `once` and `off` modes (SPEC 4.1). `npm run check` fails
+  below 4%.
+- `states` are the words Home Assistant sends (`closed` / `open` for a cover).
+- Add a `loop` only to things that keep doing something.
 - Colour should follow motion (`c` animated by a step), not switch at once.
 - Never invent a preset inside an icon. A new preset is a separate pull
   request with a gallery example.
