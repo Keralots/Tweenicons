@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "doorbell",
+  "title": "Doorbell",
+  "ha": {"domain": "binary_sensor"},
+  "states": ["off", "on"],
+  "labels": ["Idle", "Ringing"],
+  "accent": {"dark": "#ffbf57", "light": "#af5800"},
+  "parts": {
+    "body": {"pivot": [12, 12], "pose": {"on": {"c": 1}}},
+    "sockets": {"parent": "body", "fill": {"from": "ink"}},
+    "lens": {"parent": "body", "pose": {"on": {"c": 1}}},
+    "button": {"parent": "body", "pivot": [12, 16.5], "pose": {"on": {"sy": 0.6, "sx": 0.92, "c": 1}}},
+    "wave-1": {"pivot": [12, 12], "fill": {"from": "accent"}, "pose": {"off": {"sx": 0.93, "sy": 0.16, "a": 0}}},
+    "wave-2": {"pivot": [12, 12], "fill": {"from": "accent"}, "pose": {"off": {"sx": 0.965, "sy": 0.16, "a": 0}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["button"], "preset": "slam", "at": 0, "ms": 315},
+      {"parts": ["body"], "preset": "jiggle", "at": 105, "ms": 680},
+      {"parts": ["lens"], "preset": "tint", "at": 180, "ms": 420},
+      {"parts": ["wave-1", "wave-2"], "preset": "shoot", "at": 225, "ms": 475, "stagger": 105}
+    ],
+    "off": [
+      {"parts": ["wave-2", "wave-1"], "preset": "retract", "at": 0, "ms": 360, "stagger": 80},
+      {"parts": ["body"], "preset": "tint", "at": 90, "ms": 600},
+      {"parts": ["lens"], "preset": "tint", "at": 110, "ms": 400},
+      {"parts": ["button"], "preset": "flare", "at": 220, "ms": 515}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts": ["wave-1", "wave-2"], "preset": "blink", "at": 0, "ms": 4400}
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "washing-machine",
+  "title": "Washing machine",
+  "ha": {"domain":"binary_sensor","device_class":"running"},
+  "states": ["off","on"],
+  "labels": ["Idle","Running"],
+  "accent": {"dark":"#7cc4ff","light":"#1c6cb8"},
+  "parts": {
+    "body": {"pivot":[12,22.5],"pose":{"on":{"c":1}}},
+    "knob": {"pivot":[6.2,4.6],"parent":"body","fill":{"from":"ink"}},
+    "display": {"pivot":[11.5,4.6],"parent":"body","pose":{"off":{"sx":0.5}},"fill":{"from":"ink"}},
+    "glass": {"pivot":[12,14.4],"parent":"body","fill":{"from":"ink"}},
+    "water": {"pivot":[12,19.5],"wipe":[6,19.5,12,12],"pose":{"on":{"y":-5}},"fill":{"from":"#3f86b8","to":"#3f86b8"}},
+    "drum": {"pivot":[12,14.4],"symmetry":120,"pose":{"on":{"r":120,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["knob"],"preset":"ignite","at":0,"ms":300},
+      {"parts":["display"],"preset":"unfold","at":60,"ms":380},
+      {"parts":["water"],"preset":"pour","at":160,"ms":760},
+      {"parts":["drum"],"preset":"spin-up","at":300,"ms":880},
+      {"parts":["body"],"preset":"jiggle","at":420,"ms":620}
+    ],
+    "off": [
+      {"parts":["drum"],"preset":"spin-down","at":0,"ms":1100},
+      {"parts":["display"],"preset":"seal","at":120,"ms":360},
+      {"parts":["water"],"preset":"drain","at":240,"ms":860},
+      {"parts":["body"],"preset":"drain","at":300,"ms":760}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["drum"],"preset":"spin","at":0,"ms":3600,"ease":"linear"}
+    ]
+  }
+}

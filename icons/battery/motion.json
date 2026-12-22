@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "battery",
+  "title": "Battery",
+  "ha": {"domain":"binary_sensor","device_class":"battery"},
+  "states": ["off","on"],
+  "labels": ["Normal","Low"],
+  "accent": {"dark":"#ff7568","light":"#cf3323"},
+  "parts": {
+    "case": {"pivot":[12,23],"pose":{"on":{"c":1}}},
+    "inside": {"pivot":[12,23],"parent":"case","fill":{"from":"ink"}},
+    "bar-3": {"pivot":[12,9.9],"parent":"case","pose":{"on":{"sy":0.05,"a":0}}},
+    "bar-2": {"pivot":[12,14.8],"parent":"case","pose":{"on":{"sy":0.05,"a":0}}},
+    "bar-1": {"pivot":[12,19.7],"parent":"case","pose":{"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bar-3","bar-2"],"preset":"fold","at":0,"ms":340,"stagger":230},
+      {"parts":["bar-1"],"preset":"ember","at":480,"ms":480},
+      {"parts":["case"],"preset":"jiggle","at":520,"ms":640}
+    ],
+    "off": [
+      {"parts":["case"],"preset":"drain","at":0,"ms":560},
+      {"parts":["bar-1"],"preset":"tint","at":0,"ms":360},
+      {"parts":["bar-2","bar-3"],"preset":"unfold","at":240,"ms":460,"stagger":230}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bar-1"],"preset":"blink","at":400,"ms":4800}
+    ]
+  }
+}

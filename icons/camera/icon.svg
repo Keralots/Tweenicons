@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-mount"><rect x="1" y="13" width="3" height="9" rx="0.8"/><path d="M3 16h3q1.25 0 1.25-1.25V11h2.5v4A3.5 3.5 0 0 1 6.25 18.5H3Z"/></g>
+  <g id="part-body"><g transform="rotate(10 8.5 12)"><path fill-rule="evenodd" d="M3 4q0-1 1-1h16.5l-1 2H16l-2.5 7H4q-1 0-1-1ZM5 5v1.75h4V5Z"/></g></g>
+  <g id="part-lens"><g transform="rotate(10 8.5 12)"><path d="M17 6.5h2.5q1 0 1 1v3.25q0 1-1 1h-4.38Z"/></g></g>
+  <g id="part-record"><circle cx="20.5" cy="3.5" r="2"/></g>
+</svg>

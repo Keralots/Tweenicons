@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "humidity",
+  "title": "Humidity",
+  "ha": {"domain":"sensor","device_class":"humidity"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#66cfff","light":"#0a74b5"},
+  "parts": {
+    "drop": {"pivot":[8.75,22],"fill":{"from":"accent","to":"accent"}},
+    "hollow": {"pivot":[8.75,22],"parent":"drop","fill":{"from":"ink"}},
+    "level": {"pivot":[8.75,16],"wipe":[2,16,14,14],"pose":{"changed":{"y":-4}},"fill":{"from":"accent","to":"accent"}},
+    "slash": {"pivot":[18.8,6.6],"pose":{"changed":{"c":1,"r":10}}},
+    "dot-1": {"pivot":[16.3,3.9],"pose":{"changed":{"c":1,"sx":1.15,"sy":1.15}}},
+    "dot-2": {"pivot":[21.2,9.4],"pose":{"changed":{"c":1,"sx":1.15,"sy":1.15}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["drop"],"preset":"ignite","at":0,"ms":560},
+      {"parts":["level"],"preset":"swing","at":60,"ms":720},
+      {"parts":["slash"],"preset":"turn","at":160,"ms":480},
+      {"parts":["dot-1","dot-2"],"preset":"expand","at":200,"ms":400,"stagger":130}
+    ],
+    "idle": [
+      {"parts":["dot-2","dot-1"],"preset":"shade","at":0,"ms":420,"stagger":110},
+      {"parts":["slash"],"preset":"reset","at":60,"ms":520},
+      {"parts":["level"],"preset":"drain","at":40,"ms":900},
+      {"parts":["drop"],"preset":"cool","at":120,"ms":620}
+    ]
+  }
+}

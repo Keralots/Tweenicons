@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-frame"><rect x="0.75" y="3.5" width="22.5" height="14.5" rx="1"/><path d="M5.5 17h2.7l-3.1 4.5H2.4Zm13 0h-2.7l3.1 4.5h2.7Z"/></g>
+  <g id="part-glass"><rect x="2.5" y="5.25" width="19" height="11" rx="0.5"/></g>
+  <g id="part-glint"><path d="M4.6 12 9.5 7.1l1.2 1.2-4.9 4.9Zm3.2 1.2 3.9-3.9 1.2 1.2L9 14.4Z"/></g>
+  <g id="part-spot"><circle cx="12" cy="10.75" r="0.9"/></g>
+  <g id="part-beam"><rect x="4" y="9.85" width="16" height="1.8" rx="0.9"/></g>
+  <g id="part-picture"><rect x="3.75" y="6.5" width="16.5" height="8.5" rx="0.5"/></g>
+  <g id="part-play"><path d="M10 7.85v5.8l5-2.9Z"/></g>
+</svg>

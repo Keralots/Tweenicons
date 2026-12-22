@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-cabinet"><path fill-rule="evenodd" d="M2 1H22q1 0 1 1v20q0 1-1 1H2q-1 0-1-1V2q0-1 1-1ZM3 5.25V21.5h18V5.25Z"/></g>
+  <g id="part-controls">
+    <rect x="3.25" y="2.4" width="6.5" height="1.5" rx="0.7"/>
+    <circle cx="16.25" cy="3.15" r="0.85"/>
+    <circle cx="19.65" cy="3.15" r="0.85"/>
+  </g>
+  <g id="part-plate-1"><path d="M8.42 6.73a3.25 3.25 0 1 0 0 6.24 4.75 4.75 0 0 1 0-6.24Z"/></g>
+  <g id="part-plate-2"><path d="M12.92 6.73a3.25 3.25 0 1 0 0 6.24 4.75 4.75 0 0 1 0-6.24Z"/></g>
+  <g id="part-plate-3"><circle cx="16.5" cy="9.85" r="3.25"/></g>
+  <g id="part-rack"><rect x="4.5" y="11.55" width="15" height="1.55" rx="0.8"/></g>
+  <g id="part-arm"><rect x="9.675" y="19.2" width="7" height="1.6" rx="0.8"/></g>
+  <g id="part-jet-1"><rect x="9.575" y="13.9" width="1.5" height="4.3" rx="0.75"/></g>
+  <g id="part-jet-2"><rect x="12.425" y="13.9" width="1.5" height="4.3" rx="0.75"/></g>
+  <g id="part-jet-3"><rect x="15.275" y="13.9" width="1.5" height="4.3" rx="0.75"/></g>
+</svg>

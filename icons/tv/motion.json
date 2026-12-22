@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tv",
+  "title": "TV",
+  "ha": {"domain": "media_player", "device_class": "tv"},
+  "states": ["off", "on"],
+  "accent": {"dark": "#72e2ed", "light": "#007a92"},
+  "parts": {
+    "frame": {"pose": {"on": {"c": 0.36}}},
+    "glass": {"fill": {"from": "ink"}},
+    "glint": {"pose": {"off": {"a": 0.65}, "on": {"a": 0, "x": 1.75}}},
+    "spot": {"fill": {"from": "accent", "to": "white"}, "pose": {"off": {"a": 0, "c": 0.25}, "on": {"c": 0.25}}},
+    "beam": {"pivot": [12, 10.75], "fill": {"from": "accent", "to": "white"}, "pose": {"off": {"sx": 0.06, "a": 0, "c": 0.25}, "on": {"c": 0.25}}},
+    "picture": {"pivot": [12, 10.75], "fill": {"from": "accent"}, "pose": {"off": {"sy": 0}}},
+    "play": {"pivot": [12, 10.75], "fill": {"from": "ink"}, "pose": {"off": {"sx": 0.1, "sy": 0.1, "a": 0}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["glint"], "preset": "shade", "at": 0, "ms": 165},
+      {"parts": ["frame"], "preset": "tint", "at": 0, "ms": 730},
+      {"parts": ["spot"], "preset": "tint", "at": 60, "ms": 115},
+      {"parts": ["beam"], "preset": "shoot", "at": 90, "ms": 250},
+      {"parts": ["picture"], "preset": "reveal", "at": 190, "ms": 510},
+      {"parts": ["play"], "preset": "flare", "at": 600, "ms": 400}
+    ],
+    "off": [
+      {"parts": ["play"], "preset": "fold", "at": 0, "ms": 275},
+      {"parts": ["frame"], "preset": "drain", "at": 80, "ms": 800},
+      {"parts": ["picture"], "preset": "tint", "at": 190, "ms": 410},
+      {"parts": ["beam"], "preset": "retract", "at": 540, "ms": 340},
+      {"parts": ["spot"], "preset": "tint", "at": 890, "ms": 140},
+      {"parts": ["glint"], "preset": "reveal", "at": 935, "ms": 245}
+    ]
+  }
+}

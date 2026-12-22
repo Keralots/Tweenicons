@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "smoke",
+  "title": "Smoke detector",
+  "ha": {"domain": "binary_sensor", "device_class": "smoke"},
+  "states": ["off", "on"],
+  "labels": ["Clear", "Smoke"],
+  "accent": {"dark": "#ff875e", "light": "#c74320"},
+  "parts": {
+    "detector": {"pivot": [12, 4]},
+    "vent": {"parent": "detector", "fill": {"from": "ink"}},
+    "led": {
+      "parent": "detector",
+      "pivot": [16.5, 7.45],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"a": 0, "sx": 0.55, "sy": 0.55}}
+    },
+    "wisp-1": {
+      "pivot": [5.5, 24],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.95, "sx": 0.25, "y": -3.5, "a": 0}},
+      "clip": [1, 12.25, 22, 11.75]
+    },
+    "wisp-2": {
+      "pivot": [12, 24],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.95, "sx": 0.25, "y": -3.5, "a": 0}},
+      "clip": [1, 12.25, 22, 11.75]
+    },
+    "wisp-3": {
+      "pivot": [18.5, 24],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.95, "sx": 0.25, "y": -3.5, "a": 0}},
+      "clip": [1, 12.25, 22, 11.75]
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["led"], "preset": "blink", "at": 0, "ms": 720},
+      {"parts": ["detector"], "preset": "jiggle", "at": 40, "ms": 635},
+      {
+        "parts": ["wisp-2", "wisp-1", "wisp-3"],
+        "preset": "heat-up",
+        "at": 65,
+        "ms": 790,
+        "stagger": 100
+      }
+    ],
+    "off": [
+      {
+        "parts": ["wisp-3", "wisp-1", "wisp-2"],
+        "preset": "shade",
+        "at": 0,
+        "ms": 740,
+        "stagger": 95
+      },
+      {"parts": ["led"], "preset": "dim", "at": 305, "ms": 630},
+      {"parts": ["detector"], "preset": "tint", "at": 0, "ms": 210}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts": ["wisp-1", "wisp-3"], "preset": "flicker", "at": 0, "ms": 3200},
+      {"parts": ["wisp-2"], "preset": "draft", "at": 0, "ms": 3200}
+    ]
+  }
+}

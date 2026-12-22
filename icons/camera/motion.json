@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "camera",
+  "title": "Camera",
+  "ha": {"domain": "camera"},
+  "states": ["idle", "recording"],
+  "accent": {"dark": "#62d9ff", "light": "#0079ae"},
+  "parts": {
+    "mount": {},
+    "body": {"pivot": [8.5, 12], "pose": {"recording": {"r": 25, "c": 0.24}}},
+    "lens": {"parent": "body", "pivot": [17, 9], "pose": {"recording": {"x": 0.4, "c": 1}}},
+    "record": {"pivot": [20.5, 3.5], "fill": {"from": "#ff484f"}, "pose": {"idle": {"sx": 0.1, "sy": 0.1, "a": 0}}}
+  },
+  "transitions": {
+    "recording": [
+      {"parts": ["body"], "preset": "turn", "at": 0, "ms": 790},
+      {"parts": ["lens"], "preset": "reveal", "at": 200, "ms": 495},
+      {"parts": ["record"], "preset": "flare", "at": 490, "ms": 410}
+    ],
+    "idle": [
+      {"parts": ["record"], "preset": "shade", "at": 0, "ms": 240},
+      {"parts": ["lens"], "preset": "tint", "at": 65, "ms": 440},
+      {"parts": ["body"], "preset": "release", "at": 130, "ms": 750}
+    ]
+  },
+  "loop": {
+    "recording": [
+      {"parts": ["record"], "preset": "blink", "at": 0, "ms": 5200}
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "dishwasher",
+  "title": "Dishwasher",
+  "ha": {"domain": "binary_sensor", "device_class": "running"},
+  "states": ["off", "on"],
+  "labels": ["Idle", "Running"],
+  "accent": {"dark": "#50dacc", "light": "#007d78"},
+  "parts": {
+    "cabinet": {"pose": {"on": {"c": 1}}},
+    "controls": {"fill": {"from": "ink"}},
+    "plate-1": {"pivot": [7.5, 13.1]},
+    "plate-2": {"pivot": [12, 13.1]},
+    "plate-3": {"pivot": [16.5, 13.1]},
+    "rack": {},
+    "arm": {"pivot": [14.74, 20], "pose": {"off": {"x": -1.175}, "on": {"sx": 1.75, "c": 1}}},
+    "jet-1": {
+      "pivot": [10.325, 18.2],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.1, "a": 0, "sx": 0.76}, "on": {"sx": 0.76}},
+      "parent": "arm"
+    },
+    "jet-2": {
+      "pivot": [13.175, 18.2],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.1, "a": 0, "sx": 0.76}, "on": {"sx": 0.76}},
+      "parent": "arm"
+    },
+    "jet-3": {
+      "pivot": [16.025, 18.2],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sy": 0.1, "a": 0, "sx": 0.76}, "on": {"sx": 0.76}},
+      "parent": "arm"
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["arm"], "preset": "glide", "at": 0, "ms": 680},
+      {
+        "parts": ["jet-2", "jet-1", "jet-3"],
+        "preset": "shoot",
+        "at": 250,
+        "ms": 530,
+        "stagger": 95
+      },
+      {
+        "parts": ["plate-2", "plate-1", "plate-3"],
+        "preset": "jiggle",
+        "at": 365,
+        "ms": 600,
+        "stagger": 90
+      },
+      {"parts": ["cabinet"], "preset": "tint", "at": 0, "ms": 520}
+    ],
+    "off": [
+      {
+        "parts": ["jet-3", "jet-1", "jet-2"],
+        "preset": "retract",
+        "at": 0,
+        "ms": 365,
+        "stagger": 65
+      },
+      {
+        "parts": ["plate-3", "plate-1", "plate-2"],
+        "preset": "tug",
+        "at": 150,
+        "ms": 405,
+        "stagger": 70
+      },
+      {"parts": ["cabinet"], "preset": "drain", "at": 260, "ms": 740},
+      {"parts": ["arm"], "preset": "return", "at": 0, "ms": 1085}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts": ["arm"], "preset": "draft", "at": 0, "ms": 2450},
+      {"parts": ["jet-1", "jet-3"], "preset": "heat-up", "at": 0, "ms": 2450},
+      {"parts": ["jet-2"], "preset": "heat-up", "at": 0, "ms": 1225}
+    ]
+  }
+}

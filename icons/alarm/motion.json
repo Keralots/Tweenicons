@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "alarm",
+  "title": "Alarm",
+  "ha": {"domain":"alarm_control_panel"},
+  "states": ["disarmed","armed_away"],
+  "labels": ["Disarmed","Armed"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "shield": {"pivot":[12,12],"pose":{"disarmed":{"sx":0.94,"sy":0.94},"armed_away":{"c":1}}},
+    "shackle": {"pivot":[14.65,11.5],"parent":"shield","pose":{"disarmed":{"y":-1.3,"r":32}},"fill":{"from":"ink"}},
+    "case": {"pivot":[12,14.6],"parent":"shield","fill":{"from":"ink"}},
+    "keyhole": {"pivot":[12,14.6],"parent":"shield","pose":{"armed_away":{"c":1}}}
+  },
+  "transitions": {
+    "armed_away": [
+      {"parts":["shackle"],"preset":"latch","at":0,"ms":520},
+      {"parts":["shield"],"preset":"snap","at":360,"ms":560},
+      {"parts":["keyhole"],"preset":"tint","at":420,"ms":380}
+    ],
+    "disarmed": [
+      {"parts":["shackle"],"preset":"lift-swing","at":0,"ms":700},
+      {"parts":["keyhole"],"preset":"tint","at":150,"ms":400},
+      {"parts":["shield"],"preset":"dim","at":260,"ms":640}
+    ]
+  }
+}

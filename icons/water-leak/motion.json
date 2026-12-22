@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "water-leak",
+  "title": "Water leak",
+  "ha": {"domain": "binary_sensor", "device_class": "moisture"},
+  "states": ["off", "on"],
+  "labels": ["Dry", "Leak"],
+  "accent": {"dark": "#50caff", "light": "#0073b5"},
+  "parts": {
+    "pipe": {},
+    "joint": {"pivot": [13.5, 5.5], "pose": {"on": {"c": 1}}},
+    "bolt": {"pivot": [13.5, 5.25], "fill": {"from": "ink"}, "pose": {"off": {"r": 135}, "on": {"r": 135}}},
+    "puddle": {
+      "pivot": [13, 21],
+      "fill": {"from": "accent"},
+      "pose": {"off": {"sx": 0.12, "sy": 0.2, "a": 0}}
+    },
+    "drop-1": {
+      "parent": "bolt",
+      "fill": {"from": "accent"},
+      "pose": {
+        "off": {"x": -2.25, "y": 3.25, "a": 0, "r": -135},
+        "on": {"x": -2.25, "y": 3.25, "a": 0, "r": -135}
+      },
+      "clip": [10, 10, 7, 11.5],
+      "pivot": [13.5, 5.25]
+    },
+    "drop-2": {
+      "parent": "bolt",
+      "fill": {"from": "accent"},
+      "pose": {
+        "off": {"x": -2.25, "y": 3.25, "a": 0, "r": -135},
+        "on": {"x": -2.25, "y": 3.25, "a": 0, "r": -135}
+      },
+      "clip": [10, 10, 7, 11.5],
+      "pivot": [13.5, 5.25]
+    },
+    "drip": {
+      "parent": "bolt",
+      "fill": {"from": "accent"},
+      "pose": {
+        "off": {"x": 3, "y": -2, "a": 0, "r": -135},
+        "on": {"x": -2.25, "y": 3.25, "a": 0, "r": -135}
+      },
+      "clip": [10, 10, 7, 11.5],
+      "pivot": [13.5, 5.25]
+    }
+  },
+  "transitions": {
+    "on": [
+      {"parts": ["joint"], "preset": "jiggle", "at": 0, "ms": 580},
+      {"parts": ["drop-1", "drop-2"], "preset": "collect", "at": 90, "ms": 570, "stagger": 415},
+      {"parts": ["puddle"], "preset": "expand", "at": 325, "ms": 570},
+      {"parts": ["drip"], "preset": "tint", "at": 0, "ms": 280}
+    ],
+    "off": [
+      {"parts": ["drip"], "preset": "tint", "at": 0, "ms": 300},
+      {"parts": ["drop-1", "drop-2"], "preset": "shade", "at": 0, "ms": 125},
+      {"parts": ["joint"], "preset": "reset", "at": 0, "ms": 480},
+      {"parts": ["puddle"], "preset": "fold", "at": 175, "ms": 750}
+    ]
+  },
+  "loop": {"on": [{"parts": ["drip"], "preset": "collect", "at": 0, "ms": 2000}]}
+}
