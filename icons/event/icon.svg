@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-wedge-1"><g transform="rotate(0 12 12)"><rect x="10.9" y="0.8" width="2.2" height="5" rx="1.1"/></g></g>
+  <g id="part-wedge-2"><g transform="rotate(90 12 12)"><rect x="10.9" y="0.8" width="2.2" height="5" rx="1.1"/></g></g>
+  <g id="part-wedge-3"><g transform="rotate(180 12 12)"><rect x="10.9" y="0.8" width="2.2" height="5" rx="1.1"/></g></g>
+  <g id="part-wedge-4"><g transform="rotate(270 12 12)"><rect x="10.9" y="0.8" width="2.2" height="5" rx="1.1"/></g></g>
+  <g id="part-dots"><g transform="rotate(45 12 12)"><circle cx="12" cy="3.2" r="1.5"/></g><g transform="rotate(135 12 12)"><circle cx="12" cy="3.2" r="1.5"/></g><g transform="rotate(225 12 12)"><circle cx="12" cy="3.2" r="1.5"/></g><g transform="rotate(315 12 12)"><circle cx="12" cy="3.2" r="1.5"/></g></g>
+  <g id="part-core"><path d="M13.200 7.400q.9-.1.6.8l-1 2.900h2.500q.8 0 .3.700l-4.500 5q-.8.7-.6-.3l.9-3.200H8.900q-.8 0-.3-.7Z"/></g>
+</svg>

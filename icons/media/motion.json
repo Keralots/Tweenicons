@@ -2,28 +2,27 @@
   "$schema": "../../schema/motion.schema.json",
   "id": "media",
   "title": "Media",
-  "ha": {"domain": "media_player"},
-  "states": ["paused", "playing"],
-  "accent": {"dark": "#fa89bc", "light": "#be366d"},
+  "ha": {"domain":"media_player"},
+  "states": ["paused","playing"],
+  "accent": {"dark":"#fa89bc","light":"#be366d"},
   "parts": {
-    "triangle": {"pivot": [6, 12], "pose": {"playing": {"sx": 0.22, "sy": 0.76, "c": 1}}},
-    "bar-1": {
-      "pivot": [6, 12],
-      "pose": {"paused": {"x": 0.22, "sx": 0.27, "sy": 0.65}, "playing": {"x": 0, "c": 1}}
-    },
-    "bar-2": {
-      "pivot": [6, 12],
-      "pose": {"paused": {"x": 0.22, "sx": 0.27, "sy": 0.65}, "playing": {"x": 8, "c": 1}}
-    }
+    "triangle": {"pivot":[6,12],"pose":{"playing":{"sx":0.22,"sy":0.76,"c":1}}},
+    "bar-1": {"pivot":[6,12],"pose":{"paused":{"x":0.22,"sx":0.27,"sy":0.65},"playing":{"x":0,"c":1}}},
+    "bar-2": {"pivot":[6,12],"pose":{"paused":{"x":0.22,"sx":0.27,"sy":0.65},"playing":{"x":8,"c":1}}}
   },
   "transitions": {
     "playing": [
-      {"parts": ["triangle"], "preset": "fold", "at": 0, "ms": 535},
-      {"parts": ["bar-1", "bar-2"], "preset": "split", "at": 90, "ms": 630, "stagger": 100}
+      {"parts":["triangle"],"preset":"fold","at":0,"ms":535},
+      {"parts":["bar-1","bar-2"],"preset":"split","at":90,"ms":630,"stagger":100}
     ],
     "paused": [
-      {"parts": ["bar-2", "bar-1"], "preset": "join", "at": 0, "ms": 505, "stagger": 95},
-      {"parts": ["triangle"], "preset": "expand", "at": 215, "ms": 565}
+      {"parts":["bar-2","bar-1"],"preset":"join","at":0,"ms":505,"stagger":95},
+      {"parts":["triangle"],"preset":"expand","at":215,"ms":565}
+    ]
+  },
+  "loop": {
+    "playing": [
+      {"parts":["bar-1","bar-2"],"preset":"pulse","at":0,"ms":1600,"stagger":400}
     ]
   }
 }

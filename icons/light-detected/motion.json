@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "light-detected",
+  "title": "Light detected",
+  "ha": {"domain":"binary_sensor","device_class":"light"},
+  "states": ["off","on"],
+  "labels": ["Dark","Light"],
+  "accent": {"dark":"#ffd54f","light":"#9a6a00"},
+  "parts": {
+    "ray-1": {"pivot":[12,18],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":1.35,"sy":1.35}}},
+    "ray-2": {"pivot":[12,18],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":1.35,"sy":1.35}}},
+    "ray-3": {"pivot":[12,18],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":1.35,"sy":1.35}}},
+    "sensor": {"pivot":[12,22.4],"pose":{"off":{"y":-2}}},
+    "lens": {"pivot":[12,18.6],"pose":{"off":{"y":-2,"sx":0.9,"sy":0.9},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sensor","lens"],"preset":"drop","at":0,"ms":460},
+      {"parts":["ray-2","ray-1","ray-3"],"preset":"glide","at":200,"ms":460,"stagger":90},
+      {"parts":["lens"],"preset":"ignite","at":620,"ms":420}
+    ],
+    "off": [
+      {"parts":["ray-3","ray-1","ray-2"],"preset":"shade","at":0,"ms":300,"stagger":60},
+      {"parts":["lens","sensor"],"preset":"reset","at":240,"ms":640}
+    ]
+  }
+}

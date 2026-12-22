@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "moon-phase",
+  "title": "Moon phase",
+  "ha": {"domain":"sensor"},
+  "states": ["new_moon","full_moon"],
+  "labels": ["New moon","Full moon"],
+  "accent": {"dark":"#ffe9a8","light":"#8a6a00"},
+  "parts": {
+    "disc": {"pose":{"full_moon":{"c":1}}},
+    "craters": {"parent":"disc","fill":{"from":"ink"},"pose":{"new_moon":{"a":0}}},
+    "shade": {"clip":[1.8,1.8,20.4,20.4],"fill":{"from":"ink"},"pose":{"full_moon":{"x":-17,"a":0}}}
+  },
+  "transitions": {
+    "full_moon": [
+      {"parts":["disc"],"preset":"tint","at":100,"ms":700},
+      {"parts":["shade"],"preset":"reveal","at":0,"ms":900},
+      {"parts":["craters"],"preset":"reveal","at":420,"ms":420}
+    ],
+    "new_moon": [
+      {"parts":["craters"],"preset":"shade","at":0,"ms":260},
+      {"parts":["shade"],"preset":"swing","at":80,"ms":900},
+      {"parts":["disc"],"preset":"drain","at":300,"ms":700}
+    ]
+  }
+}

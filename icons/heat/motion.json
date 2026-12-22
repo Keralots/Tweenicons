@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "heat",
+  "title": "Heat",
+  "ha": {"domain":"binary_sensor","device_class":"heat"},
+  "states": ["off","on"],
+  "labels": ["Normal","Hot"],
+  "accent": {"dark":"#ff7a4d","light":"#c03f12"},
+  "parts": {
+    "tube": {"pose":{"on":{"c":1}},"pivot":[7,22.8]},
+    "bore": {"fill":{"from":"ink"}},
+    "level": {"pivot":[7,17.4],"pose":{"off":{"sy":0.55},"on":{"sy":1,"c":1}}},
+    "bulb": {"pivot":[7,17.6],"pose":{"on":{"c":1}}},
+    "wave-1": {"pivot":[14.2,15.8],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.3,"y":2}}},
+    "wave-2": {"pivot":[18,14.4],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.3,"y":2}}},
+    "wave-3": {"pivot":[21.8,15.8],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.3,"y":2}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["tube"],"preset":"tint","at":100,"ms":500},
+      {"parts":["level"],"preset":"swing","at":0,"ms":700},
+      {"parts":["bulb"],"preset":"ignite","at":60,"ms":500},
+      {"parts":["wave-1","wave-2","wave-3"],"preset":"kindle","at":320,"ms":560,"stagger":110}
+    ],
+    "off": [
+      {"parts":["wave-3","wave-2","wave-1"],"preset":"ember","at":0,"ms":440,"stagger":60},
+      {"parts":["level"],"preset":"reset","at":120,"ms":700},
+      {"parts":["bulb","tube"],"preset":"drain","at":160,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["wave-1","wave-2","wave-3"],"preset":"flicker","at":0,"ms":2600,"stagger":300}
+    ]
+  }
+}

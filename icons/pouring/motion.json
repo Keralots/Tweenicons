@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "pouring",
+  "title": "Pouring rain",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","pouring"],
+  "labels": ["Other","Pouring"],
+  "accent": {"dark":"#4aa3ff","light":"#1259b0"},
+  "parts": {
+    "drop-1": {"pivot":[5.8,13.4],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-2,"sy":0.15}}},
+    "drop-2": {"pivot":[10,14],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-2,"sy":0.15}}},
+    "drop-3": {"pivot":[14.200000000000001,13.4],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-2,"sy":0.15}}},
+    "drop-4": {"pivot":[18.400000000000002,14],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-2,"sy":0.15}}},
+    "cloud": {"pivot":[12,13],"pose":{"unknown":{"y":4.6,"sx":1.05,"sy":1.05},"pouring":{"c":1}}}
+  },
+  "transitions": {
+    "pouring": [
+      {"parts":["cloud"],"preset":"hoist","at":0,"ms":540},
+      {"parts":["drop-1","drop-2","drop-3","drop-4"],"preset":"shoot","at":320,"ms":420,"stagger":90}
+    ],
+    "unknown": [
+      {"parts":["drop-4","drop-3","drop-2","drop-1"],"preset":"retract","at":0,"ms":320,"stagger":50},
+      {"parts":["cloud"],"preset":"lower","at":220,"ms":740}
+    ]
+  },
+  "loop": {
+    "pouring": [
+      {"parts":["drop-1","drop-2","drop-3","drop-4"],"preset":"rainfall","at":0,"ms":760,"stagger":210,"ease":"linear"}
+    ]
+  }
+}

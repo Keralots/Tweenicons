@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "exceptional",
+  "title": "Exceptional weather",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","exceptional"],
+  "labels": ["Other","Warning"],
+  "accent": {"dark":"#ffb84a","light":"#a86000"},
+  "parts": {
+    "cloud": {"pivot":[11,17],"pose":{"unknown":{"x":1,"y":2},"exceptional":{"y":-3.2,"x":-0.2,"sx":0.9,"sy":0.9}}},
+    "gap": {"pivot":[15,22.4],"fill":{"from":"ink"},"pose":{"unknown":{"a":0,"sx":0.4,"sy":0.4}}},
+    "sign": {"pivot":[15,22.4],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.4,"sy":0.4}}},
+    "mark": {"parent":"sign","pivot":[15,17],"fill":{"from":"ink"},"pose":{"unknown":{"a":0,"sy":0.3}}}
+  },
+  "transitions": {
+    "exceptional": [
+      {"parts":["cloud"],"preset":"hoist","at":0,"ms":560},
+      {"parts":["gap","sign"],"preset":"unfold","at":240,"ms":600,"stagger":40},
+      {"parts":["mark"],"preset":"flare","at":560,"ms":420}
+    ],
+    "unknown": [
+      {"parts":["mark"],"preset":"shade","at":0,"ms":220},
+      {"parts":["sign","gap"],"preset":"fold","at":60,"ms":460},
+      {"parts":["cloud"],"preset":"lower","at":240,"ms":700}
+    ]
+  },
+  "loop": {
+    "exceptional": [
+      {"parts":["mark"],"preset":"blink","at":0,"ms":3000}
+    ]
+  }
+}

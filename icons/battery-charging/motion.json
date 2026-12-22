@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "battery-charging",
+  "title": "Battery charging",
+  "ha": {"domain":"binary_sensor","device_class":"battery_charging"},
+  "states": ["off","on"],
+  "labels": ["Not charging","Charging"],
+  "accent": {"dark":"#7be36f","light":"#22801b"},
+  "parts": {
+    "case": {"pivot":[12,23],"pose":{"on":{"c":1}}},
+    "inside": {"parent":"case","fill":{"from":"ink"}},
+    "level": {"pivot":[12,19.8],"pose":{"off":{"sy":0.24},"on":{"c":1}}},
+    "bolt": {"pivot":[12,13],"fill":{"from":"ink"},"pose":{"off":{"a":0,"y":-3,"sx":0.4,"sy":0.4}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"tint","at":60,"ms":460},
+      {"parts":["level"],"preset":"pour","at":0,"ms":800},
+      {"parts":["bolt"],"preset":"slam","at":460,"ms":480}
+    ],
+    "off": [
+      {"parts":["bolt"],"preset":"shade","at":0,"ms":260},
+      {"parts":["level"],"preset":"drain","at":120,"ms":800},
+      {"parts":["case"],"preset":"drain","at":240,"ms":640}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bolt"],"preset":"blink","at":0,"ms":3600}
+    ]
+  }
+}

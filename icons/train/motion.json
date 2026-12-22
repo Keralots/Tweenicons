@@ -22,5 +22,10 @@
       {"parts":["lamp-2","lamp-1"],"preset":"shade","at":0,"ms":300,"stagger":50},
       {"parts":["body"],"preset":"drain","at":120,"ms":680}
     ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["body"],"preset":"thud","at":0,"ms":1800}
+    ]
   }
 }

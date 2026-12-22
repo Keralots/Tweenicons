@@ -16,5 +16,10 @@
     "off": [
       {"parts":["plane"],"preset":"reset","at":0,"ms":900}
     ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["plane"],"preset":"hover","at":0,"ms":3600}
+    ]
   }
 }

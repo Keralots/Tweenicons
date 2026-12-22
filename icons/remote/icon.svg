@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-body"><rect x="7.4" y="7.4" width="9.2" height="15.6" rx="2.6"/></g>
+  <g id="part-ring"><circle cx="12" cy="11.8" r="2.6"/></g>
+  <g id="part-press"><circle cx="12" cy="11.8" r="1.2"/></g>
+  <g id="part-keys"><circle cx="10" cy="16.6" r="1"/><circle cx="14" cy="16.6" r="1"/><circle cx="10" cy="19.6" r="1"/><circle cx="14" cy="19.6" r="1"/></g>
+  <g id="part-wave-1"><path d="M8.173 5.154A5.15 5.15 0 0 1 15.827 5.154A0.95 0.95 0 0 1 14.415 6.425A3.25 3.25 0 0 0 9.585 6.425A0.95 0.95 0 0 1 8.173 5.154Z"/></g>
+  <g id="part-wave-2"><path d="M5.795 3.013A8.35 8.35 0 0 1 18.205 3.013A0.95 0.95 0 0 1 16.793 4.284A6.45 6.45 0 0 0 7.207 4.284A0.95 0.95 0 0 1 5.795 3.013Z"/></g>
+</svg>

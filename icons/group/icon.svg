@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-link-1"><g transform="rotate(119.795 12 5.2)"><rect x="11" y="4.2" width="16.289" height="2" rx="1"/></g></g>
+  <g id="part-link-2"><g transform="rotate(0 4.9 17.6)"><rect x="3.9" y="16.6" width="16.2" height="2" rx="1"/></g></g>
+  <g id="part-link-3"><g transform="rotate(-119.795 19.1 17.6)"><rect x="18.1" y="16.6" width="16.289" height="2" rx="1"/></g></g>
+  <g id="part-node-1"><circle cx="12" cy="5.2" r="3.9"/></g>
+  <g id="part-node-2"><circle cx="4.9" cy="17.6" r="3.9"/></g>
+  <g id="part-node-3"><circle cx="19.1" cy="17.6" r="3.9"/></g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sunny",
+  "title": "Sunny",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","sunny"],
+  "labels": ["Other","Sunny"],
+  "accent": {"dark":"#ffcf4a","light":"#a96a00"},
+  "parts": {
+    "ray-1": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-2": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-3": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-4": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-5": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-6": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-7": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "ray-8": {"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.45,"sy":0.45}}},
+    "disc": {"pose":{"unknown":{"sx":0.9,"sy":0.9},"sunny":{"c":1}}}
+  },
+  "transitions": {
+    "sunny": [
+      {"parts":["disc"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["ray-1","ray-2","ray-3","ray-4","ray-5","ray-6","ray-7","ray-8"],"preset":"shoot","at":240,"ms":440,"stagger":60}
+    ],
+    "unknown": [
+      {"parts":["ray-8","ray-7","ray-6","ray-5","ray-4","ray-3","ray-2","ray-1"],"preset":"retract","at":0,"ms":320,"stagger":40},
+      {"parts":["disc"],"preset":"drain","at":240,"ms":620}
+    ]
+  },
+  "loop": {
+    "sunny": [
+      {"parts":["disc"],"preset":"pulse","at":0,"ms":2600},
+      {"parts":["ray-1","ray-2","ray-3","ray-4","ray-5","ray-6","ray-7","ray-8"],"preset":"pulse","at":260,"ms":2600}
+    ]
+  }
+}

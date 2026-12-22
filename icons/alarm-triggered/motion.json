@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "alarm-triggered",
+  "title": "Alarm, triggered",
+  "ha": {"domain":"alarm_control_panel"},
+  "states": ["disarmed","triggered"],
+  "labels": ["Disarmed","Alarm!"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "ring-1": {"pivot":[12,11.4],"fill":{"from":"accent"},"pose":{"disarmed":{"a":0,"sx":0.7,"sy":0.7}}},
+    "ring-2": {"pivot":[12,11.4],"fill":{"from":"accent"},"pose":{"disarmed":{"a":0,"sx":0.7,"sy":0.7}}},
+    "shield": {"pivot":[12,12],"pose":{"disarmed":{"sx":0.94,"sy":0.94},"triggered":{"c":1,"sx":0.8,"sy":0.8}}},
+    "shackle": {"pivot":[14.65,11.5],"parent":"shield","fill":{"from":"ink"},"pose":{"disarmed":{"y":-1.3,"r":32},"triggered":{"a":0,"y":1}}},
+    "case": {"pivot":[12,14.6],"parent":"shield","fill":{"from":"ink"},"pose":{"triggered":{"a":0,"sx":0.4,"sy":0.4}}},
+    "glyph": {"pivot":[12,12],"parent":"shield","fill":{"from":"ink"},"pose":{"disarmed":{"a":0,"sx":0.3,"sy":0.3}}}
+  },
+  "transitions": {
+    "triggered": [
+      {"parts":["shackle"],"preset":"latch","at":0,"ms":360},
+      {"parts":["case"],"preset":"shade","at":260,"ms":240},
+      {"parts":["shield"],"preset":"snap","at":300,"ms":560},
+      {"parts":["glyph"],"preset":"flare","at":420,"ms":480},
+      {"parts":["ring-1","ring-2"],"preset":"flare","at":620,"ms":440,"stagger":60}
+    ],
+    "disarmed": [
+      {"parts":["ring-1","ring-2"],"preset":"shade","at":0,"ms":280},
+      {"parts":["glyph"],"preset":"shade","at":0,"ms":280},
+      {"parts":["shield"],"preset":"dim","at":160,"ms":640},
+      {"parts":["case"],"preset":"flare","at":220,"ms":460},
+      {"parts":["shackle"],"preset":"lift-swing","at":240,"ms":680}
+    ]
+  },
+  "loop": {
+    "triggered": [
+      {"parts":["glyph"],"preset":"jiggle","at":0,"ms":900},
+      {"parts":["ring-1","ring-2"],"preset":"blink","at":0,"ms":1800}
+    ]
+  }
+}

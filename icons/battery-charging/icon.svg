@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-case"><rect x="8.75" y="1" width="6.5" height="3" rx="0.8"/><rect x="4.6" y="3" width="14.8" height="20" rx="2.4"/></g>
+  <g id="part-inside"><rect x="6.6" y="5" width="10.8" height="16" rx="0.9"/></g>
+  <g id="part-level"><rect x="7.8" y="6.2" width="8.4" height="13.6" rx="0.6"/></g>
+  <g id="part-bolt"><path d="M13.300 6.800 8.600 13.300q-.4.700.4.700h2.300l-.8 4.700q0 .8.6.200l4.600-6.400q.4-.7-.4-.7h-2.200l.9-4.700q0-.8-.7-.3Z"/></g>
+</svg>

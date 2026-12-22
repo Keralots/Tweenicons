@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "zone",
+  "title": "Zone",
+  "ha": {"domain":"zone"},
+  "states": ["empty","occupied"],
+  "labels": ["Empty","Occupied"],
+  "accent": {"dark":"#66dfac","light":"#007b58"},
+  "parts": {
+    "ring": {"symmetry":45,"pose":{"empty":{"sx":0.86,"sy":0.86},"occupied":{"c":1,"r":45}}},
+    "head": {"pivot":[12,17.6],"fill":{"from":"accent"},"pose":{"empty":{"a":0,"x":-7,"sx":0.6,"sy":0.6}}},
+    "torso": {"pivot":[12,17.6],"fill":{"from":"accent"},"pose":{"empty":{"a":0,"x":-7,"sx":0.6,"sy":0.6}}}
+  },
+  "transitions": {
+    "occupied": [
+      {"parts":["ring"],"preset":"turn","at":0,"ms":760},
+      {"parts":["torso","head"],"preset":"glide","at":200,"ms":620}
+    ],
+    "empty": [
+      {"parts":["head","torso"],"preset":"shade","at":0,"ms":380},
+      {"parts":["ring"],"preset":"swing","at":160,"ms":760}
+    ]
+  }
+}

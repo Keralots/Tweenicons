@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-prongs"><rect x="8" y="10.9" width="4.2" height="2" rx="0.5"/><rect x="8" y="16.1" width="4.2" height="2" rx="0.5"/></g>
+  <g id="part-left"><rect x="0.8" y="13.3" width="3.4" height="2.4" rx="0.7"/><path d="M6.800 9h.8q1.400 0 1.400 1.400v8.200q0 1.400-1.400 1.400H6.800q-3.600 0-3.600-3.800v-3.400Q3.200 9 6.800 9Z"/></g>
+  <g id="part-right"><rect x="19.8" y="13.3" width="3.4" height="2.4" rx="0.7"/><path d="M17.200 9h-.800q-1.400 0-1.400 1.400v8.200q0 1.400 1.400 1.400h.8q3.600 0 3.600-3.800v-3.400Q20.800 9 17.200 9Z"/></g>
+  <g id="part-spark-1"><g transform="rotate(-34 12 14.5)"><rect x="11" y="1.8" width="2" height="4.4" rx="1"/></g></g>
+  <g id="part-spark-2"><g transform="rotate(0 12 14.5)"><rect x="11" y="1.8" width="2" height="4.4" rx="1"/></g></g>
+  <g id="part-spark-3"><g transform="rotate(34 12 14.5)"><rect x="11" y="1.8" width="2" height="4.4" rx="1"/></g></g>
+</svg>

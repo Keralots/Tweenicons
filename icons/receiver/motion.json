@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "receiver",
+  "title": "Receiver",
+  "ha": {"domain":"media_player","device_class":"receiver"},
+  "states": ["off","on"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c4"},
+  "parts": {
+    "case": {"pose":{"on":{"c":1}}},
+    "display": {"fill":{"from":"ink"}},
+    "bar-1": {"pivot":[5.800000000000001,15.2],"pose":{"off":{"sy":0.25},"on":{"c":1,"sy":0.7}}},
+    "bar-2": {"pivot":[8.4,15.2],"pose":{"off":{"sy":0.25},"on":{"c":1,"sy":1}}},
+    "bar-3": {"pivot":[11,15.2],"pose":{"off":{"sy":0.25},"on":{"c":1,"sy":0.55}}},
+    "well": {"fill":{"from":"ink"}},
+    "knob": {"pivot":[17.9,12.1],"pose":{"on":{"c":1}}},
+    "pointer": {"pivot":[17.9,12.1],"fill":{"from":"ink"},"pose":{"off":{"r":-120},"on":{"r":50}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["case"],"preset":"tint","at":0,"ms":460},
+      {"parts":["pointer"],"preset":"turn","at":0,"ms":620},
+      {"parts":["knob"],"preset":"tint","at":100,"ms":400},
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"unfold","at":280,"ms":480,"stagger":90}
+    ],
+    "off": [
+      {"parts":["bar-3","bar-2","bar-1"],"preset":"fold","at":0,"ms":340,"stagger":60},
+      {"parts":["pointer"],"preset":"reset","at":80,"ms":640},
+      {"parts":["case","knob"],"preset":"drain","at":160,"ms":620}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"heat-up","at":0,"ms":1100,"stagger":260}
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cloudy",
+  "title": "Cloudy",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","cloudy"],
+  "labels": ["Other","Cloudy"],
+  "accent": {"dark":"#a9c6ff","light":"#3f66ad"},
+  "parts": {
+    "back": {"pivot":[15.8,8.8],"fill":{"from":"off","to":"#7489b8"},"pose":{"unknown":{"x":-3.8,"y":3.4,"sx":1.25,"sy":1.25},"cloudy":{"c":1}}},
+    "front": {"pivot":[10,15.5],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"x":3,"y":-3,"sx":0.7,"sy":0.7}}}
+  },
+  "transitions": {
+    "cloudy": [
+      {"parts":["back"],"preset":"glide","at":0,"ms":680},
+      {"parts":["front"],"preset":"glide","at":160,"ms":760}
+    ],
+    "unknown": [
+      {"parts":["front"],"preset":"shade","at":0,"ms":420},
+      {"parts":["back"],"preset":"swing","at":120,"ms":820}
+    ]
+  },
+  "loop": {
+    "cloudy": [
+      {"parts":["front"],"preset":"breeze","at":0,"ms":6000},
+      {"parts":["back"],"preset":"draft","at":0,"ms":6000}
+    ]
+  }
+}

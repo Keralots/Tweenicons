@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-ray-1"><g transform="rotate(0 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(45 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(90 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-4"><g transform="rotate(135 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-5"><g transform="rotate(180 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-6"><g transform="rotate(225 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-7"><g transform="rotate(270 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-ray-8"><g transform="rotate(315 12 12)"><path d="M9.900 5.200 11.500 1.200q.5-.8 1 0L14.100 5.200Q12 4.300 9.900 5.200Z"/></g></g>
+  <g id="part-disc"><circle cx="12" cy="12" r="5.4"/></g>
+</svg>

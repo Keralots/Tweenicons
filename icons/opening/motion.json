@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "opening",
+  "title": "Opening",
+  "ha": {"domain":"binary_sensor","device_class":"opening"},
+  "states": ["off","on"],
+  "labels": ["Closed","Open"],
+  "accent": {"dark":"#ffad5c","light":"#b05a00"},
+  "parts": {
+    "sensor": {"pivot":[8.2,12],"pose":{"off":{"x":0.2},"on":{"x":-3.6,"c":1}}},
+    "led": {"parent":"sensor","pivot":[8.2,6.4],"fill":{"from":"ink"},"pose":{"off":{"sx":0.7,"sy":0.7}}},
+    "magnet": {"pivot":[15.3,12],"pose":{"off":{"x":0.2},"on":{"x":4.6}}},
+    "line": {"parent":"magnet","pivot":[15.3,12],"fill":{"from":"ink"}},
+    "arrow-1": {"pivot":[12,12],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":1.4,"sx":0.2,"sy":0.6}}},
+    "arrow-2": {"pivot":[13.4,12],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":-1.4,"sx":0.2,"sy":0.6}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["sensor","magnet"],"preset":"split","at":0,"ms":620},
+      {"parts":["led"],"preset":"ignite","at":160,"ms":360},
+      {"parts":["arrow-1","arrow-2"],"preset":"shoot","at":320,"ms":440}
+    ],
+    "off": [
+      {"parts":["arrow-1","arrow-2"],"preset":"fold","at":0,"ms":300},
+      {"parts":["led"],"preset":"dim","at":100,"ms":400},
+      {"parts":["magnet","sensor"],"preset":"join","at":180,"ms":640}
+    ]
+  }
+}

@@ -81,6 +81,10 @@ One folder per icon: `icons/<id>/` with
 | `transitions` | for each target state, the steps played when entering it |
 | `loop` | optional: steps repeated while a state lasts (fan, flame, vacuum) |
 
+An icon for one value of an entity with many values (a weather condition) uses
+`unknown` as its rest state. A player shows the active state when the entity
+equals the second word and the rest state for every other value.
+
 More than two states (a cover that is `opening`, a media player that is
 `buffering`) is out of scope for 0.1.
 

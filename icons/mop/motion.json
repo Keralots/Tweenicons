@@ -20,5 +20,11 @@
       {"parts":["spark"],"preset":"shade","at":0,"ms":260},
       {"parts":["pole","head","strands"],"preset":"reset","at":80,"ms":760}
     ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["pole","head","strands"],"preset":"sweep","at":0,"ms":2600},
+      {"parts":["spark"],"preset":"blink","at":0,"ms":5200}
+    ]
   }
 }

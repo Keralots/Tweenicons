@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "hail",
+  "title": "Hail",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","hail"],
+  "labels": ["Other","Hail"],
+  "accent": {"dark":"#9fe0f2","light":"#16788f"},
+  "parts": {
+    "ball-1": {"pivot":[5.4,17],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-5,"sx":0.4,"sy":0.4}}},
+    "ball-2": {"pivot":[11,20.6],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-5,"sx":0.4,"sy":0.4}}},
+    "ball-3": {"pivot":[13.6,16],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-5,"sx":0.4,"sy":0.4}}},
+    "ball-4": {"pivot":[18,19.4],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":-5,"sx":0.4,"sy":0.4}}},
+    "cloud": {"pivot":[12,13],"pose":{"unknown":{"y":4.6,"sx":1.05,"sy":1.05},"hail":{"c":1}}}
+  },
+  "transitions": {
+    "hail": [
+      {"parts":["cloud"],"preset":"hoist","at":0,"ms":540},
+      {"parts":["ball-1","ball-2","ball-3","ball-4"],"preset":"drop","at":300,"ms":460,"stagger":100}
+    ],
+    "unknown": [
+      {"parts":["ball-4","ball-3","ball-2","ball-1"],"preset":"retract","at":0,"ms":320,"stagger":50},
+      {"parts":["cloud"],"preset":"lower","at":220,"ms":740}
+    ]
+  },
+  "loop": {
+    "hail": [
+      {"parts":["ball-1","ball-2","ball-3","ball-4"],"preset":"rainfall","at":0,"ms":800,"stagger":230,"ease":"linear"}
+    ]
+  }
+}

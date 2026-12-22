@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "duct-damper",
+  "title": "Duct damper",
+  "ha": {"domain":"cover","device_class":"damper"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "ring": {"pose":{"open":{"c":1}}},
+    "hole": {"fill":{"from":"ink"}},
+    "air-1": {"pivot":[6,7.4],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"sx":0.2}}},
+    "air-2": {"pivot":[6,12],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"sx":0.2}}},
+    "air-3": {"pivot":[6,16.6],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"sx":0.2}}},
+    "vane-gap": {"fill":{"from":"ink"},"pose":{"open":{"sx":0.42,"r":18}}},
+    "vane": {"pose":{"open":{"sx":0.22,"r":18}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["vane","vane-gap"],"preset":"swing","at":0,"ms":680},
+      {"parts":["ring"],"preset":"tint","at":160,"ms":440},
+      {"parts":["air-1","air-2","air-3"],"preset":"shoot","at":380,"ms":460,"stagger":90}
+    ],
+    "closed": [
+      {"parts":["air-3","air-2","air-1"],"preset":"retract","at":0,"ms":300,"stagger":50},
+      {"parts":["vane","vane-gap"],"preset":"latch","at":200,"ms":620},
+      {"parts":["ring"],"preset":"drain","at":240,"ms":560}
+    ]
+  },
+  "loop": {
+    "open": [
+      {"parts":["air-1","air-2","air-3"],"preset":"draft","at":0,"ms":2400,"stagger":360}
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <g id="part-drop-1"><g transform="rotate(14 6.6 17.8)"><rect x="5.6" y="15.2" width="2" height="5.6" rx="1"/></g></g>
-  <g id="part-drop-2"><g transform="rotate(14 11.8 17.8)"><rect x="10.8" y="16" width="2" height="5.6" rx="1"/></g></g>
-  <g id="part-drop-3"><g transform="rotate(14 17 17.8)"><rect x="16" y="15.2" width="2" height="5.6" rx="1"/></g></g>
-  <g id="part-cloud"><path d="M6.4 13.7a5 5 0 0 1-.6-9.96A6.6 6.6 0 0 1 18 5.2a4.3 4.3 0 0 1-.4 8.5Z"/></g>
+  <g id="part-drop-1"><g transform="rotate(14 6.4 17.3)"><rect x="5.4" y="14.4" width="2" height="5.8" rx="1"/></g></g>
+  <g id="part-drop-2"><g transform="rotate(14 12 18.3)"><rect x="11" y="15.4" width="2" height="5.8" rx="1"/></g></g>
+  <g id="part-drop-3"><g transform="rotate(14 17.6 17.3)"><rect x="16.6" y="14.4" width="2" height="5.8" rx="1"/></g></g>
+  <g id="part-cloud"><path d="M6.4 13.7a5 5 0 0 1-.6-9.96A6.6 6.6 0 0 1 18 5.2a4.3 4.3 0 0 1-.4 8.5Z" transform="translate(1.312 0.196) scale(0.92)"/></g>
 </svg>

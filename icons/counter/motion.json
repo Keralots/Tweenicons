@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "counter",
+  "title": "Counter",
+  "ha": {"domain":"counter"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffb35c","light":"#a85f00"},
+  "parts": {
+    "tally-1": {"pivot":[4.8,20.4],"pose":{"idle":{"x":7.2},"changed":{"c":1}}},
+    "tally-2": {"pivot":[9.399999999999999,20.4],"pose":{"idle":{"a":0,"sy":0.2},"changed":{"c":1}}},
+    "tally-3": {"pivot":[14,20.4],"pose":{"idle":{"a":0,"sy":0.2},"changed":{"c":1}}},
+    "tally-4": {"pivot":[18.599999999999998,20.4],"pose":{"idle":{"a":0,"sy":0.2},"changed":{"c":1}}},
+    "gap": {"pivot":[1.8,17.8],"fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.1,"sy":0.1}}},
+    "slash": {"pivot":[1.8,17.8],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.1,"sy":0.1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["tally-1"],"preset":"glide","at":0,"ms":480},
+      {"parts":["tally-2","tally-3","tally-4"],"preset":"unfold","at":160,"ms":400,"stagger":90},
+      {"parts":["gap","slash"],"preset":"shoot","at":660,"ms":420}
+    ],
+    "idle": [
+      {"parts":["slash","gap"],"preset":"retract","at":0,"ms":300},
+      {"parts":["tally-4","tally-3","tally-2"],"preset":"fold","at":160,"ms":340,"stagger":60},
+      {"parts":["tally-1"],"preset":"reset","at":360,"ms":600}
+    ]
+  }
+}

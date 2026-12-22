@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bubble"><path d="M5 2.400h14q3.400 0 3.400 3.400v8.400q0 3.400-3.400 3.400h-7.200l-4.500 4.300q-1 .8-1-.5v-3.800H5q-3.400 0-3.400-3.400V5.800Q1.600 2.400 5 2.400Z"/></g>
+  <g id="part-text"><rect x="5" y="6" width="14" height="1.9" rx="0.9"/><rect x="5" y="9.1" width="14" height="1.9" rx="0.9"/><rect x="5" y="12.2" width="8" height="1.9" rx="0.9"/></g>
+  <g id="part-bar-1"><rect x="4.9" y="8" width="1.8" height="4" rx="0.9"/></g>
+  <g id="part-bar-2"><rect x="8" y="6" width="1.8" height="8" rx="0.9"/></g>
+  <g id="part-bar-3"><rect x="11.1" y="4.8" width="1.8" height="10.4" rx="0.9"/></g>
+  <g id="part-bar-4"><rect x="14.2" y="6.8" width="1.8" height="6.4" rx="0.9"/></g>
+  <g id="part-bar-5"><rect x="17.3" y="8.5" width="1.8" height="3" rx="0.9"/></g>
+</svg>

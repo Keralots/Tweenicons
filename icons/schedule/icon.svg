@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-panel"><rect x="1.4" y="3.2" width="21.2" height="19.4" rx="2.6"/><rect x="5.6" y="0.9" width="2.4" height="4.6" rx="1.1"/><rect x="16" y="0.9" width="2.4" height="4.6" rx="1.1"/></g>
+  <g id="part-tracks"><rect x="3.2" y="7.9" width="17.6" height="3.9" rx="1.4"/><rect x="3.2" y="12.4" width="17.6" height="3.9" rx="1.4"/><rect x="3.2" y="16.9" width="17.6" height="3.9" rx="1.4"/></g>
+  <g id="part-block-1"><rect x="4" y="8.7" width="7" height="2.9" rx="1.1"/></g>
+  <g id="part-block-2"><rect x="9.4" y="13.2" width="10.6" height="2.9" rx="1.1"/></g>
+  <g id="part-block-3"><rect x="5.6" y="17.7" width="8" height="2.9" rx="1.1"/></g>
+</svg>

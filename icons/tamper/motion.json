@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "tamper",
+  "title": "Tamper",
+  "ha": {"domain":"binary_sensor","device_class":"tamper"},
+  "states": ["off","on"],
+  "labels": ["Clear","Tampered"],
+  "accent": {"dark":"#ff6b5c","light":"#c4281a"},
+  "parts": {
+    "box": {"pivot":[12,22],"pose":{"on":{"c":1}}},
+    "slot": {"parent":"box","fill":{"from":"ink"},"pose":{"on":{"a":0}}},
+    "mark": {"parent":"box","pivot":[12,16],"fill":{"from":"ink"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}}},
+    "lid": {"pivot":[2.6,8.4],"pose":{"on":{"r":-13,"y":-0.6}}},
+    "screws": {"parent":"lid","pivot":[2.6,8.4],"fill":{"from":"ink"}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["lid"],"preset":"slam","at":0,"ms":520},
+      {"parts":["box"],"preset":"ignite","at":200,"ms":520},
+      {"parts":["slot"],"preset":"shade","at":160,"ms":260},
+      {"parts":["mark"],"preset":"flare","at":420,"ms":480}
+    ],
+    "off": [
+      {"parts":["mark"],"preset":"shade","at":0,"ms":240},
+      {"parts":["slot"],"preset":"reveal","at":200,"ms":300},
+      {"parts":["box"],"preset":"drain","at":100,"ms":620},
+      {"parts":["lid"],"preset":"drop","at":240,"ms":620}
+    ]
+  }
+}

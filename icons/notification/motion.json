@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "notification",
+  "title": "Notification",
+  "ha": {"domain":"notify"},
+  "states": ["idle","sent"],
+  "accent": {"dark":"#ffc857","light":"#a36500"},
+  "parts": {
+    "bell": {"pivot":[11,2.4],"pose":{"idle":{"x":1},"sent":{"c":1}}},
+    "clapper": {"pivot":[11,6],"pose":{"idle":{"x":1},"sent":{"c":1}}},
+    "gap": {"pivot":[17.9,6.1],"fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}}},
+    "dot": {"pivot":[17.9,6.1],"fill":{"from":"#ff6b5c"},"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}}},
+    "one": {"pivot":[17.9,6.1],"fill":{"from":"white"},"pose":{"idle":{"a":0,"sx":0.2,"sy":0.2}}}
+  },
+  "transitions": {
+    "sent": [
+      {"parts":["bell"],"preset":"jiggle","at":0,"ms":700},
+      {"parts":["clapper"],"preset":"jiggle","at":60,"ms":740},
+      {"parts":["gap","dot","one"],"preset":"flare","at":420,"ms":460,"stagger":30}
+    ],
+    "idle": [
+      {"parts":["one","dot","gap"],"preset":"fold","at":0,"ms":340,"stagger":30},
+      {"parts":["bell","clapper"],"preset":"drain","at":160,"ms":640}
+    ]
+  }
+}

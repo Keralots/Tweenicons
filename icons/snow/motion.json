@@ -7,10 +7,10 @@
   "labels": ["Dry","Snowing"],
   "accent": {"dark":"#63c9ff","light":"#0b73b3"},
   "parts": {
-    "cloud": {"pivot":[12,14],"pose":{"off":{"y":4},"on":{"c":1}}},
-    "flake-1": {"pivot":[5.8,18],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
-    "flake-2": {"pivot":[12,20.4],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
-    "flake-3": {"pivot":[18.2,18],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}}
+    "flake-1": {"pivot":[5.8,17],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "flake-2": {"pivot":[12,20],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "flake-3": {"pivot":[18.2,17],"pose":{"off":{"a":0,"y":-5,"sx":0.4,"sy":0.4}},"fill":{"from":"accent"}},
+    "cloud": {"pivot":[12,13],"pose":{"off":{"y":4.6,"sx":1.05,"sy":1.05},"on":{"c":1}}}
   },
   "transitions": {
     "on": [
@@ -24,7 +24,7 @@
   },
   "loop": {
     "on": [
-      {"parts":["flake-1","flake-2","flake-3"],"preset":"breeze","at":0,"ms":3600,"stagger":400}
+      {"parts":["flake-1","flake-3","flake-2"],"preset":"snowfall","at":0,"ms":3000,"stagger":950,"ease":"linear"}
     ]
   }
 }

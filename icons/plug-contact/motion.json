@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "plug-contact",
+  "title": "Plug contact",
+  "ha": {"domain":"binary_sensor","device_class":"plug"},
+  "states": ["off","on"],
+  "labels": ["Unplugged","Plugged in"],
+  "accent": {"dark":"#7be36f","light":"#22801b"},
+  "parts": {
+    "prongs": {"pivot":[10,14.5],"pose":{"on":{"x":2.4,"c":1}}},
+    "left": {"pivot":[7,14.5],"pose":{"on":{"x":2.4,"c":1}}},
+    "right": {"pivot":[17,14.5],"pose":{"on":{"x":-2.4}}},
+    "spark-1": {"pivot":[12,8],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.3,"y":2}}},
+    "spark-2": {"pivot":[12,8],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.3,"y":2}}},
+    "spark-3": {"pivot":[12,8],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.4,"sy":0.3,"y":2}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["left","prongs","right"],"preset":"latch","at":0,"ms":560},
+      {"parts":["spark-2","spark-1","spark-3"],"preset":"shoot","at":420,"ms":380,"stagger":50}
+    ],
+    "off": [
+      {"parts":["spark-1","spark-2","spark-3"],"preset":"retract","at":0,"ms":280,"stagger":30},
+      {"parts":["left","prongs","right"],"preset":"tug","at":160,"ms":640}
+    ]
+  }
+}

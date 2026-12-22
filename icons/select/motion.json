@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "select",
+  "title": "Select",
+  "ha": {"domain":"select"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#c49bff","light":"#7440c0"},
+  "parts": {
+    "field": {"pivot":[12,5.2],"pose":{"idle":{"y":6.8},"changed":{"c":1}}},
+    "value": {"parent":"field","fill":{"from":"ink"}},
+    "chevron": {"parent":"field","pivot":[17.9,5.4],"fill":{"from":"ink"},"pose":{"changed":{"r":180}}},
+    "list": {"pivot":[12,10],"pose":{"idle":{"a":0,"sy":0.1}}},
+    "pick": {"pivot":[12,10],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"y":-3,"sx":0.6}}},
+    "item": {"pivot":[5.2,18],"fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.3}}},
+    "tick": {"pivot":[12,14],"fill":{"from":"ink"},"pose":{"idle":{"a":0}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["field"],"preset":"hoist","at":0,"ms":480},
+      {"parts":["chevron"],"preset":"turn","at":80,"ms":520},
+      {"parts":["list"],"preset":"unfold","at":240,"ms":500},
+      {"parts":["pick","item","tick"],"preset":"reveal","at":480,"ms":400,"stagger":70}
+    ],
+    "idle": [
+      {"parts":["tick","item","pick"],"preset":"shade","at":0,"ms":240,"stagger":30},
+      {"parts":["list"],"preset":"fold","at":120,"ms":400},
+      {"parts":["chevron"],"preset":"reset","at":180,"ms":560},
+      {"parts":["field"],"preset":"lower","at":300,"ms":680}
+    ]
+  }
+}

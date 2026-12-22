@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-ray-1"><g transform="rotate(-38 12 18)"><rect x="11" y="0.8" width="2" height="4.6" rx="1"/><path d="M9.200 4.900h5.600q.8.100.3.800l-2.600 3q-.5.500-1 0l-2.600-3q-.5-.7.3-.800Z"/></g></g>
+  <g id="part-ray-2"><g transform="rotate(0 12 18)"><rect x="11" y="0.8" width="2" height="4.6" rx="1"/><path d="M9.200 4.900h5.600q.8.100.3.800l-2.600 3q-.5.500-1 0l-2.600-3q-.5-.7.3-.800Z"/></g></g>
+  <g id="part-ray-3"><g transform="rotate(38 12 18)"><rect x="11" y="0.8" width="2" height="4.6" rx="1"/><path d="M9.200 4.900h5.600q.8.100.3.800l-2.600 3q-.5.500-1 0l-2.600-3q-.5-.7.3-.800Z"/></g></g>
+  <g id="part-sensor"><rect x="1.6" y="19.4" width="20.8" height="3" rx="1"/></g>
+  <g id="part-lens"><path d="M5.800 18.600a6.200 6.200 0 0 1 12.400 0Z"/></g>
+</svg>

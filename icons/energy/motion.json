@@ -16,7 +16,12 @@
     ],
     "idle": [
       {"parts":["bolt"],"preset":"cool","at":0,"ms":520},
-      {"parts":["ring"],"preset":"release","at":80,"ms":820}
+      {"parts":["ring"],"preset":"coast","at":80,"ms":820}
+    ]
+  },
+  "loop": {
+    "changed": [
+      {"parts":["ring"],"preset":"spin","at":0,"ms":6000,"ease":"linear"}
     ]
   }
 }

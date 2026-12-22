@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "conversation",
+  "title": "Conversation",
+  "ha": {"domain":"conversation"},
+  "states": ["idle","replied"],
+  "accent": {"dark":"#7fb2ff","light":"#2b62c0"},
+  "parts": {
+    "ask": {"pivot":[1.6,2.4],"pose":{"replied":{"sx":0.7,"sy":0.7,"x":-0.6,"y":-1}}},
+    "dots": {"parent":"ask","pivot":[12,10],"fill":{"from":"ink"}},
+    "gap": {"pivot":[21,22.4],"fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3}}},
+    "reply": {"pivot":[21,22.4],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.3,"sy":0.3}}},
+    "lines": {"parent":"reply","pivot":[12,15],"fill":{"from":"ink"},"pose":{"idle":{"a":0,"sx":0.2}}}
+  },
+  "transitions": {
+    "replied": [
+      {"parts":["ask"],"preset":"swing","at":0,"ms":600},
+      {"parts":["gap","reply"],"preset":"unfold","at":240,"ms":560},
+      {"parts":["lines"],"preset":"pour","at":540,"ms":460}
+    ],
+    "idle": [
+      {"parts":["lines"],"preset":"shade","at":0,"ms":200},
+      {"parts":["reply","gap"],"preset":"fold","at":60,"ms":420},
+      {"parts":["ask"],"preset":"reset","at":240,"ms":720}
+    ]
+  }
+}

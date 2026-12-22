@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gas-leak",
+  "title": "Gas leak",
+  "ha": {"domain":"binary_sensor","device_class":"gas"},
+  "states": ["off","on"],
+  "labels": ["Clear","Gas"],
+  "accent": {"dark":"#d6e04a","light":"#6f7500"},
+  "parts": {
+    "curl-1": {"pivot":[8,13],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.2,"y":3}}},
+    "curl-2": {"pivot":[12.6,13],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.2,"y":3}}},
+    "curl-3": {"pivot":[17.2,13],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sy":0.2,"y":3}}},
+    "left": {"pivot":[1,18.3]},
+    "right": {"pivot":[23,18.3],"pose":{"on":{"r":8,"x":0.4,"y":-0.2}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["right"],"preset":"jiggle","at":0,"ms":560},
+      {"parts":["curl-1","curl-2","curl-3"],"preset":"kindle","at":240,"ms":560,"stagger":120}
+    ],
+    "off": [
+      {"parts":["curl-3","curl-2","curl-1"],"preset":"ember","at":0,"ms":420,"stagger":60},
+      {"parts":["right"],"preset":"latch","at":260,"ms":560}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["curl-1","curl-2","curl-3"],"preset":"flicker","at":0,"ms":2400,"stagger":340}
+    ]
+  }
+}

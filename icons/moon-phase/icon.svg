@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-disc"><circle cx="12" cy="12" r="10.2"/></g>
+  <g id="part-craters"><circle cx="8.4" cy="8.8" r="2.2"/><circle cx="15.6" cy="11.6" r="1.7"/><circle cx="10.4" cy="16.2" r="1.6"/></g>
+  <g id="part-shade"><circle cx="12" cy="12" r="8.4"/></g>
+</svg>

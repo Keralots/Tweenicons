@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "group",
+  "title": "Group",
+  "ha": {"domain":"group"},
+  "states": ["off","on"],
+  "accent": {"dark":"#a5b8ff","light":"#4a62c4"},
+  "parts": {
+    "link-1": {"pivot":[12,5.2],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.1,"sy":0.1}}},
+    "link-2": {"pivot":[4.9,17.6],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.1,"sy":0.1}}},
+    "link-3": {"pivot":[19.1,17.6],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.1,"sy":0.1}}},
+    "node-1": {"pivot":[12,5.2],"pose":{"off":{"x":0,"y":-1.2,"sx":0.72,"sy":0.72},"on":{"c":1}}},
+    "node-2": {"pivot":[4.9,17.6],"pose":{"off":{"x":-1,"y":1.4,"sx":0.72,"sy":0.72},"on":{"c":1}}},
+    "node-3": {"pivot":[19.1,17.6],"pose":{"off":{"x":1,"y":1.4,"sx":0.72,"sy":0.72},"on":{"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["node-1","node-2","node-3"],"preset":"join","at":0,"ms":440,"stagger":80},
+      {"parts":["link-1","link-2","link-3"],"preset":"shoot","at":300,"ms":400,"stagger":120}
+    ],
+    "off": [
+      {"parts":["link-3","link-2","link-1"],"preset":"retract","at":0,"ms":300,"stagger":60},
+      {"parts":["node-3","node-2","node-1"],"preset":"split","at":200,"ms":520,"stagger":60}
+    ]
+  }
+}

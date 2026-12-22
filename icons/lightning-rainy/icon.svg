@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bolt"><path d="M12.900 11 8.200 16.900q-.4.600.3.600h2.500l-1.200 4.600q-.1.700.4.200l5.700-6.500q.4-.6-.3-.6h-2.400l1.700-4.200Z"/></g>
+  <g id="part-drop-1"><g transform="rotate(14 5.4 17.3)"><rect x="4.4" y="14.4" width="2" height="5.8" rx="1"/></g></g>
+  <g id="part-drop-2"><g transform="rotate(14 17.8 17.3)"><rect x="16.8" y="14.4" width="2" height="5.8" rx="1"/></g></g>
+  <g id="part-cloud"><path d="M6.4 13.7a5 5 0 0 1-.6-9.96A6.6 6.6 0 0 1 18 5.2a4.3 4.3 0 0 1-.4 8.5Z" transform="translate(1.312 0.196) scale(0.92)"/></g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "schedule",
+  "title": "Schedule",
+  "ha": {"domain":"schedule"},
+  "states": ["off","on"],
+  "labels": ["Inactive","Active"],
+  "accent": {"dark":"#6fcf97","light":"#1a7c45"},
+  "parts": {
+    "panel": {"pivot":[12,3]},
+    "tracks": {"fill":{"from":"ink"}},
+    "block-1": {"pivot":[4,10],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.15,"x":-1}}},
+    "block-2": {"pivot":[9.4,14.5],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.15,"x":-1}}},
+    "block-3": {"pivot":[5.6,19],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.15,"x":-1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["panel"],"preset":"thud","at":0,"ms":420},
+      {"parts":["block-1","block-2","block-3"],"preset":"pour","at":140,"ms":560,"stagger":150}
+    ],
+    "off": [
+      {"parts":["block-3","block-2","block-1"],"preset":"drain","at":0,"ms":520,"stagger":110},
+      {"parts":["panel"],"preset":"jiggle","at":160,"ms":480}
+    ]
+  }
+}

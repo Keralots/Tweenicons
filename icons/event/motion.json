@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "event",
+  "title": "Event",
+  "ha": {"domain":"event"},
+  "states": ["idle","triggered"],
+  "accent": {"dark":"#ff9d5c","light":"#b8500a"},
+  "parts": {
+    "wedge-1": {"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "wedge-2": {"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "wedge-3": {"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "wedge-4": {"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "dots": {"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "core": {"pivot":[12,12],"pose":{"idle":{"sx":1.7,"sy":1.7},"triggered":{"c":1}}}
+  },
+  "transitions": {
+    "triggered": [
+      {"parts":["core"],"preset":"snap","at":0,"ms":480},
+      {"parts":["wedge-1","wedge-2","wedge-3","wedge-4"],"preset":"shoot","at":220,"ms":420,"stagger":70},
+      {"parts":["dots"],"preset":"flare","at":500,"ms":440}
+    ],
+    "idle": [
+      {"parts":["dots"],"preset":"shade","at":0,"ms":240},
+      {"parts":["wedge-4","wedge-3","wedge-2","wedge-1"],"preset":"retract","at":40,"ms":320,"stagger":40},
+      {"parts":["core"],"preset":"reset","at":220,"ms":620}
+    ]
+  }
+}

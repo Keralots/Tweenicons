@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "roller-shade",
+  "title": "Roller shade",
+  "ha": {"domain":"cover","device_class":"shade"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#ffcf5a","light":"#a96a00"},
+  "parts": {
+    "frame": {},
+    "pane": {"fill":{"from":"ink"}},
+    "sun": {"pivot":[12,20.4],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"y":2}}},
+    "fabric": {"pivot":[12,4.4],"pose":{"open":{"sy":0.27}}},
+    "hem": {"pivot":[12,18],"pose":{"open":{"y":-9.7,"c":1}}},
+    "roller": {}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["fabric","hem"],"preset":"roll-up","at":0,"ms":860},
+      {"parts":["sun"],"preset":"hoist","at":420,"ms":600}
+    ],
+    "closed": [
+      {"parts":["sun"],"preset":"shade","at":0,"ms":380},
+      {"parts":["fabric","hem"],"preset":"lower","at":80,"ms":1000}
+    ]
+  }
+}

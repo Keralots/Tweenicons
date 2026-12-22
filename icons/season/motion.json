@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "season",
+  "title": "Season",
+  "ha": {"domain":"sensor"},
+  "states": ["winter","summer"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "twig": {"pivot":[5,21.4]},
+    "leaf-1": {"pivot":[16.4,6.6],"fill":{"from":"accent"},"pose":{"winter":{"a":0,"sx":0.2,"sy":0.2}}},
+    "leaf-2": {"pivot":[11.6,8.6],"fill":{"from":"accent"},"pose":{"winter":{"a":0,"sx":0.2,"sy":0.2}}},
+    "leaf-3": {"pivot":[16.6,11.4],"fill":{"from":"accent"},"pose":{"winter":{"a":0,"sx":0.2,"sy":0.2}}},
+    "leaf-4": {"pivot":[9.4,14],"fill":{"from":"accent"},"pose":{"winter":{"a":0,"sx":0.2,"sy":0.2}}},
+    "leaf-5": {"pivot":[12,15.6],"fill":{"from":"accent"},"pose":{"winter":{"a":0,"sx":0.2,"sy":0.2}}}
+  },
+  "transitions": {
+    "summer": [
+      {"parts":["twig"],"preset":"jiggle","at":0,"ms":560},
+      {"parts":["leaf-4","leaf-5","leaf-2","leaf-3","leaf-1"],"preset":"unfold","at":160,"ms":520,"stagger":90}
+    ],
+    "winter": [
+      {"parts":["leaf-1","leaf-2","leaf-3","leaf-4","leaf-5"],"preset":"drop","at":0,"ms":420,"stagger":70},
+      {"parts":["twig"],"preset":"jiggle","at":300,"ms":560}
+    ]
+  }
+}

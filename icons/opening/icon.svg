@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-sensor"><rect x="5" y="2.4" width="6.4" height="19.2" rx="1.8"/></g>
+  <g id="part-led"><circle cx="8.2" cy="6.4" r="1.5"/></g>
+  <g id="part-magnet"><rect x="12.6" y="5" width="5.4" height="14" rx="1.6"/></g>
+  <g id="part-line"><rect x="14.4" y="8" width="1.8" height="8" rx="0.8"/></g>
+  <g id="part-arrow-1"><path d="M12 8.600v6.800L8.900 12.600q-.5-.6 0-1.200Z"/></g>
+  <g id="part-arrow-2"><path d="M13.400 8.600v6.800l3.100-2.800q.5-.6 0-1.200Z"/></g>
+</svg>

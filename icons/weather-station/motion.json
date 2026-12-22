@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "weather-station",
+  "title": "Weather station",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#7ed0d8","light":"#0d7480"},
+  "parts": {
+    "legs": {},
+    "mast": {},
+    "tip": {"pivot":[12,4],"pose":{"idle":{"sx":0.75,"sy":0.75},"changed":{"c":1}}},
+    "box": {"pivot":[12,18.6],"pose":{"changed":{"c":1}}},
+    "slats": {"parent":"box","pivot":[12,14.5],"fill":{"from":"ink"}},
+    "wave-1": {"pivot":[12,4],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}},
+    "wave-2": {"pivot":[12,4],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.4,"sy":0.4}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["box"],"preset":"ignite","at":0,"ms":520},
+      {"parts":["tip"],"preset":"snap","at":200,"ms":420},
+      {"parts":["wave-1","wave-2"],"preset":"flare","at":380,"ms":480}
+    ],
+    "idle": [
+      {"parts":["wave-1","wave-2"],"preset":"shade","at":0,"ms":300},
+      {"parts":["tip"],"preset":"reset","at":80,"ms":460},
+      {"parts":["box"],"preset":"drain","at":160,"ms":640}
+    ]
+  }
+}

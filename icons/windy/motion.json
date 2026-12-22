@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "windy",
+  "title": "Windy",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","windy"],
+  "labels": ["Other","Windy"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "pole": {},
+    "sock": {"pivot":[4.6,4],"pose":{"unknown":{"r":66,"x":2.2,"sx":0.86,"sy":0.6},"windy":{"c":1}}},
+    "stripes": {"parent":"sock","pivot":[4.6,4],"fill":{"from":"ink","to":"white"},"pose":{"windy":{"c":1}}},
+    "wind-1": {"pivot":[7,16],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.2}}},
+    "wind-2": {"pivot":[7,20],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.2}}}
+  },
+  "transitions": {
+    "windy": [
+      {"parts":["sock"],"preset":"swing","at":0,"ms":860},
+      {"parts":["stripes"],"preset":"tint","at":200,"ms":400},
+      {"parts":["wind-1","wind-2"],"preset":"shoot","at":380,"ms":460,"stagger":120}
+    ],
+    "unknown": [
+      {"parts":["wind-2","wind-1"],"preset":"retract","at":0,"ms":340,"stagger":60},
+      {"parts":["stripes"],"preset":"tint","at":100,"ms":400},
+      {"parts":["sock"],"preset":"drop","at":120,"ms":900}
+    ]
+  },
+  "loop": {
+    "windy": [
+      {"parts":["sock"],"preset":"flicker","at":0,"ms":1800},
+      {"parts":["wind-1","wind-2"],"preset":"breeze","at":0,"ms":2600,"stagger":400}
+    ]
+  }
+}

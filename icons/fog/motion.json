@@ -7,7 +7,7 @@
   "labels": ["Clear","Foggy"],
   "accent": {"dark":"#7ed0d8","light":"#0d7480"},
   "parts": {
-    "cloud": {"pivot":[12,12],"pose":{"on":{"c":1},"off":{"y":5}}},
+    "cloud": {"pivot":[12,13],"pose":{"off":{"y":4.6,"sx":1.05,"sy":1.05},"on":{"c":1}}},
     "mist-1": {"pivot":[12,15],"pose":{"off":{"a":0,"x":-4}},"fill":{"from":"accent"}},
     "mist-2": {"pivot":[12,19],"pose":{"off":{"a":0,"x":4}},"fill":{"from":"accent"}},
     "mist-3": {"pivot":[12,22],"pose":{"off":{"a":0,"x":-4}},"fill":{"from":"accent"}}

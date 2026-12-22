@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gas-valve",
+  "title": "Gas valve",
+  "ha": {"domain":"valve","device_class":"gas"},
+  "states": ["closed","open"],
+  "accent": {"dark":"#5fb4ff","light":"#1766b8"},
+  "parts": {
+    "pipe": {},
+    "body": {},
+    "gap": {"pivot":[12,17.8],"fill":{"from":"ink"},"pose":{"open":{"r":90}}},
+    "lever": {"pivot":[12,17.8],"pose":{"closed":{"sy":0.98},"open":{"r":90,"c":1}}},
+    "flame": {"pivot":[12,13.4],"fill":{"from":"accent"},"pose":{"closed":{"a":0,"sx":0.3,"sy":0.2}}},
+    "core": {"parent":"flame","pivot":[12,13.4],"fill":{"from":"ink"},"pose":{"closed":{"a":0}}}
+  },
+  "transitions": {
+    "open": [
+      {"parts":["gap","lever"],"preset":"turn","at":0,"ms":560},
+      {"parts":["flame"],"preset":"kindle","at":420,"ms":620},
+      {"parts":["core"],"preset":"reveal","at":620,"ms":360}
+    ],
+    "closed": [
+      {"parts":["core"],"preset":"shade","at":0,"ms":180},
+      {"parts":["flame"],"preset":"ember","at":0,"ms":460},
+      {"parts":["lever","gap"],"preset":"swing","at":260,"ms":700}
+    ]
+  },
+  "loop": {
+    "open": [
+      {"parts":["flame"],"preset":"flicker","at":0,"ms":1500}
+    ]
+  }
+}

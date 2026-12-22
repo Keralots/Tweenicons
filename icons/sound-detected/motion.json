@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "sound-detected",
+  "title": "Sound detected",
+  "ha": {"domain":"binary_sensor","device_class":"sound"},
+  "states": ["off","on"],
+  "labels": ["Quiet","Sound"],
+  "accent": {"dark":"#8fb4ff","light":"#2f5fc4"},
+  "parts": {
+    "ear": {"pivot":[15,12],"pose":{"off":{"x":-3.4},"on":{"c":1}}},
+    "fold": {"parent":"ear","pivot":[15,12],"fill":{"from":"ink"}},
+    "wave-1": {"pivot":[14.2,9.6],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":-3,"sy":0.5}}},
+    "wave-2": {"pivot":[14.2,9.6],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":-3,"sy":0.5}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["ear"],"preset":"jiggle","at":0,"ms":620},
+      {"parts":["wave-2","wave-1"],"preset":"glide","at":200,"ms":480,"stagger":130}
+    ],
+    "off": [
+      {"parts":["wave-1","wave-2"],"preset":"shade","at":0,"ms":300,"stagger":70},
+      {"parts":["ear"],"preset":"swing","at":160,"ms":700}
+    ]
+  }
+}

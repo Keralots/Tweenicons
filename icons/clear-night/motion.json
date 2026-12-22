@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "clear-night",
+  "title": "Clear night",
+  "ha": {"domain":"weather"},
+  "states": ["unknown","clear-night"],
+  "labels": ["Other","Clear night"],
+  "accent": {"dark":"#ffe08a","light":"#8a6a00"},
+  "parts": {
+    "moon": {"pivot":[10.6,8.6],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"y":9,"sx":0.8,"sy":0.8}}},
+    "star-1": {"pivot":[19.4,4.6],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.2,"sy":0.2}}},
+    "star-2": {"pivot":[3,4.4],"fill":{"from":"accent"},"pose":{"unknown":{"a":0,"sx":0.2,"sy":0.2}}},
+    "hill": {},
+    "pine": {"pivot":[18.8,19]}
+  },
+  "transitions": {
+    "clear-night": [
+      {"parts":["moon"],"preset":"hoist","at":0,"ms":760},
+      {"parts":["star-1","star-2"],"preset":"flare","at":520,"ms":440,"stagger":140}
+    ],
+    "unknown": [
+      {"parts":["star-2","star-1"],"preset":"shade","at":0,"ms":300,"stagger":60},
+      {"parts":["moon"],"preset":"lower","at":120,"ms":720}
+    ]
+  },
+  "loop": {
+    "clear-night": [
+      {"parts":["star-1","star-2"],"preset":"blink","at":0,"ms":4200,"stagger":900}
+    ]
+  }
+}
