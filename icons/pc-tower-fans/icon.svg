@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-case"><path d="M6.5 1.5h11a2 2 0 0 1 2 2v17.25a1 1 0 0 1-1 1h-1.25v.25a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-.25h-4.5v.25a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75v-.25H5.5a1 1 0 0 1-1-1V3.5a2 2 0 0 1 2-2Z"/></g>
+  <g id="part-power"><circle cx="16" cy="4.6" r="1.25"/></g>
+  <g id="part-slot"><rect x="15" y="8" width="2" height="12" rx="1"/></g>
+  <g id="part-strip"><rect x="15" y="8" width="2" height="12" rx="1"/></g>
+  <g id="part-wells"><circle cx="9.6" cy="5.3" r="2.8"/><circle cx="9.6" cy="11.5" r="2.8"/><circle cx="9.6" cy="17.7" r="2.8"/></g>
+  <g id="part-fan-1"><g transform="translate(9.6 5.3)"><g transform="rotate(0)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(120)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(240)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><circle cx="0" cy="0" r="0.75"/></g></g>
+  <g id="part-fan-2"><g transform="translate(9.6 11.5)"><g transform="rotate(0)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(120)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(240)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><circle cx="0" cy="0" r="0.75"/></g></g>
+  <g id="part-fan-3"><g transform="translate(9.6 17.7)"><g transform="rotate(0)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(120)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(240)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><circle cx="0" cy="0" r="0.75"/></g></g>
+</svg>

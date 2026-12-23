@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "humidity-falling",
+  "title": "Humidity falling",
+  "ha": {"domain":"sensor","device_class":"humidity"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#66cfff","light":"#0a74b5"},
+  "parts": {
+    "drop": {"pivot":[8.75,22],"pose":{"changed":{"c":1}},"fill":{"from":"accent","to":"#c07614"}},
+    "hollow": {"pivot":[8.75,22],"parent":"drop","fill":{"from":"ink"}},
+    "level": {"pivot":[8.75,16],"wipe":[2,16,14,14],"pose":{"changed":{"y":2.8,"c":1}},"fill":{"from":"accent","to":"#c07614"}},
+    "slash": {"pivot":[18.8,6.6],"pose":{"changed":{"c":1,"r":-10}},"fill":{"to":"#c07614"}},
+    "dot-1": {"pivot":[16.3,3.9],"pose":{"changed":{"c":1,"sx":1.15,"sy":1.15}},"fill":{"to":"#c07614"}},
+    "dot-2": {"pivot":[21.2,9.4],"pose":{"changed":{"c":1,"sx":1.15,"sy":1.15}},"fill":{"to":"#c07614"}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["drop","level"],"preset":"drain","at":0,"ms":780},
+      {"parts":["slash"],"preset":"turn","at":160,"ms":480},
+      {"parts":["dot-1","dot-2"],"preset":"expand","at":200,"ms":400,"stagger":130}
+    ],
+    "idle": [
+      {"parts":["dot-2","dot-1"],"preset":"shade","at":0,"ms":420,"stagger":110},
+      {"parts":["slash"],"preset":"reset","at":60,"ms":520},
+      {"parts":["drop","level"],"preset":"reset","at":40,"ms":900}
+    ]
+  }
+}

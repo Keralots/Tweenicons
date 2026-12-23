@@ -30,7 +30,7 @@ const IDS = {
   doors: 'door door-double window opening pet-door doorbell elevator drawer wardrobe',
   kitchen: 'air-fryer blender coffee-maker coffee-cup cooking-pot freezer fridge grill ice-maker induction-hob kettle microwave oven pizza-oven rice-cooker stand-mixer toaster wine dishwasher eggs meal range-hood water-dispenser sink',
   energy: 'circuit-breaker fuse generator outlet smart-plug plug-contact power-strip power-supply power-button solar solar-roof battery battery-charging home-battery ev-charger charging-pad pylon wind-turbine energy meter voltage frequency water-pump water-leak water-meter water-tank water-flow gas-cylinder fuel eco-mode',
-  tech: 'computer mouse keyboard pc-tower laptop tablet phone smartwatch printer printer-3d nas server-rack hard-drive database chip router ethernet wifi cell-tower satellite-dish firewall cloud-sync usb-drive backup globe data-rate signal-strength speed-test statistics game-console drone soldering-iron',
+  tech: 'computer mouse keyboard pc-tower pc-tower-fans laptop tablet phone smartwatch printer printer-3d nas server-rack hard-drive database chip router ethernet wifi cell-tower satellite-dish firewall cloud-sync usb-drive backup globe data-rate signal-strength speed-test statistics game-console drone soldering-iron',
   sensors: 'earthquake light-detected',
   media: 'microphone speaker-mute party-mode',
   garden: 'aquarium fountain pool pool-cover irrigation sprinkler greenhouse soil-moisture pollen flower tree beehive birdhouse campfire tent cat dog pet pet-feeder flood',
@@ -40,7 +40,7 @@ const IDS = {
 
 // Companion variants: another motion for the same picture, which a player swaps in at rest.
 // Galleries show one with its main icon, not as a separate pick.
-const COMPANIONS = { 'temperature-falling': 'temperature' };
+const COMPANIONS = { 'temperature-falling': 'temperature', 'humidity-falling': 'humidity' };
 
 function lookup(map) {
   const out = {};

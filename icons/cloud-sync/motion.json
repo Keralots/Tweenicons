@@ -8,7 +8,7 @@
   "accent": {"dark":"#6fb6ff","light":"#1c66b8"},
   "parts": {
     "cloud": {"pivot":[12,20],"pose":{"off":{"sx":0.94,"sy":0.94},"on":{"c":1}}},
-    "arrows": {"pivot":[11.6,13.2],"symmetry":180,"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"ink"}}
+    "arrows": {"pivot":[11.6,13.5],"symmetry":180,"pose":{"off":{"a":0,"sx":0.4,"sy":0.4}},"fill":{"from":"ink"}}
   },
   "transitions": {
     "on": [

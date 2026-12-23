@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <g id="part-frame"><path d="M1.5 22V2q0-1 1-1h19q1 0 1 1v20h-2.25V3.5H3.75V22Z"/></g>
+  <g id="part-frame"><path d="M1.5 22V2q0-1 1-1h19q1 0 1 1v20h-2.25V6H3.75V22Z"/></g>
+  <g id="part-display"><rect x="14" y="2.1" width="7.2" height="2.9" rx="0.6"/></g>
+  <g id="part-readout"><rect x="14.6" y="2.7" width="6" height="1.7" rx="0.3"/></g>
   <g id="part-bed"><rect x="1" y="20.5" width="22" height="2.25" rx="0.75"/><rect x="5.5" y="17.5" width="13" height="1.5" rx="0.65"/></g>
   <g id="part-print"><path d="M7 17.5V16q0-.5.5-.5H9V14q0-.5.5-.5h5q.5 0 .5.5v1.5h1.5q.5 0 .5.5v1.5Z"/></g>
   <g id="part-rail"><rect x="3.5" y="10.75" width="17" height="1.75" rx="0.4"/></g>

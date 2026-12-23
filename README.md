@@ -19,7 +19,7 @@ turning off are animated separately.
 - **Easy to contribute, for people and AI agents:** a small, strict format, a
   closed list of motion presets and a validator.
 
-Status: early. The format is a draft; 373 icons so far.
+Status: early. The format is a draft; 374 icons so far.
 
 ## Try it
 
