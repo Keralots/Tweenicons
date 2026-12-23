@@ -7,6 +7,7 @@ const Ajv = require('ajv/dist/2020');
 const Engine = require('../lib/engine');
 const shape = require('../lib/shape');
 const parts = require('../lib/svg-parts');
+const { COMPANIONS } = require('./groups');
 
 const root = path.join(__dirname, '..');
 const schema = JSON.parse(fs.readFileSync(path.join(root, 'schema/motion.schema.json'), 'utf8'));
@@ -72,6 +73,19 @@ function differs(p, q) {
   return Object.keys(DEFAULTS).some(k => (p?.[k] ?? DEFAULTS[k]) !== (q?.[k] ?? DEFAULTS[k]));
 }
 
+// A player swaps a companion for its main icon at rest, so nothing may show the change.
+function checkCompanion(m, svgFile, mainId, err) {
+  const from = path.join(root, 'icons', mainId);
+  const main = JSON.parse(fs.readFileSync(path.join(from, 'motion.json'), 'utf8'));
+  const drawing = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  if (drawing(svgFile) !== drawing(path.join(from, 'icon.svg'))) err(`icon.svg must be the same as in icons/${mainId}`);
+  const rest = i => {
+    const ic = Engine.icon(i, parts.svgParts(drawing(svgFile)));
+    return JSON.stringify([i.states[0], i.accent, ic.parts.map(p => [p.name, p.pivot, p.off, p.parent, p.clip, p.wipe, p.from])]);
+  };
+  if (rest(m) !== rest(main)) err(`the rest state must look the same as in icons/${mainId}`);
+}
+
 function checkIcon(dir) {
   const id = path.basename(dir);
   const errors = [];
@@ -134,6 +148,8 @@ function checkIcon(dir) {
       if (!(m.transitions[s] || []).some(st => st.parts.includes(n)))
         err(`part "${n}" rests differently in "${s0}" and "${s1}" but has no step in the transition to "${s}"`);
   }
+
+  if (!errors.length && COMPANIONS[id]) checkCompanion(m, svgFile, COMPANIONS[id], err);
 
   // With the motion over (mode "once") the states must still look different without colour.
   if (!errors.length) {

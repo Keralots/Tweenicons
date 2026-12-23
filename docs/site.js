@@ -175,7 +175,10 @@ new IntersectionObserver(([e]) => {
 /* Icon browser. An icon is drawn when it first scrolls into view, and lights up then. */
 const FIRST = 84; // icons shown before "Show all"
 let allOn = true, group = '', query = '', picked = null, whole = false;
-const byTitle = [...DATA.icons].sort((a, b) => a.motion.title.localeCompare(b.motion.title, 'en'));
+// A companion variant shares its main icon's picture at rest: listed with it, not on its own.
+const mains = DATA.icons.filter(i => !DATA.companions[i.motion.id]);
+const companionsOf = id => DATA.icons.filter(i => DATA.companions[i.motion.id] === id);
+const byTitle = [...mains].sort((a, b) => a.motion.title.localeCompare(b.motion.title, 'en'));
 const cards = byTitle.map(data => {
   const m = data.motion, el = document.createElement('button');
   el.type = 'button';
@@ -186,7 +189,7 @@ const cards = byTitle.map(data => {
   hues(el, m);
   const card = {
     el, data, m, ic: null,
-    text: [m.id.replace(/-/g, ' '), m.id, m.title, m.ha && m.ha.domain, m.ha && m.ha.device_class, DATA.groups[data.group], ...m.states].flat().filter(Boolean).join(' ').toLowerCase()
+    text: [m.id.replace(/-/g, ' '), m.id, m.title, m.ha && m.ha.domain, m.ha && m.ha.device_class, DATA.groups[data.group], ...m.states, ...companionsOf(m.id).map(i => i.motion.title)].flat().filter(Boolean).join(' ').toLowerCase()
   };
   el.onclick = () => { draw(card); switchCard(card, !card.ic.active); pick(card); };
   return card;
@@ -292,6 +295,14 @@ function pick(card) {
   const cls = m.ha && [m.ha.device_class].flat().filter(Boolean).join(', ');
   $('#picked-info').textContent = `${m.ha ? m.ha.domain : 'any'}${cls ? ' (' + cls + ')' : ''}: ${m.states[0]} / ${m.states[1]}`;
   $('#picked-files').href = 'https://github.com/Keralots/Tweenicons/tree/main/icons/' + m.id;
+  $('#picked-companions').replaceChildren(...companionsOf(m.id).map(data => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'link-btn';
+    b.textContent = 'companion: ' + data.motion.title;
+    b.onclick = () => { inspect(data); $('#motion-head').scrollIntoView(); play(); };
+    return b;
+  }));
   inspect(card.data);
 }
 
@@ -387,7 +398,7 @@ $('#theme').onclick = () => {
   themeText();
 };
 themeText();
-$('#count').textContent = DATA.icons.length;
+$('#count').textContent = mains.length;
 $('#rail-version').textContent = 'v' + DATA.version;
 
 const links = [...document.querySelectorAll('.toc-item')];

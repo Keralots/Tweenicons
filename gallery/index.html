@@ -58,6 +58,9 @@ p{color:var(--soft);margin-top:7px}
 .on .state{color:var(--hue)}
 .speed{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:0;background:var(--inset);gap:14px}
 .own{margin-top:16px}
+.kin{margin-top:10px;max-width:270px}
+.kin .card{width:100%}
+[hidden]{display:none!important}
 .own .segment button{min-width:0}
 .speed h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:560}
 .speed .segment{width:100%;max-width:205px;background:var(--bg)}
@@ -140,6 +143,7 @@ footer{border-top:1px solid var(--edge);padding:24px 0 44px;margin-top:40px;gap:
 <h2>Motion inspector</h2>
 <div class="detail">
 <section class="panel"><div class="inspect-title"><h3 id="dtitle"></h3><button class="btn" id="toggle">Toggle</button></div><div class="tree" id="dtree"></div>
+<div class="tree" id="kin" hidden><b>Companion variant</b>Same picture at rest, swapped in by the player. Not a separate pick.<div class="kin"></div></div>
 <div class="tree own"><b>Motion of this icon</b><div class="segment" id="own" role="group" aria-label="Motion mode of this icon">
 <button data-own="" aria-pressed="true">Default</button>
 <button data-own="continuous" aria-pressed="false">Loop</button>
@@ -187,6 +191,9 @@ const icons=window.TWEENICONS.icons.map(({svg,motion:m})=>{
  for(const p of ic.parts){p.from=tone(p.from);p.to=tone(p.to)}
  return ic;
 });
+// Companion variants sit in the inspector of their main icon, not in the grid.
+const COMPANIONS=window.TWEENICONS.companions;
+const family=ic=>COMPANIONS[ic.id]||ic.id;
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // SPEC 4.1: the icon's own mode, else the page default.
@@ -277,7 +284,8 @@ for(const ic of icons){
  card.style.cssText=`--dark:${ic.colors[0]};--day:${ic.colors[1]}`;
  card.innerHTML=`<span class="stage"><svg viewBox="0 0 24 24" aria-hidden="true">${ic.parts.map(p=>markup(ic,p)).join('')}</svg></span>
  <span class="row">${ic.name}<span class="state">${label(ic)}</span></span>`;
- $('.speed').before(card);
+ if(COMPANIONS[ic.id])$('.kin').append(card);
+ else $('.speed').before(card);
  for(const p of ic.parts){
    p.node=card.querySelector(`[data-part="${p.name}"]`);
    if(p.wipe)p.mask=card.querySelector('#'+p.node.id+'-clip rect');
@@ -289,6 +297,8 @@ for(const ic of icons){
 function select(ic){
  selected=ic;
  for(const i of icons)i.card.classList.toggle('sel',i===ic);
+ for(const i of icons)if(COMPANIONS[i.id])i.card.hidden=family(i)!==family(ic);
+ $('#kin').hidden=!icons.some(i=>COMPANIONS[i.id]===family(ic));
  $('#dtitle').textContent='icons/'+ic.id+'/';
  $('#djson').textContent=JSON.stringify(ic.motion,null,2)
    .replace(/\{\n\s+"parts"[^{}]*\}/g,s=>s.replace(/\n\s*/g,' ').replace('{ ','{').replace(' }','}'))

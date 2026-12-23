@@ -38,6 +38,10 @@ const IDS = {
   controls: 'switch rocker-switch check message email ai-agent hourglass alarm-clock dice cost'
 };
 
+// Companion variants: another motion for the same picture, which a player swaps in at rest.
+// Galleries show one with its main icon, not as a separate pick.
+const COMPANIONS = { 'temperature-falling': 'temperature' };
+
 function lookup(map) {
   const out = {};
   for (const group in map) for (const key of map[group].split(' ')) {
@@ -50,7 +54,7 @@ function lookup(map) {
 const byId = lookup(IDS), byDomain = lookup(DOMAINS);
 
 module.exports = {
-  GROUPS,
+  GROUPS, COMPANIONS,
   ids: Object.keys(byId),
   groupOf: m => byId[m.id] || byDomain[m.ha && m.ha.domain] || 'home'
 };

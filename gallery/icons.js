@@ -981,6 +981,9 @@ window.TWEENICONS = {
    ]
   ]
  },
+ "companions": {
+  "temperature-falling": "temperature"
+ },
  "icons": [
   {
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-hose\"><path d=\"M15.732 1.676A5 5 0 0 1 19.1 10.93A1.2 1.2 0 0 1 17.9 8.852A2.5999999999999996 2.5999999999999996 0 0 0 16.149 4.039A1.2 1.2 0 0 1 15.732 1.676Z\"/></g>\n  <g id=\"part-case\"><rect x=\"4.6\" y=\"3.4\" width=\"11.4\" height=\"17.2\" rx=\"2.4\"/></g>\n  <g id=\"part-wheels\"><circle cx=\"7.4\" cy=\"21.2\" r=\"1.5\"/><circle cx=\"13.2\" cy=\"21.2\" r=\"1.5\"/></g>\n  <g id=\"part-vents\"><rect x=\"6.6\" y=\"6\" width=\"7.4\" height=\"1.5\" rx=\"0.7\"/><rect x=\"6.6\" y=\"8.7\" width=\"7.4\" height=\"1.5\" rx=\"0.7\"/></g>\n  <g id=\"part-panel\"><circle cx=\"10.3\" cy=\"14.6\" r=\"2.5\"/></g>\n  <g id=\"part-led\"><circle cx=\"10.3\" cy=\"14.6\" r=\"1.3\"/></g>\n  <g id=\"part-cold-1\"><rect x=\"17.6\" y=\"13\" width=\"5\" height=\"1.7\" rx=\"0.8\"/></g>\n  <g id=\"part-cold-2\"><rect x=\"17.6\" y=\"16.4\" width=\"3.6\" height=\"1.7\" rx=\"0.8\"/></g>\n</svg>\n",
@@ -46422,6 +46425,167 @@ window.TWEENICONS = {
        "preset": "tint",
        "at": 200,
        "ms": 550
+      }
+     ]
+    }
+   }
+  },
+  {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n  <g id=\"part-body\">\n    <rect x=\"5.25\" y=\"0.75\" width=\"9.5\" height=\"16.25\" rx=\"4.75\"/>\n    <circle cx=\"10\" cy=\"17\" r=\"6.25\"/>\n  </g>\n  <g id=\"part-channel\">\n    <rect x=\"7.25\" y=\"2.75\" width=\"5.5\" height=\"14.25\" rx=\"2.75\"/>\n    <circle cx=\"10\" cy=\"17\" r=\"4.25\"/>\n  </g>\n  <g id=\"part-column\"><rect x=\"8.8\" y=\"9.5\" width=\"2.4\" height=\"7.5\" rx=\"1\" ry=\"0.7\"/></g>\n  <g id=\"part-bulb\"><circle cx=\"10\" cy=\"17\" r=\"2.6\"/></g>\n  <g id=\"part-tick-1\"><rect x=\"16.5\" y=\"10\" width=\"4.75\" height=\"2\" rx=\"1\"/></g>\n  <g id=\"part-tick-2\"><rect x=\"16.5\" y=\"6.25\" width=\"3\" height=\"2\" rx=\"1\"/></g>\n  <g id=\"part-tick-3\"><rect x=\"16.5\" y=\"2.5\" width=\"4.75\" height=\"2\" rx=\"1\"/></g>\n</svg>\n",
+   "motion": {
+    "$schema": "../../schema/motion.schema.json",
+    "id": "temperature-falling",
+    "title": "Temperature falling",
+    "ha": {
+     "domain": "sensor",
+     "device_class": "temperature"
+    },
+    "states": [
+     "idle",
+     "changed"
+    ],
+    "accent": {
+     "dark": "#ff8960",
+     "light": "#ce4625"
+    },
+    "parts": {
+     "body": {
+      "fill": {
+       "from": "off",
+       "to": "off"
+      }
+     },
+     "channel": {
+      "fill": {
+       "from": "ink"
+      }
+     },
+     "column": {
+      "pivot": [
+       10,
+       17
+      ],
+      "fill": {
+       "from": "accent",
+       "to": "#2b8ae0"
+      },
+      "pose": {
+       "changed": {
+        "sy": 0.4,
+        "c": 1
+       }
+      }
+     },
+     "bulb": {
+      "pivot": [
+       10,
+       17
+      ],
+      "fill": {
+       "from": "accent",
+       "to": "#2b8ae0"
+      },
+      "pose": {
+       "idle": {
+        "sx": 0.85,
+        "sy": 0.85
+       },
+       "changed": {
+        "sx": 0.9,
+        "sy": 0.9,
+        "c": 1
+       }
+      }
+     },
+     "tick-1": {
+      "pivot": [
+       16.5,
+       11
+      ],
+      "fill": {
+       "to": "#2b8ae0"
+      },
+      "pose": {
+       "changed": {
+        "sx": 1.2,
+        "c": 1
+       }
+      }
+     },
+     "tick-2": {
+      "pivot": [
+       16.5,
+       7.25
+      ],
+      "fill": {
+       "to": "#2b8ae0"
+      },
+      "pose": {
+       "changed": {
+        "sx": 1.3,
+        "c": 1
+       }
+      }
+     },
+     "tick-3": {
+      "pivot": [
+       16.5,
+       3.5
+      ],
+      "fill": {
+       "to": "#2b8ae0"
+      },
+      "pose": {
+       "changed": {
+        "sx": 1.2,
+        "c": 1
+       }
+      }
+     }
+    },
+    "transitions": {
+     "changed": [
+      {
+       "parts": [
+        "column",
+        "bulb"
+       ],
+       "preset": "drain",
+       "at": 0,
+       "ms": 670
+      },
+      {
+       "parts": [
+        "tick-3",
+        "tick-2",
+        "tick-1"
+       ],
+       "preset": "expand",
+       "at": 95,
+       "ms": 350,
+       "stagger": 120
+      }
+     ],
+     "idle": [
+      {
+       "parts": [
+        "tick-1",
+        "tick-2",
+        "tick-3"
+       ],
+       "preset": "shade",
+       "at": 0,
+       "ms": 450,
+       "stagger": 110
+      },
+      {
+       "parts": [
+        "column",
+        "bulb"
+       ],
+       "preset": "reset",
+       "at": 30,
+       "ms": 805
       }
      ]
     }

@@ -32,7 +32,10 @@ order and do not skip the checks.
    most 64 KB.
 6. **Pick a group.** The showcase page sorts icons by Home Assistant domain. For
    a `switch`, `binary_sensor` or `input_boolean` icon add the id to a group in
-   `tools/groups.js`, or it lands in Household. Then run `npm run build`.
+   `tools/groups.js`, or it lands in Household. A companion variant (another
+   motion for the same picture, such as `temperature-falling`) goes in
+   `COMPANIONS` there; its drawing and rest state must match the main icon and
+   it gets no card of its own. Then run `npm run build`.
 7. **Describe the pull request:** the icon, its states, one line per
    transition, and confirm the drawing is original.
 
