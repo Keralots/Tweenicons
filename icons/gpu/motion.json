@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gpu",
+  "title": "GPU load",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "bracket": {},
+    "shroud": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "fan-1": {"pivot":[8.9,9],"symmetry":120,"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"r":240,"c":1}}},
+    "fan-2": {"pivot":[17.9,9],"symmetry":120,"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"r":240,"c":1}}},
+    "load": {"pivot":[6.1,15.15],"fill":{"from":"accent"},"pose":{"idle":{"sx":0.25},"changed":{"sx":0.9}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["fan-1","fan-2"],"preset":"spin-up","at":0,"ms":900,"stagger":90,"ease":"in"},
+      {"parts":["load"],"preset":"swing","at":120,"ms":780}
+    ],
+    "idle": [
+      {"parts":["fan-1","fan-2"],"preset":"spin-down","at":0,"ms":980,"stagger":90,"ease":"out"},
+      {"parts":["load"],"preset":"drain","at":60,"ms":800}
+    ]
+  }
+}

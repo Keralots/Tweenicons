@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ssd",
+  "title": "SSD",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Idle","Active"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "case": {},
+    "plug": {},
+    "label": {"fill":{"from":"ink"}},
+    "bolt": {"pivot":[12,9.2],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}},
+    "activity": {"pivot":[6.5,17.7],"fill":{"from":"accent"},"pose":{"off":{"sx":0.12,"a":0}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["bolt"],"preset":"flare","at":0,"ms":480},
+      {"parts":["activity"],"preset":"pour","at":140,"ms":640}
+    ],
+    "off": [
+      {"parts":["activity"],"preset":"retract","at":0,"ms":420},
+      {"parts":["bolt"],"preset":"bank","at":120,"ms":600}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["bolt"],"preset":"pulse","at":0,"ms":2600}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "ram",
+  "title": "Memory use",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#7ddc9a","light":"#1a7c45"},
+  "parts": {
+    "board": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "cell-1": {"pivot":[4.8,13.8],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.6},"changed":{"sy":1}}},
+    "cell-2": {"pivot":[9.6,13.8],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.2},"changed":{"sy":1}}},
+    "cell-3": {"pivot":[14.4,13.8],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.2},"changed":{"sy":1}}},
+    "cell-4": {"pivot":[19.2,13.8],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.2},"changed":{"sy":0.6}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["board"],"preset":"snap","at":0,"ms":340},
+      {"parts":["cell-1","cell-2","cell-3","cell-4"],"preset":"swing","at":60,"ms":560,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["cell-4","cell-3","cell-2","cell-1"],"preset":"drain","at":0,"ms":520,"stagger":100}
+    ]
+  }
+}

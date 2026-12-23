@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cpu-clock",
+  "title": "CPU clock",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c9"},
+  "parts": {
+    "pins": {},
+    "body": {"pivot":[12,12]},
+    "well": {"fill":{"from":"ink"}},
+    "wave": {"pivot":[12,12],"fill":{"from":"accent"},"clip":[7.2,7.2,9.6,9.6],"pose":{"idle":{"sy":0.45,"x":0},"changed":{"sy":1,"x":-7.2,"c":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["body"],"preset":"snap","at":0,"ms":360},
+      {"parts":["wave"],"preset":"swing","at":60,"ms":820}
+    ],
+    "idle": [
+      {"parts":["wave"],"preset":"reset","at":0,"ms":780}
+    ]
+  }
+}

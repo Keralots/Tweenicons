@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-board"><rect x="1" y="5.4" width="22" height="11.2" rx="1.2"/></g>
+  <g id="part-contacts"><rect x="2.4" y="16" width="7.6" height="3.4" rx="0.5"/><rect x="12" y="16" width="9.6" height="3.4" rx="0.5"/></g>
+  <g id="part-wells"><rect x="3.2" y="7.4" width="3.2" height="7" rx="0.6"/><rect x="8" y="7.4" width="3.2" height="7" rx="0.6"/><rect x="12.8" y="7.4" width="3.2" height="7" rx="0.6"/><rect x="17.6" y="7.4" width="3.2" height="7" rx="0.6"/></g>
+  <g id="part-cell-1"><rect x="3.8" y="8" width="2" height="5.8" rx="0.4"/></g>
+  <g id="part-cell-2"><rect x="8.6" y="8" width="2" height="5.8" rx="0.4"/></g>
+  <g id="part-cell-3"><rect x="13.4" y="8" width="2" height="5.8" rx="0.4"/></g>
+  <g id="part-cell-4"><rect x="18.2" y="8" width="2" height="5.8" rx="0.4"/></g>
+</svg>

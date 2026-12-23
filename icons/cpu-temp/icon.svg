@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pins"><rect x="5.3" y="2.6" width="1.8" height="18.8" rx="0.6"/><rect x="0.8" y="7.1" width="18.8" height="1.8" rx="0.6"/><rect x="9.3" y="2.6" width="1.8" height="18.8" rx="0.6"/><rect x="0.8" y="11.1" width="18.8" height="1.8" rx="0.6"/><rect x="13.3" y="2.6" width="1.8" height="18.8" rx="0.6"/><rect x="0.8" y="15.1" width="18.8" height="1.8" rx="0.6"/></g>
+  <g id="part-body"><rect x="3.2" y="5" width="14" height="14" rx="2.2"/></g>
+  <g id="part-well"><rect x="5.8" y="8.2" width="6.6" height="7.6" rx="1"/></g>
+  <g id="part-core"><rect x="7.3" y="9.8" width="3.6" height="4.4" rx="0.7"/></g>
+  <g id="part-halo"><rect x="14.8" y="1.2" width="7.6" height="16" rx="3.8"/><circle cx="18.6" cy="17.6" r="5.2"/></g>
+  <g id="part-tube"><rect x="15.8" y="2.2" width="5.6" height="15" rx="2.8"/><circle cx="18.6" cy="17.6" r="4.2"/></g>
+  <g id="part-channel"><rect x="17.1" y="3.6" width="3" height="14" rx="1.5"/><circle cx="18.6" cy="17.6" r="2.8"/></g>
+  <g id="part-bulb"><circle cx="18.6" cy="17.6" r="1.9"/></g>
+  <g id="part-column"><rect x="17.8" y="5" width="1.6" height="12.6" rx="0.7"/></g>
+</svg>

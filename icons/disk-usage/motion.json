@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "disk-usage",
+  "title": "Disk usage",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ff9a63","light":"#bf4d12"},
+  "parts": {
+    "lid": {},
+    "front": {},
+    "slot": {"fill":{"from":"ink"}},
+    "fill": {"pivot":[4.1,14.4],"fill":{"from":"accent"},"pose":{"idle":{"sx":0.3},"changed":{"sx":0.8}}},
+    "led": {"fill":{"from":"ink","to":"accent"},"pose":{"changed":{"c":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["front"],"preset":"snap","at":0,"ms":340},
+      {"parts":["led"],"preset":"ignite","at":0,"ms":300},
+      {"parts":["fill"],"preset":"swing","at":80,"ms":800}
+    ],
+    "idle": [
+      {"parts":["fill"],"preset":"drain","at":0,"ms":820},
+      {"parts":["led"],"preset":"drain","at":300,"ms":400}
+    ]
+  }
+}

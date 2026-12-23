@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-lid"><path d="M5.4 3.4h13.2q.9 0 1.300.800l2.600 5.200H1.500l2.600-5.200q.4-.8 1.300-.8Z"/></g>
+  <g id="part-front"><rect x="1.4" y="10.6" width="21.2" height="10" rx="1.6"/></g>
+  <g id="part-slot"><rect x="3.4" y="12.6" width="17.2" height="3.6" rx="1.2"/></g>
+  <g id="part-fill"><rect x="4.1" y="13.3" width="15.8" height="2.2" rx="0.8"/></g>
+  <g id="part-led"><circle cx="18.9" cy="18.4" r="1"/></g>
+</svg>

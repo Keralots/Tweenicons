@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cpu-temp",
+  "title": "CPU temperature",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ff8960","light":"#ce4625"},
+  "parts": {
+    "pins": {},
+    "body": {},
+    "well": {"fill":{"from":"ink"}},
+    "core": {"pivot":[9.1,12],"pose":{"idle":{"sx":0.6,"sy":0.6},"changed":{"c":1}}},
+    "halo": {"fill":{"from":"ink"}},
+    "tube": {},
+    "channel": {"fill":{"from":"ink"}},
+    "bulb": {"fill":{"from":"accent"}},
+    "column": {"pivot":[18.6,17.6],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.35},"changed":{"sy":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["core"],"preset":"flare","at":0,"ms":480},
+      {"parts":["bulb"],"preset":"snap","at":60,"ms":400},
+      {"parts":["column"],"preset":"swing","at":100,"ms":760}
+    ],
+    "idle": [
+      {"parts":["column"],"preset":"drain","at":0,"ms":800},
+      {"parts":["core"],"preset":"bank","at":160,"ms":560}
+    ]
+  }
+}

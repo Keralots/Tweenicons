@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "disk-read",
+  "title": "Disk read",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#57e0cd","light":"#007870"},
+  "parts": {
+    "drive": {},
+    "slot": {"fill":{"from":"ink"}},
+    "light": {"pivot":[18.4,18.4],"fill":{"from":"ink","to":"accent"},"pose":{"changed":{"c":1}}},
+    "arrow": {"pivot":[12,6],"fill":{"from":"accent"},"pose":{"idle":{"y":1.6,"sy":0.85,"sx":0.85}}},
+    "trail": {"pivot":[12,11.8],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"y":1.5,"sx":0.4}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["arrow"],"preset":"hoist","at":0,"ms":620},
+      {"parts":["trail"],"preset":"shoot","at":220,"ms":440},
+      {"parts":["light"],"preset":"flare","at":300,"ms":460}
+    ],
+    "idle": [
+      {"parts":["trail"],"preset":"retract","at":0,"ms":320},
+      {"parts":["arrow"],"preset":"lower","at":80,"ms":620},
+      {"parts":["light"],"preset":"drain","at":160,"ms":560}
+    ]
+  }
+}

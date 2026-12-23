@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gpu-memory",
+  "title": "GPU memory",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#b9a2ff","light":"#6a45c9"},
+  "parts": {
+    "bracket": {},
+    "shroud": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "fan": {"pivot":[9.2,10.9],"symmetry":120,"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"r":240,"c":1}}},
+    "cell-1": {"pivot":[15.7,13.9],"fill":{"from":"accent"},"pose":{"idle":{}}},
+    "cell-2": {"pivot":[15.7,10.9],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.2}}},
+    "cell-3": {"pivot":[15.7,7.9],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"sx":0.2}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["fan"],"preset":"spin-up","at":0,"ms":900,"ease":"in"},
+      {"parts":["cell-1"],"preset":"snap","at":0,"ms":360},
+      {"parts":["cell-2","cell-3"],"preset":"expand","at":160,"ms":440,"stagger":150}
+    ],
+    "idle": [
+      {"parts":["cell-3","cell-2"],"preset":"fold","at":0,"ms":420,"stagger":130},
+      {"parts":["fan"],"preset":"spin-down","at":0,"ms":1000,"ease":"out"}
+    ]
+  }
+}

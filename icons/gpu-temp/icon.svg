@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bracket"><rect x="1" y="2.6" width="2" height="18.8" rx="0.7"/></g>
+  <g id="part-shroud"><rect x="3.8" y="4" width="13.6" height="13.8" rx="1.8"/></g>
+  <g id="part-contacts"><rect x="6.4" y="17.4" width="8.6" height="2.6" rx="0.5"/></g>
+  <g id="part-wells"><circle cx="9.4" cy="10.9" r="4.3"/></g>
+  <g id="part-fan"><g transform="translate(9.4 10.9) scale(1.6)"><g transform="rotate(0)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(120)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(240)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><circle cx="0" cy="0" r="0.75"/></g></g>
+  <g id="part-halo"><rect x="14.8" y="1.2" width="7.6" height="16" rx="3.8"/><circle cx="18.6" cy="17.6" r="5.2"/></g>
+  <g id="part-tube"><rect x="15.8" y="2.2" width="5.6" height="15" rx="2.8"/><circle cx="18.6" cy="17.6" r="4.2"/></g>
+  <g id="part-channel"><rect x="17.1" y="3.6" width="3" height="14" rx="1.5"/><circle cx="18.6" cy="17.6" r="2.8"/></g>
+  <g id="part-bulb"><circle cx="18.6" cy="17.6" r="1.9"/></g>
+  <g id="part-column"><rect x="17.8" y="5" width="1.6" height="12.6" rx="0.7"/></g>
+</svg>

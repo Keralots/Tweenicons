@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cpu-cooler",
+  "title": "CPU cooler",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Off","Cooling"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "base": {"pose":{"off":{"x":1.8}}},
+    "pipes": {"pose":{"off":{"x":1.8}}},
+    "fin-1": {"pivot":[12,2.95],"pose":{"off":{"x":1.8},"on":{"c":1}}},
+    "fin-2": {"pivot":[12,5.95],"pose":{"off":{"x":1.8},"on":{"c":1}}},
+    "fin-3": {"pivot":[12,8.95],"pose":{"off":{"x":1.8},"on":{"c":1}}},
+    "fin-4": {"pivot":[12,11.95],"pose":{"off":{"x":1.8},"on":{"c":1}}},
+    "fin-5": {"pivot":[12,14.95],"pose":{"off":{"x":1.8},"on":{"c":1}}},
+    "fan": {"pose":{"off":{"x":1.8}}},
+    "slot": {"fill":{"from":"ink"},"pose":{"off":{"x":1.8}}},
+    "blade": {"pivot":[3.1,9],"pose":{"off":{"x":1.8,"sy":0.15},"on":{"c":1}}},
+    "air-1": {"pivot":[19.2,9],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":-2,"sx":0.3}}},
+    "air-2": {"pivot":[19.2,9],"fill":{"from":"accent"},"pose":{"off":{"a":0,"x":-2,"sx":0.3}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["base","pipes","fin-1","fin-2","fin-3","fin-4","fin-5","fan","slot"],"preset":"swing","at":0,"ms":520},
+      {"parts":["blade"],"preset":"unfold","at":0,"ms":520},
+      {"parts":["air-2","air-1"],"preset":"shoot","at":360,"ms":460,"stagger":120}
+    ],
+    "off": [
+      {"parts":["air-1","air-2"],"preset":"retract","at":0,"ms":340,"stagger":60},
+      {"parts":["blade"],"preset":"drain","at":0,"ms":560},
+      {"parts":["base","pipes","fin-1","fin-2","fin-3","fin-4","fin-5","fan","slot"],"preset":"reset","at":240,"ms":680}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["blade"],"preset":"pulse","at":0,"ms":900},
+      {"parts":["air-1","air-2"],"preset":"draft","at":0,"ms":2200,"stagger":900}
+    ]
+  }
+}

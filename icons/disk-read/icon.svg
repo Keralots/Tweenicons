@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-drive"><rect x="1.4" y="14.4" width="21.2" height="8" rx="1.6"/></g>
+  <g id="part-slot"><rect x="3.8" y="17.4" width="8.4" height="2" rx="0.9"/></g>
+  <g id="part-light"><circle cx="18.4" cy="18.4" r="1.5"/></g>
+  <g id="part-arrow"><path d="M12 1.4L17.2 7H13.7V9.8H10.3V7H6.8Z"/></g>
+  <g id="part-trail"><rect x="10.3" y="11" width="3.4" height="1.7"/></g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "aio-pump",
+  "title": "Liquid cooling pump",
+  "ha": {"domain":"binary_sensor"},
+  "states": ["off","on"],
+  "labels": ["Off","Running"],
+  "accent": {"dark":"#57e0cd","light":"#007870"},
+  "parts": {
+    "hose-in": {"fill":{"from":"off","to":"#63b8ff"},"pose":{"on":{"c":1}}},
+    "hose-out": {"fill":{"from":"off","to":"#ff8a66"},"pose":{"on":{"c":1}}},
+    "collar": {},
+    "head": {"pivot":[12,22.6],"pose":{"on":{"c":1}}},
+    "well": {"fill":{"from":"ink"}},
+    "rotor": {"pivot":[12,15],"symmetry":120,"pose":{"off":{"sx":0.75,"sy":0.75},"on":{"r":240,"c":1}}}
+  },
+  "transitions": {
+    "on": [
+      {"parts":["head"],"preset":"ignite","at":0,"ms":480},
+      {"parts":["rotor"],"preset":"spin-up","at":60,"ms":940,"ease":"in"},
+      {"parts":["hose-in","hose-out"],"preset":"tint","at":200,"ms":420,"stagger":260}
+    ],
+    "off": [
+      {"parts":["rotor"],"preset":"spin-down","at":0,"ms":1050,"ease":"out"},
+      {"parts":["hose-out","hose-in"],"preset":"drain","at":60,"ms":460,"stagger":160},
+      {"parts":["head"],"preset":"drain","at":300,"ms":700}
+    ]
+  },
+  "loop": {
+    "on": [
+      {"parts":["rotor"],"preset":"spin","at":0,"ms":1500,"ease":"linear"}
+    ]
+  }
+}

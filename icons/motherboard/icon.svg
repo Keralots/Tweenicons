@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-board"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="1.8"/></g>
+  <g id="part-wells"><rect x="4" y="4" width="9" height="9" rx="1"/><rect x="15" y="4" width="2" height="9" rx="0.5"/><rect x="18.2" y="4" width="2" height="9" rx="0.5"/><rect x="4" y="15.2" width="11.6" height="1.9" rx="0.5"/><rect x="4" y="18.6" width="11.6" height="1.9" rx="0.5"/><circle cx="18.6" cy="17.9" r="2.3"/></g>
+  <g id="part-socket"><rect x="5.8" y="5.8" width="5.4" height="5.4" rx="0.7"/></g>
+  <g id="part-slot-1"><rect x="15" y="4" width="2" height="9" rx="0.5"/></g>
+  <g id="part-slot-2"><rect x="18.2" y="4" width="2" height="9" rx="0.5"/></g>
+  <g id="part-lane"><rect x="4" y="15.2" width="11.6" height="1.9" rx="0.5"/></g>
+  <g id="part-battery"><circle cx="18.6" cy="17.9" r="1.4"/></g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cpu",
+  "title": "CPU load",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#63c9ff","light":"#0b73b3"},
+  "parts": {
+    "pins": {},
+    "body": {"pivot":[12,12]},
+    "well": {"fill":{"from":"ink"}},
+    "bar-1": {"pivot":[8.7,16.4],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.3},"changed":{"sy":0.75}}},
+    "bar-2": {"pivot":[12,16.4],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.55},"changed":{"sy":1}}},
+    "bar-3": {"pivot":[15.299999999999999,16.4],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.35},"changed":{"sy":0.6}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["body"],"preset":"snap","at":0,"ms":360},
+      {"parts":["bar-1","bar-2","bar-3"],"preset":"swing","at":60,"ms":620,"stagger":110}
+    ],
+    "idle": [
+      {"parts":["bar-3","bar-2","bar-1"],"preset":"drain","at":0,"ms":620,"stagger":90}
+    ]
+  }
+}

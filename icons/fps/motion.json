@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "fps",
+  "title": "Frame rate",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "stand": {},
+    "bezel": {},
+    "glass": {"fill":{"from":"ink"}},
+    "letter-1": {"pivot":[6.4,12],"fill":{"from":"accent"},"pose":{"changed":{"c":0}}},
+    "letter-2": {"pivot":[12,12],"fill":{"from":"accent"}},
+    "letter-3": {"pivot":[17.6,12],"fill":{"from":"accent"}},
+    "rate": {"pivot":[4.2,14.3],"fill":{"from":"accent"},"pose":{"idle":{"sx":0.15},"changed":{"sx":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["letter-1","letter-2","letter-3"],"preset":"snap","at":0,"ms":360,"stagger":90},
+      {"parts":["rate"],"preset":"pour","at":60,"ms":800}
+    ],
+    "idle": [
+      {"parts":["rate"],"preset":"drain","at":0,"ms":820}
+    ]
+  }
+}

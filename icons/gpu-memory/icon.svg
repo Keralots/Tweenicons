@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-bracket"><rect x="1" y="2.6" width="2" height="18.8" rx="0.7"/></g>
+  <g id="part-shroud"><rect x="3.8" y="4" width="19.2" height="13.8" rx="1.8"/></g>
+  <g id="part-contacts"><rect x="6.4" y="17.4" width="8.6" height="2.6" rx="0.5"/></g>
+  <g id="part-wells"><circle cx="9.2" cy="10.9" r="4.3"/><rect x="14.6" y="5.8" width="6.8" height="10.2" rx="0.8"/></g>
+  <g id="part-fan"><g transform="translate(9.2 10.9) scale(1.6)"><g transform="rotate(0)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(120)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><g transform="rotate(240)"><path d="M-0.6 0C-0.7 -0.6 -1.15 -1.1 -0.95 -1.8C-0.7 -2.5 0.5 -2.6 1 -2C1.4 -1.4 0.6 -0.9 0.6 0Z"/></g><circle cx="0" cy="0" r="0.75"/></g></g>
+  <g id="part-cell-1"><rect x="15.7" y="12.9" width="4.6" height="2" rx="0.5"/></g>
+  <g id="part-cell-2"><rect x="15.7" y="9.9" width="4.6" height="2" rx="0.5"/></g>
+  <g id="part-cell-3"><rect x="15.7" y="6.9" width="4.6" height="2" rx="0.5"/></g>
+</svg>

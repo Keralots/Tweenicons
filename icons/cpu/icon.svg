@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-pins"><rect x="6.7" y="1.2" width="1.8" height="21.6" rx="0.6"/><rect x="1.2" y="6.7" width="21.6" height="1.8" rx="0.6"/><rect x="11.1" y="1.2" width="1.8" height="21.6" rx="0.6"/><rect x="1.2" y="11.1" width="21.6" height="1.8" rx="0.6"/><rect x="15.5" y="1.2" width="1.8" height="21.6" rx="0.6"/><rect x="1.2" y="15.5" width="21.6" height="1.8" rx="0.6"/></g>
+  <g id="part-body"><rect x="4" y="4" width="16" height="16" rx="2.4"/></g>
+  <g id="part-well"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.2"/></g>
+  <g id="part-bar-1"><rect x="7.6" y="7.6" width="2.2" height="8.8" rx="0.6"/></g>
+  <g id="part-bar-2"><rect x="10.9" y="7.6" width="2.2" height="8.8" rx="0.6"/></g>
+  <g id="part-bar-3"><rect x="14.2" y="7.6" width="2.2" height="8.8" rx="0.6"/></g>
+</svg>

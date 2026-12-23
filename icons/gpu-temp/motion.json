@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gpu-temp",
+  "title": "GPU temperature",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ff8960","light":"#ce4625"},
+  "parts": {
+    "bracket": {},
+    "shroud": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "fan": {"pivot":[9.4,10.9],"symmetry":120,"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"r":240,"c":1}}},
+    "halo": {"fill":{"from":"ink"}},
+    "tube": {},
+    "channel": {"fill":{"from":"ink"}},
+    "bulb": {"fill":{"from":"accent"}},
+    "column": {"pivot":[18.6,17.6],"fill":{"from":"accent"},"pose":{"idle":{"sy":0.35},"changed":{"sy":1}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["fan"],"preset":"spin-up","at":0,"ms":900,"ease":"in"},
+      {"parts":["bulb"],"preset":"snap","at":60,"ms":400},
+      {"parts":["column"],"preset":"swing","at":100,"ms":760}
+    ],
+    "idle": [
+      {"parts":["column"],"preset":"drain","at":0,"ms":800},
+      {"parts":["fan"],"preset":"spin-down","at":0,"ms":1000,"ease":"out"}
+    ]
+  }
+}
