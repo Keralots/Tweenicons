@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "gpu-power",
+  "title": "GPU power",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "bracket": {},
+    "shroud": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "fan": {"pivot":[8.3,10.9],"symmetry":120,"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"r":240,"c":1}}},
+    "bolt": {"pivot":[17.15,10.9],"fill":{"from":"accent"},"pose":{"idle":{"sx":0.76,"sy":0.76},"changed":{}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["fan"],"preset":"spin-up","at":0,"ms":900,"ease":"in"},
+      {"parts":["bolt"],"preset":"flare","at":80,"ms":620}
+    ],
+    "idle": [
+      {"parts":["bolt"],"preset":"bank","at":0,"ms":680},
+      {"parts":["fan"],"preset":"spin-down","at":0,"ms":1000,"ease":"out"}
+    ]
+  }
+}

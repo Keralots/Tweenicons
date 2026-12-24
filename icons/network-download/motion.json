@@ -8,9 +8,9 @@
   "parts": {
     "cable": {},
     "gap": {"fill":{"from":"ink"}},
-    "light": {"pivot":[12,19],"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"c":1}}},
-    "arrow": {"pivot":[12,6],"fill":{"from":"accent"},"pose":{"idle":{"y":-1.4,"sy":0.85,"sx":0.85}}},
-    "trail": {"pivot":[12,1.8],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"y":-1.5,"sx":0.4}}}
+    "light": {"pivot":[12,18.8],"pose":{"idle":{"sx":0.8,"sy":0.8},"changed":{"c":1}}},
+    "arrow": {"pivot":[12,8],"fill":{"from":"accent"},"pose":{"idle":{"y":-1.8,"sx":0.95,"sy":0.95}}},
+    "trail": {"pivot":[12,1.4],"fill":{"from":"accent"},"pose":{"idle":{"a":0,"y":-0.6,"sx":0.4}}}
   },
   "transitions": {
     "changed": [

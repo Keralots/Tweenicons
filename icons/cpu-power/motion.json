@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/motion.schema.json",
+  "id": "cpu-power",
+  "title": "CPU power",
+  "ha": {"domain":"sensor"},
+  "states": ["idle","changed"],
+  "accent": {"dark":"#ffd05d","light":"#ac6600"},
+  "parts": {
+    "pins": {},
+    "body": {"pivot":[12,12]},
+    "well": {"fill":{"from":"ink"}},
+    "bolt": {"pivot":[12,12],"fill":{"from":"accent"},"pose":{"idle":{"sx":0.77,"sy":0.77},"changed":{}}}
+  },
+  "transitions": {
+    "changed": [
+      {"parts":["body"],"preset":"snap","at":0,"ms":360},
+      {"parts":["bolt"],"preset":"flare","at":80,"ms":620}
+    ],
+    "idle": [
+      {"parts":["bolt"],"preset":"bank","at":0,"ms":680}
+    ]
+  }
+}

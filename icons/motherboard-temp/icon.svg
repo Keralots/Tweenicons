@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="part-board"><rect x="1.2" y="1.6" width="16.6" height="20.8" rx="1.8"/></g>
+  <g id="part-wells"><rect x="3.4" y="4" width="7.4" height="7.4" rx="1"/><rect x="12.2" y="4" width="1.6" height="7.4" rx="0.5"/><rect x="3.4" y="13.8" width="8.6" height="1.9" rx="0.5"/><rect x="3.4" y="17.8" width="8.6" height="1.9" rx="0.5"/></g>
+  <g id="part-socket"><rect x="4.8" y="5.4" width="4.6" height="4.6" rx="0.7"/></g>
+  <g id="part-halo"><rect x="14.8" y="1.2" width="7.6" height="16" rx="3.8"/><circle cx="18.6" cy="17.6" r="5.2"/></g>
+  <g id="part-tube"><rect x="15.8" y="2.2" width="5.6" height="15" rx="2.8"/><circle cx="18.6" cy="17.6" r="4.2"/></g>
+  <g id="part-channel"><rect x="17.1" y="3.6" width="3" height="14" rx="1.5"/><circle cx="18.6" cy="17.6" r="2.8"/></g>
+  <g id="part-bulb"><circle cx="18.6" cy="17.6" r="1.9"/></g>
+  <g id="part-column"><rect x="17.8" y="5" width="1.6" height="12.6" rx="0.7"/></g>
+</svg>

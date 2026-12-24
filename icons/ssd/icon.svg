@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <g id="part-case"><rect x="3.6" y="1.4" width="16.8" height="19.4" rx="2"/></g>
-  <g id="part-plug"><rect x="7" y="20" width="10" height="2.6" rx="0.6"/></g>
-  <g id="part-label"><rect x="6" y="3.8" width="12" height="10.8" rx="1.2"/><rect x="6" y="16.6" width="12" height="2.2" rx="1"/></g>
-  <g id="part-bolt"><path d="M13.3 4.8 8.6 10h2.7l-.9 3.8 4.9-5.5h-2.8Z"/></g>
-  <g id="part-activity"><rect x="6.5" y="17.05" width="11" height="1.3" rx="0.6"/></g>
+  <g id="part-board"><path d="M7 1.5H9.8A2.2 2.2 0 0 0 14.2 1.5H17A1 1 0 0 1 18 2.5V18.7A0.8 0.8 0 0 1 17.2 19.5H6.8A0.8 0.8 0 0 1 6 18.7V2.5A1 1 0 0 1 7 1.5Z"/></g>
+  <g id="part-contacts"><rect x="7" y="18.9" width="5.4" height="3.6" rx="0.5"/><rect x="14.2" y="18.9" width="2.8" height="3.6" rx="0.5"/></g>
+  <g id="part-wells"><rect x="7.8" y="5" width="8.4" height="2.9" rx="0.6"/><rect x="7.8" y="9.1" width="8.4" height="2.9" rx="0.6"/><rect x="9.2" y="13.2" width="5.6" height="4.8" rx="0.6"/></g>
+  <g id="part-chip-1"><rect x="8.3" y="5.5" width="7.4" height="1.9" rx="0.4"/></g>
+  <g id="part-chip-2"><rect x="8.3" y="9.6" width="7.4" height="1.9" rx="0.4"/></g>
+  <g id="part-controller"><rect x="9.7" y="13.7" width="4.6" height="3.8" rx="0.4"/></g>
 </svg>

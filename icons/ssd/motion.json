@@ -7,25 +7,24 @@
   "labels": ["Idle","Active"],
   "accent": {"dark":"#ffd05d","light":"#ac6600"},
   "parts": {
-    "case": {},
-    "plug": {},
-    "label": {"fill":{"from":"ink"}},
-    "bolt": {"pivot":[12,9.2],"pose":{"off":{"sx":0.7,"sy":0.7},"on":{"c":1}}},
-    "activity": {"pivot":[6.5,17.7],"fill":{"from":"accent"},"pose":{"off":{"sx":0.12,"a":0}}}
+    "board": {},
+    "contacts": {},
+    "wells": {"fill":{"from":"ink"}},
+    "chip-1": {"pivot":[12,6.45],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}}},
+    "chip-2": {"pivot":[12,10.55],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}}},
+    "controller": {"pivot":[12,15.6],"fill":{"from":"accent"},"pose":{"off":{"a":0,"sx":0.3,"sy":0.3}}}
   },
   "transitions": {
     "on": [
-      {"parts":["bolt"],"preset":"flare","at":0,"ms":480},
-      {"parts":["activity"],"preset":"pour","at":140,"ms":640}
+      {"parts":["controller","chip-2","chip-1"],"preset":"expand","at":0,"ms":460,"stagger":170}
     ],
     "off": [
-      {"parts":["activity"],"preset":"retract","at":0,"ms":420},
-      {"parts":["bolt"],"preset":"bank","at":120,"ms":600}
+      {"parts":["chip-1","controller","chip-2"],"preset":"fold","at":0,"ms":420,"stagger":150}
     ]
   },
   "loop": {
     "on": [
-      {"parts":["bolt"],"preset":"pulse","at":0,"ms":2600}
+      {"parts":["controller"],"preset":"blink","at":0,"ms":3000}
     ]
   }
 }
